@@ -6217,11 +6217,6 @@ public class MainActivity extends Activity {
         super.onRequestPermissionsResult(req, perms, results);
         if (req == SearchPanel.REQ_MIC && search != null) {
             search.onMicPermission(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
-        } else if (req == NotesCalendarWidgets.REQ_CALENDAR_PERM) {
-            HomeDashboard.refreshHostDashboardAndFocus(this, HomeDashboard.WIDGET_CALENDAR);
-            if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
-                NotesCalendarWidgets.showCalendarModal(this);
-            }
         } else if (req == 901) {
             if (sceneHome != null && Scenes.isScenesLook(this)) {
                 sceneHome.refreshKeepWatching();

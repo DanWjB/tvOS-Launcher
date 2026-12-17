@@ -150,9 +150,7 @@ final class Search {
 
     /** Titles matching q on installed streaming apps in the active region (JustWatch), best match first. */
     static List<Title> titles(Context c, String q, Apps apps) throws Exception {
-        List<String> countries = HomeDashboard.getEffectiveReleasesCountries(c);
-        String country = (countries != null && !countries.isEmpty())
-                ? countries.get(0) : HomeDashboard.defaultCountryForUiLang(c);
+        String country = Locale.getDefault().getCountry();
         if (country == null || country.trim().isEmpty()) country = "US";
         country = country.trim().toUpperCase(Locale.US);
         if ("AZ".equals(country)) country = "TR";
