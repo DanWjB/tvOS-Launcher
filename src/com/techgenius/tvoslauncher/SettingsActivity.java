@@ -125,28 +125,8 @@ public class SettingsActivity extends Activity {
     private final List<String> subMenuStack = new ArrayList<>();
     private final List<Integer> subMenuParentFocusIdx = new ArrayList<>();
 
-    // Cached state for async right-side CleanYourTV sub-menus
-    private static final int CYT_PAGE_SIZE = 40;
     private Bitmap cachedCheckWhite = null;
     private Bitmap cachedCheckDark = null;
-    private boolean cytAutoContinueToDebloat = false;
-    private String cytModelFilterQuery = "";
-    private int cytAllModelsPage = 0;
-    private List<CleanYourTv.ModelMatch> cytScannedMatches = null;
-    private int cytScannedCount = 0;
-    private boolean cytScanningApps = false;
-    private List<CleanYourTv.DebloatItem> cytChecklistItems = null;
-    private String cytChecklistSlug = "";
-    private boolean cytChecklistLoading = false;
-    private boolean cytChecklistIsGoogleTv = false;
-    private boolean cytChecklistWifiOwnedBySetupwraith = false;
-    private Set<String> cytCachedInstalledPkgs = new HashSet<>();
-    private Set<String> cytCachedEnabledPkgs = new HashSet<>();
-    private boolean cytLaunchersSyncedAdb = false;
-    private List<CleanYourTv.DebloatItem> cytManualItems = null;
-    private boolean cytManualLoading = false;
-    private String cytManualFilterQuery = "";
-    private int cytManualPage = 0;
 
     private String resolvePageExtra(String pg) {
         if (pg == null || pg.isEmpty()) return LOOK_SCENES;
@@ -811,10 +791,6 @@ public class SettingsActivity extends Activity {
 
     public void openDefaultHomeSubMenu() {
         openSubMenu("default_home");
-    }
-
-    public void openSystemLaunchersSubMenu() {
-        openSubMenu("cyt_launchers");
     }
 
     public void openButtonKeySubMenu(int keyCode) {
@@ -1914,83 +1890,6 @@ public class SettingsActivity extends Activity {
 
         infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_security_note_keep_alive_is_enabled_by_d));
 
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_cleanyourtv_beta));
-        twoLineRow(I18n.resourceString(SettingsActivity.this, R.string.text_download_cleanyourtv),
-                () -> advCytDownloadSummary != null ? advCytDownloadSummary : "…",
-                () -> CleanYourTv.downloadAndExtractLatestRelease(this, () -> {
-                    loadAdvancedSummariesAsync();
-                    rebuildMainRows();
-                    showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.text_cleanyourtv_downloaded_to_download_folde));
-                }));
-        twoLineRow(I18n.resourceString(SettingsActivity.this, R.string.text_choose_tv_model_eb4b40),
-                () -> advCytModelSummary != null ? advCytModelSummary : "…",
-                () -> {
-                    cytAutoContinueToDebloat = false;
-                    int count = CleanYourTv.getExtractedModelCountOnDisk(this);
-                    if (count <= 1 || (!CleanYourTv.getSelectedModelSlug(this).isEmpty() && !CleanYourTv.hasSelectedModelFileOnDisk(this))) {
-                        boolean wasDeleted = !CleanYourTv.getSelectedModelSlug(this).isEmpty()
-                                && !CleanYourTv.hasSelectedModelFileOnDisk(this);
-                        CleanYourTv.promptDownloadRequired(this, wasDeleted, () -> {
-                            loadAdvancedSummariesAsync();
-                            openSubMenu("cyt_models");
-                        });
-                    } else {
-                        openSubMenu("cyt_models");
-                    }
-                });
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_debloat_status),
-                () -> advDebloatSummary != null ? advDebloatSummary : "…",
-                () -> openSubMenu("cyt_saved"));
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_debloat_tv_3ec289),
-                () -> I18n.resourceString(SettingsActivity.this, R.string.text_start),
-                () -> {
-                    if (!CleanYourTv.hasCleanYourTvFiles(this)) {
-                        boolean wasDeleted = !CleanYourTv.getSelectedModelSlug(this).isEmpty();
-                        CleanYourTv.promptDownloadRequired(this, wasDeleted, () -> {
-                            loadAdvancedSummariesAsync();
-                            if (CleanYourTv.getSelectedModelSlug(this).isEmpty()) {
-                                cytAutoContinueToDebloat = true;
-                                openSubMenu("cyt_models");
-                            } else {
-                                cytChecklistItems = null;
-                                openSubMenu("cyt_debloat");
-                            }
-                        });
-                        return;
-                    }
-                    if (CleanYourTv.getSelectedModelSlug(this).isEmpty()) {
-                        cytAutoContinueToDebloat = true;
-                        if (!CleanYourTv.hasFullExamplesExtracted(this)) {
-                            CleanYourTv.promptDownloadRequired(this, false, () -> {
-                                loadAdvancedSummariesAsync();
-                                openSubMenu("cyt_models");
-                            });
-                        } else {
-                            openSubMenu("cyt_models");
-                        }
-                    } else {
-                        cytChecklistItems = null;
-                        openSubMenu("cyt_debloat");
-                    }
-                });
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_disable_system_launchers_e1810e),
-                () -> advLaunchersSummary != null ? advLaunchersSummary : "…",
-                () -> openSubMenu("cyt_launchers"));
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_manual_debloat_all_system_apps_99b35c),
-                () -> I18n.resourceString(SettingsActivity.this, R.string.text_advanced_981d59),
-                this::promptManualDebloatWarning);
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_disabled_apps_backup),
-                () -> advSavedSummary != null ? advSavedSummary : "…",
-                () -> openSubMenu("cyt_saved"));
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_restore_debloated_apps_3d05c1),
-                () -> I18n.resourceString(SettingsActivity.this, R.string.text_restore),
-                () -> openSubMenu("cyt_restore"));
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_ad_blocking_private_dns_adguard),
-                () -> CleanYourTv.isAdguardDnsActive(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
-                () -> CleanYourTv.toggleAdguardDns(this, this::refreshAll));
-
-        infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_cleanyourtv_beta_runs_the_cleanyourtv_de));
-
         // Expensive PackageManager scans (launchers, debloat status) run off the UI thread so the
         // page's first frames aren't blocked; rows show "…" until the values arrive.
         loadAdvancedSummariesAsync();
@@ -2006,46 +1905,24 @@ public class SettingsActivity extends Activity {
         }
     }
 
-    private volatile String advPermSummary, advCytDownloadSummary, advCytModelSummary,
-            advLaunchersSummary, advDebloatSummary, advSavedSummary;
+    private volatile String advPermSummary;
     private volatile boolean advSummariesLoading;
 
     private void loadAdvancedSummariesAsync() {
         if (advSummariesLoading) return;
         advSummariesLoading = true;
-        final android.content.Context app = getApplicationContext();
         new Thread(() -> {
-            String perm, cytDl, cytModel, launchers, debloat, saved;
+            String perm;
             try {
                 perm = permissionsSummaryCount();
-                cytDl = CleanYourTv.getDownloadStatusSummary(app);
-                cytModel = CleanYourTv.getSelectedModelSummary(app);
-                launchers = CleanYourTv.getSystemLaunchersSummary(app);
-                debloat = CleanYourTv.getDebloatStatusSummary(app);
-                saved = CleanYourTv.getSavedDisabledSummary(app);
             } catch (Throwable t) {
-                perm = cytDl = cytModel = launchers = debloat = saved = "";
+                perm = "";
             }
             final String p = perm != null ? perm : "";
-            final String dl = cytDl != null ? cytDl : "";
-            final String cm = cytModel != null ? cytModel : "";
-            final String l = launchers != null ? launchers : "";
-            final String d = debloat != null ? debloat : "";
-            final String s = saved != null ? saved : "";
             runOnUiThread(() -> {
                 advSummariesLoading = false;
-                boolean changed = !java.util.Objects.equals(p, advPermSummary)
-                        || !java.util.Objects.equals(dl, advCytDownloadSummary)
-                        || !java.util.Objects.equals(cm, advCytModelSummary)
-                        || !java.util.Objects.equals(l, advLaunchersSummary)
-                        || !java.util.Objects.equals(d, advDebloatSummary)
-                        || !java.util.Objects.equals(s, advSavedSummary);
+                boolean changed = !java.util.Objects.equals(p, advPermSummary);
                 advPermSummary = p;
-                advCytDownloadSummary = dl;
-                advCytModelSummary = cm;
-                advLaunchersSummary = l;
-                advDebloatSummary = d;
-                advSavedSummary = s;
                 if (changed && !isFinishing() && !isDestroyed()
                         && ADVANCED.equals(currentSection) && activeSubMenu == null) {
                     refreshAll();
@@ -2496,25 +2373,9 @@ public class SettingsActivity extends Activity {
     }
 
     private void showUninstallLauncherFlow() {
-        List<String> savedDebloated = CleanYourTv.getSavedDisabledPackages(this);
-        List<CleanYourTv.DebloatItem> sysLaunchers = CleanYourTv.getInstalledSystemLaunchers(this, null, null);
-        final List<String> toRestore = new ArrayList<>(savedDebloated);
-        for (CleanYourTv.DebloatItem it : sysLaunchers) {
-            if (!toRestore.contains(it.pkg)) {
-                toRestore.add(it.pkg);
-            }
-        }
-
         dialog(I18n.resourceString(SettingsActivity.this, R.string.text_uninstall_tvos_launcher))
                 .setMessage(I18n.resourceString(this, R.string.uninstall_restore_permissions_explanation))
-                .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_restore_apps_launchers_first), (d, w) -> {
-                    if (!toRestore.isEmpty()) {
-                        CleanYourTv.enablePackagesList(this, toRestore, true, this::revokeAndRedirectToUninstall);
-                    } else {
-                        revokeAndRedirectToUninstall();
-                    }
-                })
-                .setNeutralButton(I18n.resourceString(SettingsActivity.this, R.string.text_skip_restore_continue), (d, w) -> revokeAndRedirectToUninstall())
+                .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_skip_restore_continue), (d, w) -> revokeAndRedirectToUninstall())
                 .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
                 .show();
     }
@@ -2547,18 +2408,6 @@ public class SettingsActivity extends Activity {
                 }
             }
         }));
-    }
-
-    private void promptManualDebloatWarning() {
-        dialog(I18n.resourceString(SettingsActivity.this, R.string.text_manual_debloat_warning))
-                .setMessage(I18n.resourceString(SettingsActivity.this, R.string.message_warning_manual_debloat_lists_all_system_apps_ins))
-                .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_i_understand_open_manual_debloat), (d, w) -> {
-                    cytManualItems = null;
-                    cytManualFilterQuery = "";
-                    openSubMenu("cyt_manual");
-                })
-                .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
-                .show();
     }
 
     // ================================================================ Native Right-Side Sub-Menus
@@ -2624,22 +2473,6 @@ public class SettingsActivity extends Activity {
             subMenuDefaultHome();
         } else if ("check_permissions".equals(subId)) {
             subMenuCheckPermissions();
-        } else if ("cyt_models".equals(subId)) {
-            subMenuCytModels();
-        } else if ("cyt_models_all".equals(subId)) {
-            subMenuCytAllModels();
-        } else if ("cyt_models_scan".equals(subId)) {
-            subMenuCytScannedModels();
-        } else if ("cyt_debloat".equals(subId)) {
-            subMenuCytDebloat();
-        } else if ("cyt_launchers".equals(subId)) {
-            subMenuCytSystemLaunchers();
-        } else if ("cyt_manual".equals(subId)) {
-            subMenuCytManualDebloat();
-        } else if ("cyt_saved".equals(subId)) {
-            subMenuCytSavedDisabled();
-        } else if ("cyt_restore".equals(subId)) {
-            subMenuCytRestore();
         }
     }
 
@@ -3446,7 +3279,12 @@ public class SettingsActivity extends Activity {
 
     private void subMenuControlPanelActivities(String actionKey, String pkg) {
         String actionTitle = controlPanelActionTitle(actionKey);
-        String appLabel = CleanYourTv.resolvePackageLabel(this, pkg);
+        String label0 = pkg;
+        try {
+            label0 = getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(pkg, 0)).toString();
+        } catch (Throwable ignored) {
+        }
+        final String appLabel = label0;
         mainHeadView.setText(appLabel + " — " + I18n.resourceString(SettingsActivity.this, R.string.text_choose_activity));
         backSubMenuRow();
         section(I18n.resourceString(SettingsActivity.this, R.string.text_activities_in) + appLabel);
@@ -3673,10 +3511,6 @@ public class SettingsActivity extends Activity {
                     }));
                 });
 
-        twoLineRow(I18n.resourceString(SettingsActivity.this, R.string.text_2_disable_system_launchers_google_tv_and),
-                () -> CleanYourTv.getSystemLaunchersSummary(this),
-                () -> openSubMenu("cyt_launchers"));
-
         twoLineRow(I18n.resourceString(SettingsActivity.this, R.string.text_3_fix_home_button_via_accessibility_butt),
                 () -> ButtonMapper.isHomeFixEnabled(this)
                         ? I18n.resourceString(SettingsActivity.this, R.string.text_on_pressing_home_launches_tvos_launcher)
@@ -3728,706 +3562,6 @@ public class SettingsActivity extends Activity {
                 () -> Perms.requestLocation(this));
     }
 
-    // ---------------- CleanYourTV Native Right-Side Sub-Menus ----------------
-
-    private void subMenuCytModels() {
-        int modelCount = CleanYourTv.loadIndex(this).size();
-        CleanYourTv.HardwareMatchResult hw = CleanYourTv.findHardwareMatches(this);
-        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.text_choose_tv_model_eb4b40));
-        backSubMenuRow();
-
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_actions));
-        twoLineRow(I18n.resourceString(SettingsActivity.this, R.string.text_scan_installed_system_apps_via_adb),
-                () -> I18n.resourceString(SettingsActivity.this, R.string.text_pull_full_app_list_from_adb_and_match_mo_795599),
-                () -> {
-                    cytScannedMatches = null;
-                    openSubMenu("cyt_models_scan");
-                });
-        twoLineRow(I18n.resourceString(SettingsActivity.this, R.string.message_browse_search_all_1_s_tv_models, modelCount),
-                () -> I18n.resourceString(SettingsActivity.this, R.string.text_view_or_filter_the_complete_list_of_supp),
-                () -> {
-                    cytModelFilterQuery = "";
-                    openSubMenu("cyt_models_all");
-                });
-
-        String currentSlug = CleanYourTv.getSelectedModelSlug(this);
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_matching_models_for) + hw.deviceDescription);
-        if (hw.candidates.isEmpty()) {
-            infoNote(I18n.resourceString(this, hw.deviceDescription.isEmpty()
-                    ? R.string.cyt_no_direct_model_empty : R.string.cyt_no_direct_model, hw.deviceDescription));
-        } else {
-            for (CleanYourTv.ModelMatch m : hw.candidates) {
-                final CleanYourTv.ModelEntry entry = m.entry;
-                boolean isCurrent = entry.slug.equalsIgnoreCase(currentSlug);
-                choiceRow(entry.title,
-                        "[" + entry.slug + "]  •  " + m.reason,
-                        isCurrent,
-                        () -> selectCytModelAndProceed(entry));
-            }
-        }
-    }
-
-    private void selectCytModelAndProceed(CleanYourTv.ModelEntry entry) {
-        CleanYourTv.setSelectedModel(this, entry);
-        cytChecklistItems = null;
-        loadAdvancedSummariesAsync();
-        final boolean autoDebloat = cytAutoContinueToDebloat;
-        cytAutoContinueToDebloat = false;
-        CleanYourTv.promptCleanUpUnnecessaryFiles(this, entry, () -> {
-            loadAdvancedSummariesAsync();
-            if (autoDebloat) {
-                subMenuStack.clear();
-                subMenuParentFocusIdx.clear();
-                subMenuStack.add("");
-                subMenuParentFocusIdx.add(1);
-                activeSubMenu = "cyt_debloat";
-                rebuildMainRows();
-                focusFirstRow();
-            } else {
-                subMenuStack.clear();
-                subMenuParentFocusIdx.clear();
-                activeSubMenu = null;
-                rebuildMainRows();
-                focusFirstRow();
-                showStatusMsg(I18n.resourceString(this, entry.title.isEmpty()
-                        ? R.string.cyt_selected_model_empty : R.string.cyt_selected_model, entry.title));
-            }
-        });
-    }
-
-    private void subMenuCytScannedModels() {
-        int modelCount = CleanYourTv.loadIndex(this).size();
-        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.text_models_by_system_app_similarity));
-        backSubMenuRow();
-
-        if (cytScannedMatches == null) {
-            if (!cytScanningApps) {
-                cytScanningApps = true;
-                new Thread(() -> {
-                    Set<String> installed = CleanYourTv.fetchInstalledPackages(this, null, null);
-                    List<CleanYourTv.ModelMatch> matches = CleanYourTv.findPackageSimilarityMatches(this, installed);
-                    runOnUiThread(() -> {
-                        cytScanningApps = false;
-                        cytScannedCount = installed.size();
-                        cytScannedMatches = matches;
-                        if (!isFinishing() && "cyt_models_scan".equals(activeSubMenu)) {
-                            rebuildMainRows();
-                        }
-                    });
-                }, "cyt-submenu-scan").start();
-            }
-            infoNote(I18n.resourceString(SettingsActivity.this, R.string.message_scanning_installed_system_packages_over_adb_and, modelCount));
-            return;
-        }
-
-        section(I18n.resourceString(this, R.string.cyt_closest_matches_scanned, cytScannedCount));
-        String currentSlug = CleanYourTv.getSelectedModelSlug(this);
-        for (CleanYourTv.ModelMatch m : cytScannedMatches) {
-            final CleanYourTv.ModelEntry entry = m.entry;
-            boolean isCurrent = entry.slug.equalsIgnoreCase(currentSlug);
-            choiceRow(entry.title,
-                    "[" + entry.slug + "]  •  " + m.reason,
-                    isCurrent,
-                    () -> selectCytModelAndProceed(entry));
-        }
-    }
-
-    private void subMenuCytAllModels() {
-        int modelCount = CleanYourTv.loadIndex(this).size();
-        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.message_all_1_s_tv_models, modelCount));
-        backSubMenuRow();
-
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_search_filter_by_brand_or_model),
-                () -> cytModelFilterQuery.isEmpty()
-                        ? I18n.resourceString(this, R.string.cyt_all_count, modelCount)
-                        : "\"" + cytModelFilterQuery + "\"",
-                this::promptCytModelFilter);
-        if (!cytModelFilterQuery.isEmpty()) {
-            row(I18n.resourceString(SettingsActivity.this, R.string.text_clear_filter_show_all),
-                    () -> "",
-                    () -> {
-                        cytModelFilterQuery = "";
-                        cytAllModelsPage = 0;
-                        rebuildMainRows();
-                    });
-        } else {
-            section(I18n.resourceString(SettingsActivity.this, R.string.text_quick_brand_filters));
-            String[][] brands = {
-                {"TCL / FFALCON / Thomson", "tcl"},
-                {"Philips / TPVision", "philips"},
-                {"Sony Bravia", "sony"},
-                {"Xiaomi / Mi TV / Redmi", "xiaomi"},
-                {"Hisense / Toshiba", "hisense"},
-                {"Skyworth / Coocaa / Strong", "skyworth"}
-            };
-            for (String[] b : brands) {
-                final String bLabel = b[0];
-                final String bQuery = b[1];
-                row("🏷  " + bLabel, () -> I18n.resourceString(SettingsActivity.this, R.string.text_filter_bf262c), () -> {
-                    cytModelFilterQuery = bQuery;
-                    cytAllModelsPage = 0;
-                    rebuildMainRows();
-                    focusFirstRow();
-                });
-            }
-        }
-
-        List<CleanYourTv.ModelEntry> all = CleanYourTv.loadIndex(this);
-        String q = cytModelFilterQuery.trim().toLowerCase(java.util.Locale.US);
-        List<CleanYourTv.ModelEntry> filtered = new ArrayList<>();
-        for (CleanYourTv.ModelEntry m : all) {
-            if (q.isEmpty()
-                    || m.slug.toLowerCase(java.util.Locale.US).contains(q)
-                    || m.title.toLowerCase(java.util.Locale.US).contains(q)
-                    || m.headerMeta.toLowerCase(java.util.Locale.US).contains(q)) {
-                filtered.add(m);
-            }
-        }
-
-        int total = filtered.size();
-        int totalPages = Math.max(1, (total + CYT_PAGE_SIZE - 1) / CYT_PAGE_SIZE);
-        if (cytAllModelsPage >= totalPages) cytAllModelsPage = totalPages - 1;
-        if (cytAllModelsPage < 0) cytAllModelsPage = 0;
-        int start = cytAllModelsPage * CYT_PAGE_SIZE;
-        int end = Math.min(total, start + CYT_PAGE_SIZE);
-
-        if (totalPages > 1) {
-            section(I18n.resourceString(this, R.string.cyt_page_range,
-                    cytAllModelsPage + 1, totalPages, start + 1, end, total));
-            if (cytAllModelsPage > 0) {
-                row("⬅  " + I18n.resourceString(SettingsActivity.this, R.string.text_previous_page),
-                        () -> (cytAllModelsPage) + " / " + totalPages,
-                        () -> {
-                            cytAllModelsPage--;
-                            rebuildMainRows();
-                            focusFirstRow();
-                        });
-            }
-            if (cytAllModelsPage + 1 < totalPages) {
-                row(I18n.resourceString(SettingsActivity.this, R.string.text_next_page) + "  ➡",
-                        () -> (cytAllModelsPage + 2) + " / " + totalPages,
-                        () -> {
-                            cytAllModelsPage++;
-                            rebuildMainRows();
-                            focusFirstRow();
-                        });
-            }
-        }
-
-        String currentSlug = CleanYourTv.getSelectedModelSlug(this);
-        section(I18n.resourceString(this, R.string.cyt_models_count, total));
-        for (int i = start; i < end; i++) {
-            final CleanYourTv.ModelEntry entry = filtered.get(i);
-            boolean isCurrent = entry.slug.equalsIgnoreCase(currentSlug);
-            choiceRow(entry.title,
-                    "[" + entry.slug + "]  •  " + entry.packages.size() + " " + I18n.resourceString(SettingsActivity.this, R.string.text_packages),
-                    isCurrent,
-                    () -> selectCytModelAndProceed(entry));
-        }
-
-        if (totalPages > 1) {
-            section(I18n.resourceString(SettingsActivity.this, R.string.text_page_navigation));
-            if (cytAllModelsPage + 1 < totalPages) {
-                row(I18n.resourceString(SettingsActivity.this, R.string.text_next_page) + "  ➡",
-                        () -> I18n.resourceString(this, R.string.cyt_page_number, cytAllModelsPage + 2, totalPages),
-                        () -> {
-                            cytAllModelsPage++;
-                            rebuildMainRows();
-                            focusFirstRow();
-                        });
-            }
-            if (cytAllModelsPage > 0) {
-                row("⬅  " + I18n.resourceString(SettingsActivity.this, R.string.text_previous_page),
-                        () -> I18n.resourceString(this, R.string.cyt_page_number, cytAllModelsPage, totalPages),
-                        () -> {
-                            cytAllModelsPage--;
-                            rebuildMainRows();
-                            focusFirstRow();
-                        });
-            }
-        }
-    }
-
-    private void promptCytModelFilter() {
-        android.widget.EditText in = new android.widget.EditText(this);
-        in.setSingleLine(true);
-        in.setHint(I18n.resourceString(SettingsActivity.this, R.string.text_e_g_tcl_philips_sony_hisense_xiaomi));
-        in.setText(cytModelFilterQuery);
-        in.setSelection(in.getText().length());
-        int pad = u(14);
-        FrameLayout box = new FrameLayout(this);
-        box.setPaddingRelative(pad, pad / 2, pad, 0);
-        box.addView(in);
-        AlertDialog dlg = dialog(I18n.resourceString(SettingsActivity.this, R.string.text_filter_tv_models))
-                .setView(box)
-                .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_filter_b3bfd1), (d, w) -> {
-                    cytModelFilterQuery = in.getText().toString().trim();
-                    cytAllModelsPage = 0;
-                    rebuildMainRows();
-                })
-                .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
-                .show();
-        Ui.setupDialogEditText(in, dlg);
-        in.requestFocus();
-    }
-
-    private void subMenuCytDebloat() {
-        String slug = CleanYourTv.getSelectedModelSlug(this);
-        final CleanYourTv.ModelEntry model = CleanYourTv.findModelBySlug(this, slug);
-        if (model == null) {
-            cytAutoContinueToDebloat = true;
-            activeSubMenu = "cyt_models";
-            subMenuCytModels();
-            return;
-        }
-
-        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.text_debloat_tv_af7d50) + model.title);
-        backSubMenuRow();
-
-        if (cytChecklistItems == null || !slug.equals(cytChecklistSlug)) {
-            if (!cytChecklistLoading) {
-                cytChecklistLoading = true;
-                new Thread(() -> {
-                    Set<String> enabled = new HashSet<>();
-                    Set<String> disabled = new HashSet<>();
-                    Set<String> installed = CleanYourTv.fetchInstalledPackages(this, enabled, disabled);
-                    boolean hasSetupwraith = installed.contains("com.google.android.tungsten.setupwraith");
-                    boolean isGoogleTv = hasSetupwraith || installed.contains("com.google.android.apps.tv.launcherx");
-                    boolean wifiOwned = false;
-                    if (isGoogleTv) {
-                        try {
-                            String wifiDump = LocalAdb.execShellOutput(this, "dumpsys wifi | grep -o 'cname=[^ ]*'");
-                            if (wifiDump != null && wifiDump.contains("com.google.android.tungsten.setupwraith")) {
-                                wifiOwned = true;
-                            }
-                        } catch (Throwable ignored) {
-                        }
-                    }
-                    List<CleanYourTv.DebloatItem> built = CleanYourTv.buildChecklistForModel(this, slug, installed, false);
-                    final boolean fGoogle = isGoogleTv;
-                    final boolean fWifi = wifiOwned;
-                    runOnUiThread(() -> {
-                        cytChecklistLoading = false;
-                        cytChecklistSlug = slug;
-                        cytCachedEnabledPkgs = enabled;
-                        cytChecklistIsGoogleTv = fGoogle;
-                        cytChecklistWifiOwnedBySetupwraith = fWifi;
-                        cytChecklistItems = built;
-                        if (!isFinishing() && "cyt_debloat".equals(activeSubMenu)) {
-                            rebuildMainRows();
-                        }
-                    });
-                }, "cyt-submenu-debloat").start();
-            }
-            infoNote(I18n.resourceString(this, model.title.isEmpty()
-                    ? R.string.cyt_checking_model_empty : R.string.cyt_checking_model, model.title));
-            return;
-        }
-
-        if (cytChecklistItems.isEmpty()) {
-            infoNote(I18n.resourceString(this, model.title.isEmpty()
-                    ? R.string.cyt_no_model_packages_empty : R.string.cyt_no_model_packages, model.title));
-            row(I18n.resourceString(SettingsActivity.this, R.string.text_scan_installed_system_apps_to_find_match),
-                    () -> chev(),
-                    () -> {
-                        cytScannedMatches = null;
-                        openSubMenu("cyt_models_scan");
-                    });
-            return;
-        }
-
-        if (cytChecklistIsGoogleTv) {
-            section(I18n.resourceString(SettingsActivity.this, R.string.text_google_tv_wi_fi_notice));
-            infoNote(cytChecklistWifiOwnedBySetupwraith
-                    ? I18n.resourceString(SettingsActivity.this, R.string.text_your_wi_fi_network_is_currently_owned_by)
-                    : I18n.resourceString(SettingsActivity.this, R.string.text_on_google_tv_if_you_disable_setupwraith));
-            row(I18n.resourceString(SettingsActivity.this, R.string.text_open_wi_fi_settings),
-                    () -> chev(),
-                    () -> {
-                        Intent wifi = new Intent(Settings.ACTION_WIFI_SETTINGS);
-                        if (!Suggestions.start(this, wifi)) {
-                            Suggestions.start(this, new Intent(Settings.ACTION_SETTINGS));
-                        }
-                    });
-        }
-
-        int selectedCount = 0;
-        for (CleanYourTv.DebloatItem it : cytChecklistItems) {
-            if (it.checked) selectedCount++;
-        }
-        final int finalSelectedCount = selectedCount;
-
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_actions));
-        row(I18n.resourceString(this, R.string.cyt_disable_selected_packages, finalSelectedCount),
-                () -> I18n.resourceString(SettingsActivity.this, R.string.text_run_via_adb),
-                () -> {
-                    List<String> toDisable = new ArrayList<>();
-                    for (CleanYourTv.DebloatItem it : cytChecklistItems) {
-                        if (it.checked) toDisable.add(it.pkg);
-                    }
-                    if (toDisable.isEmpty()) {
-                        showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.text_select_at_least_one_package_first));
-                        return;
-                    }
-                    CleanYourTv.executeDebloatPackages(this, model.title, toDisable, () -> {
-                        cytChecklistItems = null;
-                        rebuildMainRows();
-                    });
-                });
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_select_all_select_none),
-                () -> finalSelectedCount + " / " + cytChecklistItems.size(),
-                () -> {
-                    boolean anyUnchecked = false;
-                    for (CleanYourTv.DebloatItem it : cytChecklistItems) {
-                        if (!it.checked) {
-                            anyUnchecked = true;
-                            break;
-                        }
-                    }
-                    for (CleanYourTv.DebloatItem it : cytChecklistItems) {
-                        it.checked = anyUnchecked;
-                    }
-                    rebuildMainRows();
-                });
-
-        section(I18n.resourceString(this, R.string.cyt_packages_on_tv, cytChecklistItems.size()));
-        for (CleanYourTv.DebloatItem it : cytChecklistItems) {
-            final CleanYourTv.DebloatItem item = it;
-            boolean alreadyDisabled = !cytCachedEnabledPkgs.isEmpty() && !cytCachedEnabledPkgs.contains(item.pkg);
-            String tag = alreadyDisabled
-                    ? I18n.resourceString(SettingsActivity.this, R.string.text_already_disabled)
-                    : (item.optionalChoice ? I18n.resourceString(SettingsActivity.this, R.string.text_optional) : "");
-            String sub = item.pkg + (item.description.isEmpty() ? "" : "  •  " + item.description);
-            choiceRow(item.appLabel + tag, sub, item.checked, () -> {
-                item.checked = !item.checked;
-                rebuildMainRows();
-            });
-        }
-    }
-
-    private void subMenuCytSystemLaunchers() {
-        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.text_disable_system_launchers_13dcb9));
-        backSubMenuRow();
-
-        if (!cytLaunchersSyncedAdb) {
-            cytLaunchersSyncedAdb = true;
-            new Thread(() -> {
-                Set<String> enabled = new HashSet<>();
-                Set<String> disabled = new HashSet<>();
-                Set<String> installed = CleanYourTv.fetchInstalledPackages(this, enabled, disabled);
-                runOnUiThread(() -> {
-                    cytCachedInstalledPkgs = installed;
-                    cytCachedEnabledPkgs = enabled;
-                    if (!isFinishing() && "cyt_launchers".equals(activeSubMenu)) {
-                        rebuildMainRows();
-                    }
-                });
-            }, "cyt-sync-launchers").start();
-        }
-
-        List<CleanYourTv.DebloatItem> launchers = CleanYourTv.getInstalledSystemLaunchers(
-                this,
-                cytCachedInstalledPkgs.isEmpty() ? null : cytCachedInstalledPkgs,
-                cytCachedEnabledPkgs.isEmpty() ? null : cytCachedEnabledPkgs);
-        if (launchers.isEmpty()) {
-            infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_no_stock_android_tv_google_tv_oem_launch));
-            return;
-        }
-
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_one_tap_actions));
-        twoLineRow(I18n.resourceString(SettingsActivity.this, R.string.text_disable_all_stock_launchers_set_tvos_lau),
-                () -> I18n.resourceString(SettingsActivity.this, R.string.text_disable_all),
-                () -> {
-                    List<String> toDisable = new ArrayList<>();
-                    for (CleanYourTv.DebloatItem it : launchers) {
-                        toDisable.add(it.pkg);
-                    }
-                    CleanYourTv.executeDebloatPackages(this, I18n.resourceString(SettingsActivity.this, R.string.text_system_launchers_d659b5), toDisable, () -> {
-                        cytLaunchersSyncedAdb = false;
-                        rebuildMainRows();
-                    });
-                });
-        twoLineRow(I18n.resourceString(SettingsActivity.this, R.string.text_re_enable_all_stock_launchers),
-                () -> I18n.resourceString(SettingsActivity.this, R.string.text_enable_all),
-                () -> {
-                    List<String> toEnable = new ArrayList<>();
-                    for (CleanYourTv.DebloatItem it : launchers) {
-                        toEnable.add(it.pkg);
-                    }
-                    CleanYourTv.enablePackagesList(this, toEnable, false, () -> {
-                        cytLaunchersSyncedAdb = false;
-                        rebuildMainRows();
-                    });
-                });
-
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_installed_system_launchers_on_this_tv_s, launchers.size()));
-        for (CleanYourTv.DebloatItem it : launchers) {
-            final CleanYourTv.DebloatItem item = it;
-            boolean isEnabled = item.checked;
-            String badge = isEnabled
-                    ? I18n.resourceString(SettingsActivity.this, R.string.text_enabled_tap_to_disable_fff589)
-                    : I18n.resourceString(SettingsActivity.this, R.string.text_disabled_tap_to_enable_85233e);
-            choiceRow(item.appLabel + badge,
-                    item.pkg + "  •  " + item.description,
-                    !isEnabled,
-                    () -> CleanYourTv.toggleSinglePackage(this, item.pkg, isEnabled, false, () -> {
-                        cytLaunchersSyncedAdb = false;
-                        rebuildMainRows();
-                    }));
-        }
-
-        infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_checked_items_are_currently_disabled_dis));
-    }
-
-    private void subMenuCytManualDebloat() {
-        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.text_manual_debloat_all_system_apps_22aced));
-        backSubMenuRow();
-
-        // Populate immediately from PackageManager (instant with QUERY_ALL_PACKAGES + cached labels)
-        if (cytManualItems == null) {
-            cytManualItems = CleanYourTv.getAllSystemAppsForManualDebloat(
-                    this,
-                    cytCachedInstalledPkgs.isEmpty() ? null : cytCachedInstalledPkgs,
-                    cytCachedEnabledPkgs.isEmpty() ? null : cytCachedEnabledPkgs);
-            if (!cytManualLoading) {
-                cytManualLoading = true;
-                new Thread(() -> {
-                    Set<String> enabled = new HashSet<>();
-                    Set<String> disabled = new HashSet<>();
-                    Set<String> installed = CleanYourTv.fetchInstalledPackages(this, enabled, disabled);
-                    List<CleanYourTv.DebloatItem> allSys = CleanYourTv.getAllSystemAppsForManualDebloat(this, installed, enabled);
-                    runOnUiThread(() -> {
-                        cytManualLoading = false;
-                        cytCachedInstalledPkgs = installed;
-                        cytCachedEnabledPkgs = enabled;
-                        cytManualItems = allSys;
-                        if (!isFinishing() && "cyt_manual".equals(activeSubMenu)) {
-                            rebuildMainRows();
-                        }
-                    });
-                }, "cyt-submenu-manual").start();
-            }
-        }
-
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_filter_system_apps_b26cf2),
-                () -> cytManualFilterQuery.isEmpty() ? I18n.resourceString(SettingsActivity.this, R.string.text_all_s, cytManualItems.size()) : "\"" + cytManualFilterQuery + "\"",
-                this::promptCytManualFilter);
-        if (!cytManualFilterQuery.isEmpty()) {
-            row(I18n.resourceString(SettingsActivity.this, R.string.text_clear_filter),
-                    () -> "",
-                    () -> {
-                        cytManualFilterQuery = "";
-                        cytManualPage = 0;
-                        rebuildMainRows();
-                    });
-        }
-
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_refresh_system_app_list),
-                () -> "",
-                () -> {
-                    cytManualItems = null;
-                    cytManualPage = 0;
-                    rebuildMainRows();
-                });
-
-        String q = cytManualFilterQuery.trim().toLowerCase(java.util.Locale.US);
-        List<CleanYourTv.DebloatItem> filtered = new ArrayList<>();
-        for (CleanYourTv.DebloatItem it : cytManualItems) {
-            if (q.isEmpty()
-                    || it.appLabel.toLowerCase(java.util.Locale.US).contains(q)
-                    || it.pkg.toLowerCase(java.util.Locale.US).contains(q)) {
-                filtered.add(it);
-            }
-        }
-
-        int total = filtered.size();
-        int totalPages = Math.max(1, (total + CYT_PAGE_SIZE - 1) / CYT_PAGE_SIZE);
-        if (cytManualPage >= totalPages) cytManualPage = totalPages - 1;
-        if (cytManualPage < 0) cytManualPage = 0;
-        int start = cytManualPage * CYT_PAGE_SIZE;
-        int end = Math.min(total, start + CYT_PAGE_SIZE);
-
-        if (totalPages > 1) {
-            section(I18n.resourceString(this, R.string.cyt_page_range,
-                    cytManualPage + 1, totalPages, start + 1, end, total));
-            if (cytManualPage > 0) {
-                row("⬅  " + I18n.resourceString(SettingsActivity.this, R.string.text_previous_page),
-                        () -> (cytManualPage) + " / " + totalPages,
-                        () -> {
-                            cytManualPage--;
-                            rebuildMainRows();
-                            focusFirstRow();
-                        });
-            }
-            if (cytManualPage + 1 < totalPages) {
-                row(I18n.resourceString(SettingsActivity.this, R.string.text_next_page) + "  ➡",
-                        () -> (cytManualPage + 2) + " / " + totalPages,
-                        () -> {
-                            cytManualPage++;
-                            rebuildMainRows();
-                            focusFirstRow();
-                        });
-            }
-        }
-
-        section(I18n.resourceString(this, R.string.cyt_all_system_apps, total));
-        for (int i = start; i < end; i++) {
-            final CleanYourTv.DebloatItem item = filtered.get(i);
-            final boolean isCurrentlyEnabled = item.checked;
-            final boolean isCritical = CleanYourTv.isCriticalProtectedService(item.pkg, item.appLabel);
-            String statusTag = isCritical && isCurrentlyEnabled
-                    ? I18n.resourceString(SettingsActivity.this, R.string.text_critical_system_service_protected)
-                    : (isCurrentlyEnabled
-                            ? I18n.resourceString(SettingsActivity.this, R.string.text_enabled)
-                            : I18n.resourceString(SettingsActivity.this, R.string.text_disabled_31f3e7));
-            String sub = item.pkg + "  •  " + item.description;
-            choiceRow(item.appLabel + statusTag, sub, !isCurrentlyEnabled, () -> {
-                if (isCurrentlyEnabled && isCritical) {
-                    dialog(I18n.resourceString(SettingsActivity.this, R.string.text_critical_system_service))
-                            .setMessage(CleanYourTv.labelAndPackageMessage(this, R.string.cyt_critical_service_warning,
-                                    R.string.cyt_critical_service_warning_hebrew_fallback, item.appLabel, item.pkg))
-                            .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_ok), null)
-                            .show();
-                } else if (isCurrentlyEnabled && item.optionalChoice) {
-                    dialog(I18n.resourceString(SettingsActivity.this, R.string.text_core_system_package))
-                            .setMessage(CleanYourTv.labelAndPackageMessage(this, R.string.cyt_core_package_warning,
-                                    R.string.cyt_core_package_warning_hebrew_fallback, item.appLabel, item.pkg))
-                            .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_disable_anyway), (d, w) -> {
-                                CleanYourTv.toggleSinglePackage(this, item.pkg, true, true, () -> {
-                                    item.checked = false;
-                                    cytCachedEnabledPkgs.remove(item.pkg);
-                                    rebuildMainRows();
-                                });
-                            })
-                            .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
-                            .show();
-                } else {
-                    CleanYourTv.toggleSinglePackage(this, item.pkg, isCurrentlyEnabled, true, () -> {
-                        item.checked = !isCurrentlyEnabled;
-                        if (item.checked) {
-                            cytCachedEnabledPkgs.add(item.pkg);
-                        } else {
-                            cytCachedEnabledPkgs.remove(item.pkg);
-                        }
-                        rebuildMainRows();
-                    });
-                }
-            });
-        }
-
-        if (totalPages > 1) {
-            section(I18n.resourceString(SettingsActivity.this, R.string.text_page_navigation));
-            if (cytManualPage + 1 < totalPages) {
-                row(I18n.resourceString(SettingsActivity.this, R.string.text_next_page) + "  ➡",
-                        () -> I18n.resourceString(this, R.string.cyt_page_number, cytManualPage + 2, totalPages),
-                        () -> {
-                            cytManualPage++;
-                            rebuildMainRows();
-                            focusFirstRow();
-                        });
-            }
-            if (cytManualPage > 0) {
-                row("⬅  " + I18n.resourceString(SettingsActivity.this, R.string.text_previous_page),
-                        () -> I18n.resourceString(this, R.string.cyt_page_number, cytManualPage, totalPages),
-                        () -> {
-                            cytManualPage--;
-                            rebuildMainRows();
-                            focusFirstRow();
-                        });
-            }
-        }
-    }
-
-    private void promptCytManualFilter() {
-        android.widget.EditText in = new android.widget.EditText(this);
-        in.setSingleLine(true);
-        in.setHint(I18n.resourceString(SettingsActivity.this, R.string.text_app_name_or_package_name));
-        in.setText(cytManualFilterQuery);
-        in.setSelection(in.getText().length());
-        int pad = u(14);
-        FrameLayout box = new FrameLayout(this);
-        box.setPaddingRelative(pad, pad / 2, pad, 0);
-        box.addView(in);
-        AlertDialog dlg = dialog(I18n.resourceString(SettingsActivity.this, R.string.text_filter_system_apps_f2c530))
-                .setView(box)
-                .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_filter_b3bfd1), (d, w) -> {
-                    cytManualFilterQuery = in.getText().toString().trim();
-                    cytManualPage = 0;
-                    rebuildMainRows();
-                })
-                .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
-                .show();
-        Ui.setupDialogEditText(in, dlg);
-        in.requestFocus();
-    }
-
-    private void subMenuCytSavedDisabled() {
-        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.text_disabled_apps_backup));
-        backSubMenuRow();
-
-        List<String> saved = CleanYourTv.getSavedDisabledPackages(this);
-        if (saved.isEmpty()) {
-            infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_no_disabled_packages_have_been_recorded));
-            return;
-        }
-
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_actions));
-        row(I18n.resourceString(this, R.string.cyt_restore_all_saved_packages, saved.size()),
-                () -> I18n.resourceString(SettingsActivity.this, R.string.text_restore_all_0aeae4),
-                () -> CleanYourTv.enablePackagesList(this, saved, true, this::rebuildMainRows));
-
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_saved_disabled_packages_tap_to_re_enable));
-        PackageManager pm = getPackageManager();
-        for (String pkg : saved) {
-            final String p = pkg;
-            String label = CleanYourTv.resolvePackageLabel(this, p);
-            boolean enabledNow = false;
-            try {
-                ApplicationInfo ai = pm.getApplicationInfo(p, 0);
-                enabledNow = (ai != null && ai.enabled);
-            } catch (Throwable ignored) {
-            }
-            String st = enabledNow ? I18n.resourceString(SettingsActivity.this, R.string.text_enabled) : I18n.resourceString(SettingsActivity.this, R.string.text_disabled_tap_to_enable_ad587c);
-            choiceRow(label + st, p, !enabledNow, () -> {
-                CleanYourTv.enablePackagesList(this, Collections.singletonList(p), false, this::rebuildMainRows);
-            });
-        }
-    }
-
-    private void subMenuCytRestore() {
-        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.text_restore_debloated_apps_2f2301));
-        backSubMenuRow();
-
-        List<String> saved = CleanYourTv.getSavedDisabledPackages(this);
-        String slug = CleanYourTv.getSelectedModelSlug(this);
-        CleanYourTv.ModelEntry model = CleanYourTv.findModelBySlug(this, slug);
-
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_restore_options));
-        if (!saved.isEmpty()) {
-            twoLineRow(I18n.resourceString(this, R.string.cyt_restore_saved_disabled_apps, saved.size()),
-                    () -> I18n.resourceString(SettingsActivity.this, R.string.text_re_enable_all_packages_disabled_by_clean),
-                    () -> CleanYourTv.enablePackagesList(this, saved, true, this::rebuildMainRows));
-        }
-        if (model != null && !model.packages.isEmpty()) {
-            twoLineRow(I18n.resourceString(this, model.title.isEmpty()
-                            ? R.string.cyt_restore_selected_model_empty : R.string.cyt_restore_selected_model,
-                            model.title, model.packages.size()),
-                    () -> I18n.resourceString(this, model.slug.isEmpty()
-                            ? R.string.cyt_reenable_model_packages_empty : R.string.cyt_reenable_model_packages, model.slug),
-                    () -> CleanYourTv.enablePackagesList(this, model.packages, true, this::rebuildMainRows));
-        }
-        if (saved.isEmpty() && model == null) {
-            infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_no_saved_disabled_app_backup_was_found_a));
-            row(I18n.resourceString(SettingsActivity.this, R.string.text_choose_tv_model_6fead7),
-                    () -> chev(),
-                    () -> {
-                        cytAutoContinueToDebloat = false;
-                        openSubMenu("cyt_models");
-                    });
-        }
-    }
-
-    // ================================================================ Row Builders (.shead, .srow)
 
     private Bitmap getSceneThumb(String assetPath, int reqW, int reqH) {
         String key = assetPath + ":" + reqW + "x" + reqH;

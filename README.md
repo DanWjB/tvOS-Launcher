@@ -11,8 +11,9 @@ simplified and reworked to look and behave more like Apple's tvOS home screen.
   `HomeDashboard.java` is a no-op stub kept only so the home screens compile.
 - Releases are signed with this fork's own key, so they do not update over upstream builds.
 
-Still present from upstream and slated for review: CleanYourTv (stock-launcher debloat helper),
-Button Mapper, Recent Apps, App Lock/profiles, and the multi-language UI.
+- CleanYourTv (the on-TV debloater that downloads and runs a third-party archive, and can disable your stock launcher) is removed. The Home button is handled by the Accessibility Home-button fix instead.
+
+Still present from upstream and slated for review: Button Mapper, Recent Apps, App Lock/profiles, and the multi-language UI.
 
 ## Build
 

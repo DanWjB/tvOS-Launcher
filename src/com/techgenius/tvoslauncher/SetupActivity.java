@@ -989,11 +989,6 @@ public class SetupActivity extends Activity {
                 isDef,
                 () -> runAdbTroubleshootStep(this::executeStep1SetDefaultLauncherViaAdb));
 
-        option(l, I18n.resourceString(SetupActivity.this, R.string.text_step_2_disable_system_launchers_google_t),
-                CleanYourTv.getSystemLaunchersSummary(this),
-                !Perms.hasEnabledStockLauncher(this),
-                () -> runAdbTroubleshootStep(() -> CleanYourTv.showDisableSystemLaunchersDialog(this, () -> show(index, 0))));
-
         boolean homeFixOn = ButtonMapper.isHomeFixEnabled(this);
         option(l, I18n.resourceString(SetupActivity.this, R.string.text_step_3_fix_home_button_via_accessibility),
                 homeFixOn

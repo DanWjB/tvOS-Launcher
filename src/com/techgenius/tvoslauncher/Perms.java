@@ -293,7 +293,6 @@ final class Perms {
 
         String[] items = {
             I18n.resourceString(a, R.string.text_set_default_via_local_adb_recommended),
-            I18n.resourceString(a, R.string.text_disable_stock_tv_launchers_tcl_philips_g),
             I18n.resourceString(a, R.string.text_enable_home_button_fix_accessibility_rem),
             I18n.resourceString(a, R.string.text_open_android_default_home_settings)
         };
@@ -309,9 +308,6 @@ final class Perms {
                                     android.widget.Toast.makeText(a,
                                             I18n.resourceString(a, R.string.text_default_home_launcher_set_via_adb),
                                             android.widget.Toast.LENGTH_SHORT).show();
-                                    if (hasEnabledStockLauncher(a)) {
-                                        CleanYourTv.showDisableSystemLaunchersDialog(a, null);
-                                    }
                                 } else {
                                     lastResort(a, I18n.resourceString(a, R.string.text_home_screen),
                                             "adb shell cmd role add-role-holder --user 0 android.app.role.HOME com.techgenius.tvoslauncher\n"
@@ -321,9 +317,6 @@ final class Perms {
                             }));
                             break;
                         case 1:
-                            CleanYourTv.showDisableSystemLaunchersDialog(a, null);
-                            break;
-                        case 2:
                             ButtonMapper.setHomeFixEnabled(a, true);
                             if (!ButtonMapper.isServiceEnabled(a)) {
                                 if (LocalAdb.hasWriteSecureSettings(a) && LocalAdb.repairPermissionsViaSecureSettings(a)) {
@@ -342,7 +335,7 @@ final class Perms {
                                     I18n.resourceString(a, R.string.text_home_button_fix_enabled_d7a9be),
                                     android.widget.Toast.LENGTH_SHORT).show();
                             break;
-                        case 3:
+                        case 2:
                             openSystemHomeSettingsUi(a);
                             break;
                     }
