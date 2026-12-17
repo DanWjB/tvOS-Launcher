@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="cinema_trailer_error">לא ניתן להפעיל את הקדימון.</string>
     <string name="message_no_place_found">"לא נמצא מקום בשם \"%1$s\"."</string>
     <string name="message_location_set">"המיקום הוגדר: %1$s."</string>
-    <string name="message_update_current">"הגרסה המותקנת היא העדכנית ביותר (v%1$s)"</string>
-    <string name="message_update_changelog">"רשימת שינויים — v%1$s"</string>
-    <string name="message_update_downloading">"מתבצעת הורדה של עדכון v%1$s…"</string>
-    <string name="message_update_installing_adb">"מתבצעת התקנה אוטומטית של עדכון v%1$s באמצעות ADB…"</string>
-    <string name="message_update_available_details">"גרסה חדשה של tvOS Launcher זמינה ב-GitHub.\nהגרסה הנוכחית: v%1$s  ←  הגרסה החדשה: v%2$s\n\n%3$s"</string>
     <string name="message_cloud_sign_in">"התחברות ל-%1$s"</string>
     <string name="message_cloud_unreachable">"אין תקשורת עם %1$s"</string>
     <string name="message_cloud_unreachable_retry">"אין תקשורת עם %1$s. כדי לנסות שוב, יש לסמן את האריח מחדש."</string>
@@ -23,17 +17,12 @@
     <string name="message_app_hidden">"%1$s הוסתרה (הגדרות &gt; אפליקציות &gt; אפליקציות מוסתרות)"</string>
     <string name="message_app_back_home">"%1$s חזרה למסך הבית"</string>
     <string name="message_app_restored_home">"%1$s הוחזרה למסך הבית."</string>
-    <string name="message_delete_profile">"למחוק את \"%1$s\"?"</string>
     <string name="search_open_in">"▶  פתיחה ב-%1$s"</string>
     <string name="search_get_app">"התקנת %1$s"</string>
     <string name="message_removed">"הוסר: %1$s"</string>
     <string name="message_refreshing">"מתבצע רענון"</string>
     <string name="message_not_available_on_tv">"לא זמין בטלוויזיה זו"</string>
     <string name="message_use_arrows_to_move">"הזזה בעזרת החצים · OK לסיום"</string>
-    <string name="news_age_now">"עכשיו"</string>
-    <string name="news_age_yesterday">"אתמול"</string>
-    <string name="news_age_minutes">"לפני %1$s דק׳"</string>
-    <string name="news_age_hours">"לפני %1$s שע׳"</string>
     <plurals name="news_age_days">
         <item quantity="other">"לפני %1$s ימים"</item>
     </plurals>
@@ -60,8 +49,6 @@
     <string name="text_account" formatted="false">"חשבון"</string>
     <string name="text_active_42209d" formatted="false">"פעילות"</string>
     <string name="text_active_60b543" formatted="false">"פעיל"</string>
-    <string name="text_active_in_accessibility" formatted="false">"פעיל בהגדרות הנגישות"</string>
-    <string name="text_active_set_as_default_home_launcher" formatted="false">"פעיל — מוגדר כמסך הבית המוגדר כברירת מחדל"</string>
     <string name="text_active_works_in_all_apps" formatted="false">"פעיל (עובד בכל האפליקציות)"</string>
     <string name="text_activities_in" formatted="false">"פעילויות (Activities) באפליקציה "</string>
     <string name="text_adb_connection_status" formatted="false">"סטטוס החיבור ל-ADB"</string>
@@ -70,31 +57,22 @@
     <string name="text_adb_debugging_needed" formatted="false">"נדרש ניפוי באגים ב-ADB"</string>
     <string name="text_adb_enabled_and_switched_to_persistent_a" formatted="false">"ADB הופעל והמעבר למצב ADB קבוע הושלם."</string>
     <string name="text_adb_enabled_not_paired" formatted="false">"ADB מופעל · לא מצומד"</string>
-    <string name="text_adb_install_failed_opening_package_insta" formatted="false">"ההתקנה דרך ADB נכשלה. מתקין החבילות נפתח…"</string>
-    <string name="text_adb_is_active_selecting_install_will_dow" formatted="false">"ADB פעיל — בחירה ב\"התקנה\" תוריד ותתקין את העדכון באופן אוטומטי."</string>
-    <string name="text_adb_is_turned_off_secure_mode_selecting" formatted="false">"ADB כבוי (מצב מאובטח) — בחירה ב\"התקנה\" תוריד את העדכון ותפתח את מתקין החבילות של המערכת."</string>
-    <string name="text_adb_mode_required" formatted="false">"נדרש מצב ADB"</string>
     <string name="text_adb_operating_mode_01f44c" formatted="false">"מצב הפעולה של ADB"</string>
     <string name="text_adb_operating_mode_1c02d4" formatted="false">"מצב הפעולה של ADB"</string>
     <string name="text_adb_paired_and_all_permissions_granted" formatted="false">"ה-ADB צומד וכל ההרשאות הוענקו!"</string>
     <string name="text_adb_security_mode" formatted="false">"ADB ומצב אבטחה"</string>
-    <string name="text_add_a_person_ef7edb" formatted="false">"הוספת אדם…"</string>
-    <string name="text_add_a_person_f14c89" formatted="false">"הוספת אדם"</string>
     <string name="text_add_as_many_custom_wallpapers_as_you_wan" formatted="false">"אפשר להוסיף תמונות רקע מותאמות אישית ללא הגבלה"</string>
     <string name="text_add" formatted="false">"הוספה"</string>
     <string name="text_add_custom_subreddit" formatted="false">"הוספת subreddit מותאם אישית…"</string>
-    <string name="text_add_new_button_to_remap_7d8e68" formatted="false">"+ הוספת לחצן חדש למיפוי…"</string>
     <string name="text_add_new_button_to_remap_e322f7" formatted="false">"הוספת לחצן חדש למיפוי"</string>
     <string name="text_add_new_wallpaper" formatted="false">"הוספת תמונת רקע חדשה…"</string>
     <string name="text_add_subreddit" formatted="false">"הוספת subreddit"</string>
-    <string name="text_add_user" formatted="false">"הוספת משתמש"</string>
     <string name="text_advanced_e7d42a" formatted="false">"מתקדם"</string>
     <string name="text_align_center" formatted="false">"מרכז"</string>
     <string name="text_align_dynamic" formatted="false">"דינמי"</string>
     <string name="text_align_left" formatted="false">"שמאלה"</string>
     <string name="text_align_right" formatted="false">"ימינה"</string>
     <string name="text_all_button_mappings_cleared" formatted="false">"כל מיפויי הלחצנים נוקו."</string>
-    <string name="text_all_permissions_granted_automatically" formatted="false">"כל ההרשאות ניתנו באופן אוטומטי!"</string>
     <string name="text_allow" formatted="false">"מתן הרשאה…"</string>
     <string name="text_allowed" formatted="false">"מותרת"</string>
     <string name="text_ambient_colour_themes_028289" formatted="false">"ערכות צבעים לאווירה…"</string>
@@ -110,16 +88,13 @@
     <string name="text_app_info_c575c9" formatted="false">"פרטי האפליקציה"</string>
     <string name="text_app_layout_reset_to_default" formatted="false">"פריסת האפליקציות אופסה לברירת המחדל."</string>
     <string name="text_app_switch_recents_187" formatted="false">"מעבר בין אפליקציות / אחרונות (187)"</string>
-    <string name="text_appearance" formatted="false">"מראה"</string>
     <string name="text_appearance_and_scenes" formatted="false">"מראה וסצנות"</string>
     <string name="text_application" formatted="false">"אפליקציה"</string>
     <string name="text_applications" formatted="false">"יישומים"</string>
     <string name="text_apply" formatted="false">"החלה"</string>
     <string name="text_apps_825c0a" formatted="false">"אפליקציות"</string>
     <string name="text_apps_settings" formatted="false">"אפליקציות והגדרות"</string>
-    <string name="text_ask_who_is_watching_on_wake" formatted="false">"הצגת \"מי צופה?\" ביציאה ממצב שינה"</string>
     <string name="text_assign_single_tap_1x_double_tap_2x_and_t" formatted="false">"אפשר להקצות פעולות ללחיצה אחת (1x), ללחיצה כפולה (2x) וללחיצה משולשת (3x) לכל לחצן בשלט — למשל פתיחת שכבת לוח הבקרה, פתיחת שכבת המעבר בין אפליקציות אחרונות או פתיחת כל אפליקציה מותקנת."</string>
-    <string name="text_assign_single_tap_1x_double_tap_2x_tripl" formatted="false">"הקצאת פעולות ללחיצה אחת (1x), לחיצה כפולה (2x) ולחיצה משולשת (3x)"</string>
     <string name="text_audio" formatted="false">"שמע"</string>
     <string name="text_audio_track_222" formatted="false">"רצועת שמע (222)"</string>
     <string name="text_auto" formatted="false">"אוטומטי"</string>
@@ -128,16 +103,12 @@
     <string name="text_auto_launch_lock_screen_when_idle" formatted="false">"הפעלה אוטומטית של מסך הנעילה בזמן חוסר פעילות"</string>
     <string name="text_automatic_from_internet" formatted="false">"אוטומטי (לפי האינטרנט)"</string>
     <string name="text_automatic_launch_on_boot_disabled" formatted="false">"ההפעלה האוטומטית עם הדלקת המערכת הושבתה."</string>
-    <string name="text_automatic_updates" formatted="false">"עדכונים אוטומטיים"</string>
-    <string name="text_automatic_updates_disabled" formatted="false">"העדכונים האוטומטיים הושבתו."</string>
-    <string name="text_automatic_updates_enabled" formatted="false">"העדכונים האוטומטיים הופעלו."</string>
     <string name="text_back_4" formatted="false">"חזרה (4)"</string>
     <string name="text_back" formatted="false">"חזרה"</string>
     <string name="text_back_to_apps" formatted="false">"חזרה לאפליקציות"</string>
     <string name="text_back_to_folders" formatted="false">"חזרה לתיקיות"</string>
     <string name="text_back_to_parent_folder" formatted="false">"חזרה לתיקיית האב"</string>
     <string name="text_back_to_return_hold_ok_for_options" formatted="false">"חזרה למסך הקודם   ·   החזקת OK לאפשרויות"</string>
-    <string name="text_back_to_usage_mode_selection" formatted="false">"חזרה לבחירת מצב השימוש"</string>
     <string name="text_background_color" formatted="false">"צבע רקע"</string>
     <string name="text_background_mode" formatted="false">"מצב הרקע"</string>
     <string name="text_backup_failed" formatted="false">"הגיבוי נכשל"</string>
@@ -150,10 +121,8 @@
     <string name="text_bm_inputs_overlay" formatted="false">"לוח מקורות הקלט (שכבת-על)"</string>
     <string name="text_bookmark_favorite" formatted="false">"סימנייה / מועדפים"</string>
     <string name="text_built_in_actions" formatted="false">"פעולות מובנות"</string>
-    <string name="text_button_mapper_7fa6e3" formatted="false">"מיפוי לחצנים"</string>
     <string name="text_button_mapper_accessibility_service" formatted="false">"שירות הנגישות של מיפוי הלחצנים"</string>
     <string name="text_button_mapper_bed8af" formatted="false">"מיפוי לחצנים"</string>
-    <string name="text_button_mapper_control_panel" formatted="false">"מיפוי לחצנים ולוח הבקרה"</string>
     <string name="text_button_mapper_control_panel_accessibilit" formatted="false">"מיפוי לחצנים ולוח הבקרה (נגישות)"</string>
     <string name="text_button_remapping" formatted="false">"מיפוי לחצנים מחדש"</string>
     <string name="text_caffeine_desc" formatted="false">"Caffeine חוסם את מצב ההמתנה (idle) של Android ומונע את ההפעלה האוטומטית של מצב האווירה ב-Android TV, כך שהטלוויזיה נשארת ערה ואינה עוברת למצב שינה."</string>
@@ -163,23 +132,13 @@
     <string name="text_can_t_reach_the_internet" formatted="false">"אין חיבור לאינטרנט"</string>
     <string name="text_cancel" formatted="false">"ביטול"</string>
     <string name="text_center" formatted="false">"מרכז"</string>
-    <string name="text_change_any_of_this_later_in_settings_fro" formatted="false">"אפשר לשנות כל אחת מההגדרות האלה מאוחר יותר בהגדרות, דרך גלגל השיניים בלוח הבקרה."</string>
     <string name="text_change_app_icon" formatted="false">"שינוי סמל האפליקציה"</string>
-    <string name="text_change_colour" formatted="false">"שינוי צבע"</string>
-    <string name="text_change_emoji" formatted="false">"שינוי אמוג׳י"</string>
     <string name="text_change_name_of_input" formatted="false">"שנה שם כניסה"</string>
     <string name="text_changes_the_words_on_the_home_screen_dat" formatted="false">"קובעת את שפת הטקסטים במסך הבית, בתאריך, במזג האוויר ובהגדרות."</string>
     <string name="text_channel_down" formatted="false">"ערוץ למטה"</string>
     <string name="text_channel_up" formatted="false">"ערוץ למעלה"</string>
     <string name="text_channels" formatted="false">"ערוצים"</string>
-    <string name="text_check_for_updates" formatted="false">"בדיקת עדכונים"</string>
-    <string name="text_check_now" formatted="false">"בדיקה עכשיו ‹"</string>
     <string name="text_check_permissions" formatted="false">"בדיקת הרשאות"</string>
-    <string name="text_checking" formatted="false">"מתבצעת בדיקה…"</string>
-    <string name="text_checks_github_releases_techgenius1_tvos" formatted="false">"בדיקה ב-GitHub Releases (techgenius1/tvOS-Launcher) אם יש APK חדש יותר, והתקנת העדכונים ישירות בטלוויזיה."</string>
-    <string name="text_choose_a_background" formatted="false">"בחירת רקע"</string>
-    <string name="text_choose_a_city" formatted="false">"בחירת עיר…"</string>
-    <string name="text_choose_a_photo_or_ambient_colour_theme_b" formatted="false">"אפשר לבחור תמונה או ערכת צבעי אווירה שתוצג מאחורי האפליקציות."</string>
     <string name="text_choose_action" formatted="false">"בחירת פעולה"</string>
     <string name="text_choose_activity" formatted="false">"בחירת פעילות (Activity)"</string>
     <string name="text_choose_background_folder_to_shuffle" formatted="false">"בחירת תיקיית רקעים להצגה אקראית"</string>
@@ -189,22 +148,16 @@
     <string name="text_choose_folder_768e16" formatted="false">"בחירת תיקייה…"</string>
     <string name="text_choose_folder_840d4f" formatted="false">"בחירת תיקייה ‹"</string>
     <string name="text_choose_folder_to_restore_settings" formatted="false">"בחירת תיקייה לשחזור ההגדרות"</string>
-    <string name="text_choose_how_you_want_your_home_screen_to" formatted="false">"אפשר לבחור את המראה של מסך הבית."</string>
     <string name="text_choose_image_44c803" formatted="false">"בחירת תמונה…"</string>
     <string name="text_choose_image_d3f17f" formatted="false">"בחירת תמונה ‹"</string>
     <string name="text_choose_lock_screen_folder_to_shuffle" formatted="false">"בחירת תיקייה להצגה אקראית במסך הנעילה"</string>
     <string name="text_choose_lock_screen_image" formatted="false">"בחירת תמונה למסך הנעילה"</string>
-    <string name="text_choose_tvos_launcher_when_asked" formatted="false">"יש לבחור ב-tvOS Launcher כשתופיע השאלה"</string>
     <string name="text_choose_wallpaper_folder_to_shuffle" formatted="false">"בחירת תיקיית תמונות רקע להצגה אקראית"</string>
-    <string name="text_choose_which_scenes_take_turns_behind_th" formatted="false">"אפשר לבחור אילו סצנות יתחלפו מאחורי שעון הזכוכית."</string>
-    <string name="text_choose_your_scenes" formatted="false">"בחירת סצנות"</string>
     <string name="text_city_name_e_g_istanbul" formatted="false">"שם העיר, לדוגמה: תל אביב"</string>
     <string name="text_classic" formatted="false">"קלאסי"</string>
     <string name="text_classic_background" formatted="false">"רקע קלאסי"</string>
     <string name="text_classic_clock_weather" formatted="false">"השעון ומזג האוויר בתצוגה הקלאסית"</string>
     <string name="text_classic_custom_wallpaper" formatted="false">"תמונת רקע מותאמת אישית לתצוגה הקלאסית"</string>
-    <string name="text_classic_look" formatted="false">"מראה קלאסי"</string>
-    <string name="text_classic_photo" formatted="false">"תמונה קלאסית"</string>
     <string name="text_classic_top_shelf" formatted="false">"המדף העליון הקלאסי"</string>
     <string name="text_classic_wallpapers" formatted="false">"תמונות רקע קלאסיות"</string>
     <string name="text_clear_aeec76" formatted="false">"ניקוי"</string>
@@ -219,7 +172,6 @@
     <string name="text_close_all" formatted="false">"סגירת הכול"</string>
     <string name="text_close" formatted="false">"סגירה"</string>
     <string name="text_closing_adb" formatted="false">"סגירת ADB…"</string>
-    <string name="text_colour" formatted="false">"צבע"</string>
     <string name="text_connected" formatted="false">"מחובר"</string>
     <string name="text_connecting_to_local_adb_on_port_5555_and" formatted="false">"מתחבר ל-ADB המקומי בפורט 5555 ומעניק הרשאות…\n\nאם תופיע הבקשה \"לאפשר ניפוי באגים ב-USB?\", יש לסמן \"לאפשר תמיד\" וללחוץ על \"אישור\"."</string>
     <string name="text_continue" formatted="false">"המשך"</string>
@@ -236,20 +188,14 @@
     <string name="text_control_panel_actions_and_items_reset_to" formatted="false">"הפעולות והפריטים של לוח הבקרה אופסו לברירת המחדל."</string>
     <string name="text_control_panel_items_show_hide" formatted="false">"פריטי לוח הבקרה (הצגה / הסתרה)"</string>
     <string name="text_control_panel_overlay" formatted="false">"לוח הבקרה (שכבת-על)"</string>
-    <string name="text_could_not_check_for_updates" formatted="false">"לא ניתן היה לבדוק אם יש עדכונים."</string>
-    <string name="text_could_not_connect_to_adb_enable_usb_netw" formatted="false">"לא ניתן להתחבר ל-ADB — יש להפעיל ניפוי באגים ב-USB / ברשת, או להשתמש בשלב 3 / שלב 4."</string>
-    <string name="text_could_not_connect_to_local_adb_on_port_5_1f7e75" formatted="false">"לא ניתן להתחבר ל-ADB המקומי בפורט 5555.\n\nיש לוודא שניפוי באגים ב-USB / ניפוי באגים ברשת מופעל באפשרויות למפתחים ולנסות שוב — או לבחור בהגדרה ידנית."</string>
     <string name="text_could_not_connect_to_local_adb_on_port_5_2d1be7" formatted="false">"לא ניתן להתחבר ל-ADB המקומי בפורט 5555.\n\n1. יש לפתוח את הגדרות ← מערכת ← מידע כללי וללחוץ 7 פעמים על \"מספר Build\".\n2. יש לפתוח את \"אפשרויות למפתחים\" ולהפעיל ניפוי באגים ב-USB / ניפוי באגים ברשת.\n3. יש לחזור לכאן וללחוץ שוב על \"צימוד / תיקון\"."</string>
     <string name="text_could_not_decode_image_file" formatted="false">"לא ניתן היה לפענח את קובץ התמונה."</string>
     <string name="text_could_not_load_selected_image" formatted="false">"לא ניתן היה לטעון את התמונה שנבחרה."</string>
-    <string name="text_could_not_start_installer" formatted="false">"לא ניתן היה להפעיל את המתקין."</string>
     <string name="text_couldn_t_search_check_the_internet_conne" formatted="false">"לא ניתן לבצע חיפוש. יש לבדוק את החיבור לאינטרנט."</string>
     <string name="text_cp_bg_blurry" formatted="false">"מטושטש (טשטוש התוכן המוצג)"</string>
     <string name="text_cp_bg_mode" formatted="false">"הרקע של לוח הבקרה"</string>
     <string name="text_cp_bg_transparent" formatted="false">"שקוף"</string>
-    <string name="text_create_your_profile" formatted="false">"יצירת פרופיל"</string>
     <string name="text_current_place" formatted="false">"המיקום הנוכחי"</string>
-    <string name="text_current_version" formatted="false">"הגרסה הנוכחית"</string>
     <string name="text_custom" formatted="false">"מותאם אישית"</string>
     <string name="text_custom_background_updated" formatted="false">"הרקע המותאם אישית עודכן."</string>
     <string name="text_custom_folder_shuffle" formatted="false">"מותאם אישית והצגה אקראית מתיקייה"</string>
@@ -276,7 +222,6 @@
     <string name="text_default_home_screen_57e442" formatted="false">"מסך הבית המוגדר כברירת מחדל"</string>
     <string name="text_default_launcher_setup_tcl_philips_googl" formatted="false">"הגדרת מסך הבית כברירת מחדל (TCL / PHILIPS / GOOGLE TV)"</string>
     <string name="text_default_wallpaper_clock_alignment" formatted="false">"יישור השעון בתמונת הרקע המובנית"</string>
-    <string name="text_delete" formatted="false">"מחיקה"</string>
     <string name="text_detected_automatically" formatted="false">"זוהה אוטומטית"</string>
     <string name="text_developer" formatted="false">"מפתח"</string>
     <string name="text_developer_options" formatted="false">"אפשרויות למפתחים…"</string>
@@ -290,47 +235,33 @@
     <string name="text_dock_rows" formatted="false">"שורות בדוק"</string>
     <string name="text_dock_scale_50_to_50" formatted="false">"גודל ה-Dock (הקטנה או הגדלה של עד 50%)"</string>
     <string name="text_dock_size" formatted="false">"גודל ה-Dock"</string>
-    <string name="text_don_t_show_weather" formatted="false">"ללא הצגת מזג אוויר"</string>
     <string name="text_done" formatted="false">"סיום"</string>
     <string name="text_double_tap_2x" formatted="false">"לחיצה כפולה (2x)"</string>
     <string name="text_down" formatted="false">"למטה"</string>
     <string name="text_download" formatted="false">"הורדות"</string>
     <string name="text_e_g_85_play_pause_164_mute_178_tv_input" formatted="false">"לדוגמה: 85 (הפעלה/השהיה), 164 (השתקה), 178 (מקור קלט)"</string>
-    <string name="text_each_person_keeps_their_own_keep_watchin" formatted="false">"לכל אדם יש שורת המשך צפייה וסדר אפליקציות משלו."</string>
     <string name="text_each_scene_stays" formatted="false">"משך הצגת כל סצנה"</string>
     <string name="text_each_tv_brand_uses_different_package_and" formatted="false">"כל יצרן טלוויזיות משתמש בשמות חבילות ופעילויות שונים עבור Wi-Fi, Bluetooth, שמע, מקורות קלט ומצב אווירה. אפשר גם לבחור במסך הנעילה במקום מצב אווירה (לטלוויזיות ללא מצב אווירה מובנה), ולהפעיל או לכבות כל פריט בלוח הבקרה בנפרד."</string>
     <string name="text_each_wallpaper_stays" formatted="false">"משך הצגת כל תמונת רקע"</string>
-    <string name="text_emoji" formatted="false">"אמוג׳י"</string>
-    <string name="text_enable_adb_debugging" formatted="false">"הפעלת ניפוי באגים ב-ADB"</string>
     <string name="text_enable_adb_for_persistent_mode" formatted="false">"להפעיל ADB עבור המצב הקבוע?"</string>
-    <string name="text_enable_adb_now" formatted="false">"הפעלת ADB עכשיו"</string>
     <string name="text_enable_adb_switch" formatted="false">"הפעלת ADB ומעבר"</string>
-    <string name="text_enable_button_mapper_in_accessibility" formatted="false">"הפעלת מיפוי לחצנים בהגדרות הנגישות…"</string>
     <string name="text_enable_home_button_fix_accessibility_rem" formatted="false">"הפעלת תיקון לחצן הבית (מיפוי דרך שירות הנגישות)"</string>
     <string name="text_enable_in_accessibility" formatted="false">"הפעלה בהגדרות הנגישות…"</string>
-    <string name="text_enable_in_accessibility_so_remapped_butt" formatted="false">"יש להפעיל בהגדרות הנגישות כדי שהלחצנים הממופים יפעלו בכל האפליקציות"</string>
     <string name="text_enable_keep_alive_348093" formatted="false">"הפעלת שמירה על פעילות"</string>
     <string name="text_enable_keep_alive_5ae818" formatted="false">"להפעיל שמירה על פעילות?"</string>
-    <string name="text_enable_usb_network_debugging_in_develope" formatted="false">"יש להפעיל ניפוי באגים ב-USB / ברשת באפשרויות למפתחים"</string>
     <string name="text_enable_via_adb" formatted="false">"הפעלה באמצעות ADB"</string>
     <string name="text_enabled_in_shuffle" formatted="false">"מופעלת בהצגה האקראית"</string>
-    <string name="text_enabling_adb" formatted="false">"הפעלת ADB…"</string>
     <string name="text_enabling_adb_debugging" formatted="false">"מתבצעת הפעלה של ניפוי באגים ב-ADB…"</string>
     <string name="text_enabling_adb_debugging_and_switching_to" formatted="false">"מתבצעת הפעלה של ניפוי באגים ב-ADB ומעבר למצב ADB קבוע…"</string>
     <string name="text_enter_android_key_code" formatted="false">"הזנת קוד מקש של Android"</string>
     <string name="text_fast_forward" formatted="false">"הרצה קדימה"</string>
     <string name="text_fetching_next_reddit_wallpaper" formatted="false">"הורדת תמונת הרקע הבאה מ-Reddit…"</string>
-    <string name="text_finish_setting_up" formatted="false">"השלמת ההגדרה"</string>
     <string name="text_fix_home_button_launch_tvos_launcher" formatted="false">"תיקון לחצן הבית (פתיחת tvOS Launcher)"</string>
     <string name="text_folder_shuffle" formatted="false">"הצגה אקראית מתיקייה"</string>
     <string name="text_forecast_provider" formatted="false">"ספק התחזית"</string>
-    <string name="text_found_from_your_internet_connection" formatted="false">"מזוהה לפי חיבור האינטרנט"</string>
     <string name="text_free_forecast_service_no_account_needed" formatted="false">"שירות תחזית חינמי, ללא צורך בחשבון"</string>
     <string name="text_get" formatted="false">"התקנה"</string>
-    <string name="text_get_started" formatted="false">"התחלה"</string>
     <string name="text_getting_the_weather" formatted="false">"טעינת נתוני מזג האוויר…"</string>
-    <string name="text_github_release_latest_version" formatted="false">"הגרסה האחרונה ב-GitHub"</string>
-    <string name="text_go_to_home_screen" formatted="false">"מעבר למסך הבית"</string>
     <string name="text_good_afternoon" formatted="false">"צהריים טובים"</string>
     <string name="text_good_evening" formatted="false">"ערב טוב"</string>
     <string name="text_good_morning" formatted="false">"בוקר טוב"</string>
@@ -338,19 +269,12 @@
     <string name="text_grant_all" formatted="false">"הענקת הכול ‹"</string>
     <string name="text_grant_all_files_access" formatted="false">"מתן גישה לכל הקבצים…"</string>
     <string name="text_grant_all_permissions_via_local_adb" formatted="false">"הענקת כל ההרשאות דרך ADB מקומי"</string>
-    <string name="text_grant_permissions_close_adb_now" formatted="false">"מתן הרשאות וסגירת ADB עכשיו"</string>
-    <string name="text_grant_permissions_now_keep_adb_open" formatted="false">"מתן הרשאות עכשיו (ADB נשאר פתוח)"</string>
-    <string name="text_grant_permissions_one_by_one_manually_th" formatted="false">"מתן הרשאות אחת-אחת באופן ידני דרך הגדרות Android TV"</string>
     <string name="text_grant_storage_access" formatted="false">"מתן גישה לאחסון…"</string>
-    <string name="text_granting_permissions_via_local_adb_if_an" formatted="false">"מעניק הרשאות דרך ADB מקומי…\n\nאם מופיעה על המסך השאלה \"לאשר ניפוי באגים ב-USB?\", יש לסמן \"אפשר תמיד\" וללחוץ על \"אישור\"."</string>
-    <string name="text_grants_write_secure_settings_closes_port" formatted="false">"מעניק את WRITE_SECURE_SETTINGS וסוגר את פורט 5555 בסיום"</string>
-    <string name="text_grants_write_secure_settings_once_to_sel" formatted="false">"מעניק פעם אחת את ההרשאה WRITE_SECURE_SETTINGS לתיקון עצמי של הנגישות, ואז סוגר את פורט 5555"</string>
     <string name="text_gray" formatted="false">"אפור"</string>
     <string name="text_green_button" formatted="false">"לחצן ירוק"</string>
     <string name="text_green" formatted="false">"ירוק"</string>
     <string name="text_guide_button" formatted="false">"לחצן מדריך שידורים"</string>
     <string name="text_h" formatted="false">"מקס׳:"</string>
-    <string name="text_headlines_from_your_city_and_the_world" formatted="false">"כותרות מהעיר שלך ומהעולם"</string>
     <string name="text_hidden_apps" formatted="false">"אפליקציות מוסתרות"</string>
     <string name="text_hide" formatted="false">"הסתרה"</string>
     <string name="text_hide_input" formatted="false">"הסתר כניסה"</string>
@@ -370,21 +294,16 @@
     <string name="text_how_to_watch" formatted="false">"איפה לצפות"</string>
     <string name="text_humidity" formatted="false">"לחות "</string>
     <string name="text_images" formatted="false">"תמונות"</string>
-    <string name="text_in_control_center_needs_location_access" formatted="false">"בלוח הבקרה (נדרשת גישה למיקום)"</string>
-    <string name="text_included_in_rotation" formatted="false">"כלולה בסבב"</string>
     <string name="text_indigo" formatted="false">"אינדיגו"</string>
     <string name="text_info_button" formatted="false">"לחצן מידע"</string>
     <string name="text_input" formatted="false">"מקור קלט"</string>
     <string name="text_inputs_app_on_dock" formatted="false">"אפליקציית מקורות הקלט ב-Dock"</string>
     <string name="text_inputs" formatted="false">"מקורות קלט"</string>
     <string name="text_inputs_control_panel_dock" formatted="false">"מקורות קלט (לוח הבקרה ו-Dock)"</string>
-    <string name="text_install" formatted="false">"התקנה"</string>
     <string name="text_installed_apps" formatted="false">"אפליקציות מותקנות"</string>
     <string name="text_internal_storage" formatted="false">"אחסון פנימי"</string>
     <string name="text_iphone_duo" formatted="false">"iPhone כפול"</string>
     <string name="text_iphone_rounded" formatted="false">"iPhone מעוגל"</string>
-    <string name="text_its_layout_and_continue_watching_list_wi" formatted="false">"הפריסה ורשימת \"המשך צפייה\" של הפרופיל יוסרו."</string>
-    <string name="text_just_your_background_for_now" formatted="false">"בינתיים רק תמונת הרקע"</string>
     <string name="text_keep_alive_auto_repair_accessibility" formatted="false">"שמירה על פעילות (תיקון אוטומטי של הנגישות)"</string>
     <string name="text_keep_alive_disabled" formatted="false">"השמירה על פעילות כבויה."</string>
     <string name="text_keep_alive_enabled" formatted="false">"השמירה על פעילות הופעלה."</string>
@@ -395,7 +314,6 @@
     <string name="text_last_channel" formatted="false">"הערוץ הקודם"</string>
     <string name="text_launch_automatically_on_system_boot" formatted="false">"הפעלה אוטומטית עם הדלקת המערכת"</string>
     <string name="text_left" formatted="false">"שמאלה"</string>
-    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"נתחיל בהגדרת tvOS Launcher."</string>
     <string name="text_listening" formatted="false">"האזנה…"</string>
     <string name="text_loading_next_reddit_wallpaper" formatted="false">"טעינת תמונת הרקע הבאה מ-Reddit…"</string>
     <string name="text_location_873ca7" formatted="false">"מיקום"</string>
@@ -408,15 +326,10 @@
     <string name="text_long_press_volume_fix_disabled_using_nat" formatted="false">"תיקון הלחיצה הארוכה על עוצמת הקול הושבת (נעשה שימוש בעוצמת הקול המקורית של הטלוויזיה)."</string>
     <string name="text_long_press_volume_fix_enabled_for_tvs_wh" formatted="false">"תיקון הלחיצה הארוכה על עוצמת הקול הופעל (לטלוויזיות שבהן החזקת לחצן עוצמת הקול מפסיקה לחזור)."</string>
     <string name="text_look" formatted="false">"מראה"</string>
-    <string name="text_looks_like" formatted="false">"ככל הנראה: "</string>
     <string name="text_m" formatted="false">" דק׳"</string>
     <string name="text_make_home_screen" formatted="false">"הגדרה כמסך הבית"</string>
-    <string name="text_make_tvos_launcher_default_home" formatted="false">"הגדרת tvOS Launcher כמסך הבית המוגדר כברירת מחדל"</string>
-    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"הגדרת tvOS Launcher כמסך הבית"</string>
     <string name="text_make_tvos_launcher_your_home_screen" formatted="false">"להגדיר את tvOS Launcher כמסך הבית?"</string>
     <string name="text_manage_system_apps_in_tv_settings" formatted="false">"ניהול אפליקציות מערכת בהגדרות הטלוויזיה…"</string>
-    <string name="text_manual_setup" formatted="false">"הגדרה ידנית"</string>
-    <string name="text_map_any_button_on_your_remote_with_singl" formatted="false">"מיפוי כל לחצן בשלט לפעולות של לחיצה אחת (1x), לחיצה כפולה (2x) ולחיצה משולשת (3x) — פתיחת לוח הבקרה, מעבר בין אפליקציות אחרונות או כל אפליקציה אחרת."</string>
     <string name="text_matching_places" formatted="false">"מקומות תואמים"</string>
     <string name="text_memory" formatted="false">"זיכרון"</string>
     <string name="text_menu_button" formatted="false">"לחצן תפריט"</string>
@@ -429,9 +342,6 @@
     <string name="text_mode_2_hy320_projector" formatted="false">"מצב 2 (HY320 / מקרן)"</string>
     <string name="text_mode_2_hy320_projector_audioservice_ir_p" formatted="false">"מצב 2 — HY320 / מקרן (מצב AudioService ופרצי פולסים של IR)"</string>
     <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex" formatted="false">"מצב 3 — Onn TV Box (עצירה מהירה בשחרור, ללא צעדים נוספים בשחרור, מצב ADB ומצב מאובטח)"</string>
-    <string name="text_mode_manual_setup_without_adb" formatted="false">"מצב: הגדרה ידנית (ללא ADB)"</string>
-    <string name="text_mode_persistent_adb_setup_keep_adb_open" formatted="false">"מצב: הגדרת ADB קבוע (ADB נשאר פתוח)"</string>
-    <string name="text_mode_secure_auto_setup_close_adb_recomme" formatted="false">"מצב: הגדרה אוטומטית מאובטחת וסגירת ADB (מומלץ)"</string>
     <string name="text_move" formatted="false">"הזזה"</string>
     <string name="text_move_icon" formatted="false">"הזזת הסמל"</string>
     <string name="text_move_to_other_apps" formatted="false">"העברה לאפליקציות נוספות"</string>
@@ -439,11 +349,7 @@
     <string name="text_movies_tv" formatted="false">"סרטים וטלוויזיה"</string>
     <string name="text_mute_unmute_164" formatted="false">"השתקה / ביטול השתקה (164)"</string>
     <string name="text_my_location" formatted="false">"המיקום שלי"</string>
-    <string name="text_name" formatted="false">"שם"</string>
     <string name="text_navigation_click_sounds" formatted="false">"צלילי לחיצה בניווט"</string>
-    <string name="text_new_profile" formatted="false">"פרופיל חדש"</string>
-    <string name="text_news" formatted="false">"חדשות"</string>
-    <string name="text_next_9f81b4" formatted="false">"הבא"</string>
     <string name="text_next_track" formatted="false">"הרצועה הבאה"</string>
     <string name="text_next_wallpaper_b7a1c2" formatted="false">"תמונת הרקע הבאה"</string>
     <string name="text_next_wallpaper_f38b4f" formatted="false">"תמונת הרקע הבאה"</string>
@@ -452,7 +358,6 @@
     <string name="text_night_scenes_clock" formatted="false">"השעון בסצנות הלילה"</string>
     <string name="text_night_scenes_custom_wallpaper" formatted="false">"תמונת רקע מותאמת אישית לסצנות הלילה"</string>
     <string name="text_no_apps_to_close" formatted="false">"אין אפליקציות לסגירה"</string>
-    <string name="text_no_changelog_text_provided_for_this_rele" formatted="false">"לא צורפה רשימת שינויים לגרסה זו."</string>
     <string name="text_no_hidden_apps_hold_ok_on_any_app_on_the" formatted="false">"אין אפליקציות מוסתרות. אפשר להחזיק OK על אפליקציה כלשהי ב-Dock במסך הבית ולבחור \"הסתרה\"."</string>
     <string name="text_no_images_in_this_folder_open_a_subfolde" formatted="false">"אין תמונות בתיקייה זו (אפשר לפתוח תיקיית משנה למטה)"</string>
     <string name="text_no_movies_or_shows_found" formatted="false">"לא נמצאו סרטים או סדרות"</string>
@@ -483,12 +388,10 @@
     <string name="text_ok_to_change_hold_ok_to_move_back_to_go" formatted="false">"OK לשינוי, החזקת OK להזזה, חזרה למסך הקודם"</string>
     <string name="text_ok_to_open_hold_ok_to_restore" formatted="false">"OK לפתיחה  ·  החזקת OK לשחזור"</string>
     <string name="text_ok_to_open_hold_ok_to_restore_back_to_go" formatted="false">"OK לפתיחה  ·  החזקת OK לשחזור  ·  חזרה למסך הקודם"</string>
-    <string name="text_ok_to_switch_or_edit" formatted="false">"OK להחלפה או לעריכה"</string>
     <string name="text_on_default" formatted="false">"מופעל (ברירת מחדל)"</string>
     <string name="status_on" formatted="false">"מופעל"</string>
     <string name="text_on_pressing_home_launches_tvos_launcher" formatted="false">"מופעל — לחיצה על לחצן הבית פותחת את tvOS Launcher"</string>
     <string name="text_on_tcl_and_philips_android_11_12_tvs_the" formatted="false">"בטלוויזיות TCL ו-Philips עם Android 11/12, הקושחה של היצרן מסתירה לעיתים קרובות את ממשק בחירת מסך הבית של Android, ולחיצה על לחצן הבית פותחת את מסך הבית המקורי של היצרן. השבתת מסך הבית המקורי (אפשרות 2) או הפעלת תיקון לחצן הבית (אפשרות 3) מבטיחות שלחיצה על לחצן הבית תפתח תמיד את tvOS Launcher."</string>
-    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa" formatted="false">"בטלוויזיות של TCL, ‏Philips ו-Google TV, הקושחה של היצרן מחזירה פעמים רבות את מסך הבית המקורי בלחיצה על לחצן הבית. יש לבצע את השלבים הבאים כדי שלחיצה על לחצן הבית תפתח תמיד את tvOS Launcher, ולאחר מכן ללחוץ על \"המשך\"."</string>
     <string name="text_on_the_lock_screen_only_clock_date_and_g" formatted="false">"במסך הנעילה מוצגים רק השעון, התאריך והברכה מעל הרקעים שנבחרו. לחיצה על לחצן כלשהו בשלט מחזירה למסך הקודם."</string>
     <string name="text_on_this_tv" formatted="false">"בטלוויזיה זו"</string>
     <string name="text_one_photo_and_a_grid_of_app_banners" formatted="false">"תמונה אחת ורשת של באנרים של אפליקציות"</string>
@@ -501,11 +404,9 @@
     <string name="text_open_developer_options_and_turn_on_usb_d_9d4f5e" formatted="false">"יש לפתוח את \"אפשרויות למפתחים\" ולהפעיל את \"ניפוי באגים ב-USB\" / \"ניפוי באגים ברשת\"."</string>
     <string name="text_open_developer_options_and_turn_on_usb_d_c22f55" formatted="false">"יש לפתוח את \"אפשרויות למפתחים\" ולהפעיל את \"ניפוי באגים ב-USB\" / \"ניפוי באגים ברשת\" כדי להשלים את המעבר למצב ADB קבוע."</string>
     <string name="text_open_developer_options" formatted="false">"פתיחת אפשרויות למפתחים…"</string>
-    <string name="text_open_developer_options_tv_settings" formatted="false">"פתיחת אפשרויות למפתחים / הגדרות הטלוויזיה…"</string>
     <string name="text_open_system_file_picker" formatted="false">"פתיחת בוחר הקבצים של המערכת…"</string>
     <string name="text_open_system_selector_if_supported_by_tv" formatted="false">"פתיחת הבורר של המערכת (אם הטלוויזיה תומכת) ‹"</string>
     <string name="text_open_tv_ambient_mode_screensaver_or_buil" formatted="false">"פתיחת מצב האווירה / שומר המסך של הטלוויזיה (או החלופה המובנית)"</string>
-    <string name="text_options" formatted="false">"אפשרויות"</string>
     <string name="text_or_open" formatted="false">"או לפתוח את "</string>
     <string name="text_orange" formatted="false">"כתום"</string>
     <string name="text_other_apps_5ccac2" formatted="false">"אפליקציות נוספות"</string>
@@ -517,17 +418,11 @@
     <string name="text_paired_adb_enabled" formatted="false">"מצומד · ADB מופעל"</string>
     <string name="text_pause" formatted="false">"השהיה"</string>
     <string name="text_people_3a2eb8" formatted="false">"אנשים"</string>
-    <string name="text_people_c31d4d" formatted="false">"אנשים"</string>
     <string name="text_permission_status" formatted="false">"מצב ההרשאות"</string>
-    <string name="text_permissions_granted_adb_closed" formatted="false">"ההרשאות ניתנו ו-ADB נסגר"</string>
-    <string name="text_persistent_adb_setup" formatted="false">"הגדרת ADB קבוע"</string>
     <string name="text_pictures" formatted="false">"תמונות"</string>
     <string name="text_pink" formatted="false">"ורוד"</string>
     <string name="text_play" formatted="false">"הפעלה"</string>
     <string name="text_play_pause" formatted="false">"הפעלה / השהיה"</string>
-    <string name="text_please_allow_install_unknown_apps_for_tv" formatted="false">"יש לאשר את ההרשאה \"התקנת אפליקציות לא מוכרות\" עבור tvOS Launcher."</string>
-    <string name="text_please_enable_usb_debugging_network_debu" formatted="false">"יש להפעיל ניפוי באגים ב-USB / ניפוי באגים ברשת באפשרויות למפתחים, ואז לחזור לכאן כדי להריץ את השלב הזה."</string>
-    <string name="text_popular_movies_and_series_on_your_stream" formatted="false">"סרטים וסדרות פופולריים בשירותי הסטרימינג שלך"</string>
     <string name="text_power_off" formatted="false">"כיבוי"</string>
     <string name="text_power_off_screen_off" formatted="false">"כיבוי (כיבוי המסך)"</string>
     <string name="text_preparing_qr_code" formatted="false">"קוד ה-QR בהכנה…"</string>
@@ -536,7 +431,6 @@
     <string name="text_preview" formatted="false">"תצוגה מקדימה"</string>
     <string name="text_preview_lock_screen_now" formatted="false">"תצוגה מקדימה של מסך הנעילה"</string>
     <string name="text_previous_track" formatted="false">"הרצועה הקודמת"</string>
-    <string name="text_proceed_to_the_next_setup_step_when_you" formatted="false">"מעבר לשלב ההגדרה הבא בסיום הפעולות כאן"</string>
     <string name="text_profile" formatted="false">"פרופיל "</string>
     <string name="text_purple" formatted="false">"סגול"</string>
     <string name="text_quick_settings" formatted="false">"הגדרות מהירות"</string>
@@ -546,7 +440,6 @@
     <string name="text_recent_apps_switcher_overlay" formatted="false">"מעבר בין אפליקציות אחרונות (שכבת-על)"</string>
     <string name="text_recent_searches" formatted="false">"חיפושים אחרונים"</string>
     <string name="text_recommendations" formatted="false">"המלצות"</string>
-    <string name="text_recommendations_news" formatted="false">"המלצות וחדשות"</string>
     <string name="text_record_button" formatted="false">"לחצן הקלטה"</string>
     <string name="text_red" formatted="false">"אדום"</string>
     <string name="text_red_button" formatted="false">"לחצן אדום"</string>
@@ -555,25 +448,20 @@
     <string name="text_reddit_wallpapers" formatted="false">"תמונות רקע מ-Reddit"</string>
     <string name="text_refresh_carousel" formatted="false">"רענון הקרוסלה"</string>
     <string name="text_remapped_buttons_1x_2x_3x_tap" formatted="false">"לחצנים ממופים (לחיצה 1X / 2X / 3X)"</string>
-    <string name="text_remember_what_you_play_in_each_app" formatted="false">"שמירת מה שהופעל בכל אפליקציה"</string>
     <string name="text_remove_7e2800" formatted="false">"הסרה"</string>
     <string name="text_remove_8d75c6" formatted="false">"הסרה"</string>
     <string name="text_remove_button_remap" formatted="false">"הסרת מיפוי לחצן"</string>
     <string name="text_remove_from_continue_watching" formatted="false">"הסרה מ\"המשך צפייה\""</string>
     <string name="text_remove_from_keep_watching" formatted="false">"הסרה מ\"המשך צפייה\""</string>
-    <string name="text_remove_person" formatted="false">"הסרה"</string>
     <string name="text_remove_revoke_all_permissions_0a9dac" formatted="false">"הסרה / ביטול של כל ההרשאות"</string>
     <string name="text_remove_revoke_all_permissions_c108cc" formatted="false">"הסרה / ביטול של כל ההרשאות"</string>
     <string name="text_remove_this_wallpaper" formatted="false">"הסרת תמונת רקע זו"</string>
     <string name="text_remove_wallpaper" formatted="false">"הסרת תמונת רקע מס' "</string>
     <string name="text_rename_app" formatted="false">"שינוי שם האפליקציה"</string>
-    <string name="text_rename_e8372b" formatted="false">"שינוי שם…"</string>
     <string name="text_rename_f9a6a6" formatted="false">"שינוי שם"</string>
     <string name="text_rename_person" formatted="false">"שינוי שם"</string>
-    <string name="text_rename_profile" formatted="false">"שינוי שם הפרופיל"</string>
     <string name="text_repair" formatted="false">"תיקון"</string>
     <string name="text_replace_wallpaper" formatted="false">"החלפת תמונת רקע מס' "</string>
-    <string name="text_required_so_mapped_buttons_work_over_eve" formatted="false">"נדרש כדי שהלחצנים הממופים יפעלו מעל כל אפליקציה"</string>
     <string name="text_reset_043c3c" formatted="false">"איפוס"</string>
     <string name="text_reset_a1f27d" formatted="false">"איפוס"</string>
     <string name="text_reset_app_order_unhide_all" formatted="false">"איפוס סדר האפליקציות והצגת כל המוסתרות"</string>
@@ -594,10 +482,7 @@
     <string name="text_revoking_permissions" formatted="false">"ביטול הרשאות…"</string>
     <string name="text_rewind" formatted="false">"הרצה אחורה"</string>
     <string name="text_right" formatted="false">"ימינה"</string>
-    <string name="text_rotating_nature_scenes_with_a_glass_cloc" formatted="false">"סצנות טבע מתחלפות עם שעון זכוכית ו-Dock בתחתית המסך"</string>
-    <string name="text_run_first_time_setup_again" formatted="false">"הפעלה מחדש של ההגדרה הראשונית…"</string>
     <string name="text_run_role_home_set_home_activity" formatted="false">"הרצת ROLE_HOME ו-set-home-activity ‹"</string>
-    <string name="text_run_role_home_set_home_activity_over_loc" formatted="false">"הרצת ROLE_HOME ו-set-home-activity דרך ADB מקומי ‹"</string>
     <string name="text_running_settings_put_global_adb_enabled" formatted="false">"מתבצעת הרצה של הפקודה settings put global adb_enabled 0 ובדיקה שפורט 5555 סגור…"</string>
     <string name="text_save" formatted="false">"שמירה"</string>
     <string name="text_say_a_movie_show_or_app" formatted="false">"אפשר לומר שם של סרט, סדרה או אפליקציה"</string>
@@ -608,7 +493,6 @@
     <string name="text_screensaver" formatted="false">"שומר מסך"</string>
     <string name="text_search_946f53" formatted="false">"חיפוש"</string>
     <string name="text_search_button" formatted="false">"לחצן חיפוש"</string>
-    <string name="text_search_by_name" formatted="false">"חיפוש לפי שם"</string>
     <string name="text_search_for_a_city_or_town" formatted="false">"חיפוש עיר או יישוב…"</string>
     <string name="text_searching" formatted="false">"מתבצע חיפוש…"</string>
     <string name="text_seconds_ee379b" formatted="false">" שניות"</string>
@@ -617,10 +501,8 @@
     <string name="text_secure_mode_needs_one_time_pair_to_grant" formatted="false">"מצב מאובטח (נדרש צימוד חד-פעמי למתן הרשאות)"</string>
     <string name="text_secure_mode_selected_adb_will_grant_writ" formatted="false">"נבחר מצב מאובטח — לאחר הצימוד, ADB יעניק את ההרשאה WRITE_SECURE_SETTINGS ויסגור את פורט 5555."</string>
     <string name="text_secure_mode_write_secure_settings_close" formatted="false">"מצב מאובטח — WRITE_SECURE_SETTINGS וסגירת ADB (מומלץ)"</string>
-    <string name="text_secure_setup_adb" formatted="false">"הגדרה מאובטחת (ADB)"</string>
     <string name="text_security_note_keep_alive_is_enabled_by_d" formatted="false">"הערת אבטחה: השמירה על פעילות מופעלת כברירת מחדל. במצב מאובטח, tvOS Launcher משתמש בהרשאה WRITE_SECURE_SETTINGS כדי לשחזר את שירות הנגישות ישירות מתוך האפליקציה, בלי לגעת ב-ADB (גם אם ADB מופעל בטלוויזיה). במצב ADB קבוע, השמירה על פעילות יכולה להשתמש גם ב-ADB מקומי בפורט 5555."</string>
     <string name="text_select_a_folder_and_enable_or_disable_in" formatted="false">"בחירת תיקייה והפעלה או כיבוי של כל תמונת רקע בתוכה בנפרד"</string>
-    <string name="text_select_a_usage_mode_for_permissions_butt" formatted="false">"יש לבחור מצב שימוש להרשאות (שירות הנגישות של מיפוי הלחצנים, המשך צפייה ו-Wi-Fi). יש לבחור מצב שימוש אחד מהאפשרויות הבאות:"</string>
     <string name="text_select_home_app" formatted="false">"בחירת אפליקציית מסך הבית"</string>
     <string name="text_select_wallpaper_folder_0c14ac" formatted="false">"בחירת תיקיית תמונות רקע"</string>
     <string name="text_select_wallpaper_folder_9bea6b" formatted="false">"בחירת תיקיית תמונות רקע…"</string>
@@ -643,12 +525,10 @@
     <string name="text_settings_kept" formatted="false">"מיקום שמירת ההגדרות"</string>
     <string name="text_settings_restored" formatted="false">"ההגדרות שוחזרו"</string>
     <string name="text_show_app_names" formatted="false">"הצגת שמות האפליקציות"</string>
-    <string name="text_show_changelog" formatted="false">"הצגת רשימת השינויים"</string>
     <string name="text_show_clock_date_greeting_over_your_chose" formatted="false">"הצגת השעון, התאריך והברכה מעל תמונת הרקע שנבחרה (לחיצה על מקש כלשהו תחזיר אחורה)"</string>
     <string name="text_show_continue_watching_on_home" formatted="false">"הצגת המשך צפייה במסך הבית"</string>
     <string name="text_show_inputs_app_on_dock" formatted="false">"הצגת אפליקציית מקורות הקלט ב-Dock"</string>
     <string name="text_show_on_home_screen" formatted="false">"הצג במסך הבית"</string>
-    <string name="text_show_the_wi_fi_name" formatted="false">"הצגת שם רשת ה-Wi-Fi"</string>
     <string name="text_shows_and_movies_you_play_will_appear_he" formatted="false">"סדרות וסרטים שמופעלים יופיעו כאן."</string>
     <string name="text_shuffle_folder_86fcb0" formatted="false">"הצגה אקראית מתיקייה"</string>
     <string name="text_shuffle_folder_dc8ec3" formatted="false">"הצגה אקראית מתיקייה"</string>
@@ -657,8 +537,6 @@
     <string name="text_single_multi_wallpapers" formatted="false">"תמונת רקע אחת / כמה תמונות רקע"</string>
     <string name="text_single_tap_1x" formatted="false">"לחיצה אחת (1x)"</string>
     <string name="text_skip_now" formatted="false">"דילוג עכשיו ‹"</string>
-    <string name="text_skip_setup" formatted="false">"דילוג על ההגדרה"</string>
-    <string name="text_skip_this_step" formatted="false">"דילוג על השלב הזה"</string>
     <string name="text_skip_to_the_next_reddit_wallpaper" formatted="false">"מעבר לתמונת הרקע הבאה מ-Reddit"</string>
     <string name="text_sleep_standby_223" formatted="false">"שינה / המתנה (223)"</string>
     <string name="text_sleep_timer_3ba051" formatted="false">"טיימר שינה"</string>
@@ -668,21 +546,14 @@
     <string name="text_sound" formatted="false">"שמע"</string>
     <string name="text_standard_apple_tvos_dock_size" formatted="false">"גודל Dock סטנדרטי כמו ב-Apple tvOS"</string>
     <string name="text_startup_keep_alive" formatted="false">"הפעלה ושמירה על פעילות"</string>
-    <string name="text_step_1_complete_default_home_launcher_se" formatted="false">"שלב 1 הושלם: מסך הבית המוגדר כברירת מחדל נקבע דרך ADB!"</string>
-    <string name="text_step_1_set_tvos_launcher_as_default_via" formatted="false">"שלב 1: הגדרת tvOS Launcher כברירת מחדל דרך ADB מקומי"</string>
-    <string name="text_step_3_fix_home_button_via_accessibility" formatted="false">"שלב 3: תיקון לחצן הבית דרך הנגישות (מיפוי לחצנים)"</string>
-    <string name="text_step_4_open_android_system_home_settings" formatted="false">"שלב 4: פתיחת הגדרות מסך הבית של מערכת Android"</string>
     <string name="text_stop" formatted="false">"עצירה"</string>
     <string name="text_storage" formatted="false">"אחסון"</string>
     <string name="text_subreddits_select_single_or_multiple" formatted="false">"SUBREDDITS (אפשר לבחור אחד או יותר)"</string>
     <string name="text_subtitles_cc" formatted="false">"כתוביות / CC"</string>
     <string name="text_suggestions" formatted="false">"הצעות"</string>
-    <string name="text_switch_between_secure_auto_setup_persist" formatted="false">"מעבר בין הגדרה אוטומטית מאובטחת, ADB קבוע או הגדרה ידנית"</string>
-    <string name="text_switch_profile" formatted="false">"החלפת פרופיל"</string>
     <string name="text_switch_tv_hdmi_inputs_on_screen_even_if" formatted="false">"החלפת מקור קלט (טלוויזיה / HDMI) על המסך גם כשמסך הבית של Google TV מושבת"</string>
     <string name="text_tall_glass" formatted="false">"זכוכית גבוהה"</string>
     <string name="text_tap_actions" formatted="false">"פעולות לחיצה"</string>
-    <string name="text_tap_check_for_updates" formatted="false">"יש לבחור \"בדיקת עדכונים\""</string>
     <string name="text_tap_to_include" formatted="false">"לחיצה תוסיף לרשימה"</string>
     <string name="text_tap_to_set_as_active_wallpaper" formatted="false">"לחיצה תגדיר כתמונת הרקע הפעילה"</string>
     <string name="text_tap_to_toggle_in_scene_rotation_long_pre" formatted="false">"לחיצה תוסיף או תסיר מהחלפת הסצנות · לחיצה ארוכה או הפעולות שלמטה לאפשרויות נוספות"</string>
@@ -690,7 +561,6 @@
     <string name="text_teal" formatted="false">"טורקיז"</string>
     <string name="text_temperature" formatted="false">"טמפרטורה"</string>
     <string name="text_the_home_button_on_the_remote_will_open" formatted="false">"לחצן הבית בשלט יפתח את tvOS Launcher."</string>
-    <string name="text_the_home_button_opens_tvos_launcher" formatted="false">"לחצן הבית פותח את tvOS Launcher"</string>
     <string name="text_this_resets_look_scenes_clock_and_langua" formatted="false">"פעולה זו מאפסת את הגדרות המראה, הסצנות, השעון והשפה לברירות המחדל."</string>
     <string name="text_this_tv_does_not_have_a_built_in_accessi" formatted="false">"בטלוויזיה זו אין מסך מובנה של הגדרות נגישות. אפשר להפעיל את השירות של מיפוי הלחצנים ולוח הבקרה באופן אוטומטי באמצעות ADB מקומי."</string>
     <string name="text_this_tv_s_settings_have_no_switch_for_th" formatted="false">"בהגדרות של טלוויזיה זו אין מתג להרשאה הזו. מי שהגדיר את הטלוויזיה יכול להפעיל אותה פעם אחת ממחשב באותה רשת:\n\n"</string>
@@ -702,7 +572,6 @@
     <string name="text_today" formatted="false">"היום"</string>
     <string name="text_tomorrow_short" formatted="false">"מחר"</string>
     <string name="text_top_right_weather_shortcut" formatted="false">"קיצור דרך למזג האוויר בפינה הימנית העליונה"</string>
-    <string name="text_top_shelf_6_column_app_grid_and_custom_w" formatted="false">"מדף עליון, רשת אפליקציות בת 6 עמודות ותמונות רקע מותאמות אישית"</string>
     <string name="text_top_shelf_content" formatted="false">"תוכן המדף העליון"</string>
     <string name="text_trending" formatted="false">"פופולרי עכשיו"</string>
     <string name="text_triple_tap_3x" formatted="false">"לחיצה משולשת (3x)"</string>
@@ -716,13 +585,11 @@
     <string name="text_turn_on_off_adb" formatted="false">"הפעלה / כיבוי של ADB"</string>
     <string name="text_turn_the_tv_off_after" formatted="false">"כיבוי הטלוויזיה בעוד"</string>
     <string name="text_turning_on_adb" formatted="false">"הפעלת ADB…"</string>
-    <string name="text_turning_on_adb_debugging_for_this_troubl" formatted="false">"מתבצעת הפעלה של ניפוי באגים ב-ADB עבור שלב פתרון הבעיות הזה…"</string>
     <string name="text_tv_input_source" formatted="false">"מקור קלט / Source"</string>
     <string name="text_tv_settings_32ce87" formatted="false">"הגדרות הטלוויזיה"</string>
     <string name="text_tv_settings_95b137" formatted="false">"הגדרות הטלוויזיה"</string>
     <string name="text_tv_speakers" formatted="false">"רמקולי הטלוויזיה"</string>
     <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"tvOS Launcher ייפתח מיד עם הדלקת המערכת."</string>
-    <string name="text_tvos_launcher_works_best_as_the_home_scr" formatted="false">"האפליקציה tvOS Launcher פועלת בצורה הטובה ביותר כמסך הבית. יש לאשר את ההרשאות האלה פעם אחת; כל מה שהטלוויזיה הזו לא תומכת בו ידולג."</string>
     <string name="text_uninstall_3fd78c" formatted="false">"הסרת התקנה"</string>
     <string name="text_uninstall_f2f89e" formatted="false">"הסרת התקנה"</string>
     <string name="text_uninstall_tvos_launcher" formatted="false">"הסר התקנת tvOS Launcher"</string>
@@ -731,24 +598,17 @@
     <string name="text_up_and_down_to_move_ok_when_done" formatted="false">"למעלה ולמטה להזזה, OK לסיום"</string>
     <string name="text_up" formatted="false">"למעלה"</string>
     <string name="text_up_next" formatted="false">"הפרק הבא"</string>
-    <string name="text_update_available" formatted="false">"יש עדכון זמין"</string>
-    <string name="text_update_download_failed" formatted="false">"הורדת העדכון נכשלה."</string>
     <string name="text_update_every" formatted="false">"עדכון כל"</string>
-    <string name="text_update_installed" formatted="false">"העדכון הותקן!"</string>
     <string name="text_updated" formatted="false">"עודכן "</string>
-    <string name="text_updates_22906d" formatted="false">"עדכונים"</string>
     <string name="text_updates_3c957c" formatted="false">"עדכונים"</string>
     <string name="text_usb_storage" formatted="false">"USB / אחסון"</string>
     <string name="text_use_automatic_location" formatted="false">"שימוש במיקום אוטומטי"</string>
     <string name="text_use_built_in_android_tv_shortcut" formatted="false">"שימוש בקיצור הדרך המובנה של Android TV"</string>
     <string name="text_use_custom_background" formatted="false">"שימוש ברקע מותאם אישית"</string>
     <string name="text_use_folder_shuffle_background" formatted="false">"שימוש ברקע בהצגה אקראית מתיקייה"</string>
-    <string name="text_use_my_location" formatted="false">"שימוש במיקום שלי"</string>
     <string name="text_used_clean" formatted="false">"% בשימוש  ·  ניקוי"</string>
     <string name="text_used_for_the_weather_on_the_home_screen" formatted="false">"משמש להצגת מזג האוויר במסך הבית ולכותרות חדשות מקומיות."</string>
-    <string name="text_uses_local_adb_to_grant_permissions_and" formatted="false">"משתמש ב-ADB מקומי למתן הרשאות ומשאיר את ADB פתוח"</string>
     <string name="text_version" formatted="false">"גרסה"</string>
-    <string name="text_version_info" formatted="false">"פרטי גרסה"</string>
     <string name="text_voice_input_isn_t_available_on_this_tv" formatted="false">"קלט קולי אינו זמין בטלוויזיה זו"</string>
     <string name="text_voice_needs_the_internet" formatted="false">"חיפוש קולי דורש חיבור לאינטרנט"</string>
     <string name="text_volume_button_fix_mode_28c643" formatted="false">"מצב תיקון לחצני עוצמת הקול"</string>
@@ -760,8 +620,6 @@
     <string name="text_volume_up_24" formatted="false">"הגברת עוצמת הקול (24)"</string>
     <string name="text_waiting_for_approval" formatted="false">"בהמתנה לאישור…"</string>
     <string name="text_wallpapers_in_folder_tap_to_enable_disab" formatted="false">"תמונות הרקע בתיקייה (לחיצה להפעלה או לכיבוי)"</string>
-    <string name="text_watching_now_ok_to_switch_or_rename" formatted="false">"הפרופיל הפעיל · OK להחלפה או לשינוי שם"</string>
-    <string name="text_weather" formatted="false">"מזג אוויר"</string>
     <string name="text_weather_a5c8c4" formatted="false">"מזג אוויר"</string>
     <string name="text_weather_and_location" formatted="false">"מזג אוויר ומיקום"</string>
     <string name="text_weather_forecast_0d1601" formatted="false">"תחזית מזג האוויר"</string>
@@ -770,22 +628,12 @@
     <string name="text_weather_on_the_home_screen" formatted="false">"מזג אוויר במסך הבית"</string>
     <string name="text_weather_source" formatted="false">"מקור נתוני מזג האוויר"</string>
     <string name="text_weather_updating" formatted="false">"מתבצע עדכון…"</string>
-    <string name="text_welcome" formatted="false">"ברוכים הבאים"</string>
-    <string name="text_what_appears_at_the_top_of_home_behind_y" formatted="false">"מה שמוצג בחלק העליון של מסך הבית, מאחורי האפליקציות. אפשר לבחור חלק מהאפשרויות, את כולן או אף אחת."</string>
-    <string name="text_what_you_were_watching_mixed_into_the_ca" formatted="false">"מה שצפית בו, משולב בקרוסלה"</string>
     <string name="text_white" formatted="false">"לבן"</string>
-    <string name="text_who_s_watching" formatted="false">"מי צופה?"</string>
     <string name="text_wi_fi_name_location" formatted="false">"שם רשת ה-Wi-Fi (מיקום)"</string>
     <string name="text_wi_fi_picture_sound_and_the_rest_of_the" formatted="false">"Wi-Fi, תמונה, שמע וכל שאר הגדרות הטלוויזיה"</string>
     <string name="text_wind" formatted="false">"רוח "</string>
     <string name="text_yellow" formatted="false">"צהוב"</string>
     <string name="text_yellow_button" formatted="false">"לחצן צהוב"</string>
-    <string name="text_you_can_also_configure_buttons_later_in" formatted="false">"אפשר להגדיר את הלחצנים גם מאוחר יותר בהגדרות"</string>
-    <string name="text_you_need_the_adb_mode_enabled_for_this_t" formatted="false">"שלב פתרון הבעיות הזה מחייב הפעלה של מצב ADB. תמיד אפשר לשנות את מצב ה-ADB מאוחר יותר בהגדרות.\n\nלהפעיל את ADB עכשיו או לדלג על השלב הזה?"</string>
-    <string name="text_you_re_all_set" formatted="false">"הכול מוכן"</string>
-    <string name="text_your_home_screen" formatted="false">"מסך הבית שלך"</string>
-    <string name="text_your_name" formatted="false">"השם שלך"</string>
-    <string name="text_your_name_and_an_avatar_each_profile_kee" formatted="false">"שם ותמונת פרופיל. לכל פרופיל יש אפליקציות, רקע ומסך בית משלו. אפשר ליצור פרופילים לעד שלושה אנשים."</string>
     <string name="text_zoom" formatted="false">"זום"</string>
     <string name="text_zoom_in" formatted="false">"הגדלה"</string>
     <string name="text_zoom_out" formatted="false">"הקטנה"</string>
@@ -806,7 +654,6 @@
     <string name="message_this_runs_settings_put_global_adb_enabled_0_over" formatted="false">"פעולה זו מריצה את הפקודה 'settings put global adb_enabled 0' באמצעות ADB מקומי ומוודאת שפורט 5555 סגור ברשת הביתית.\n\nאם ההרשאה WRITE_SECURE_SETTINGS כבר ניתנה, tvOS Launcher ימשיך לתקן את שירות הנגישות מתוך האפליקציה, ללא צורך ב-ADB!\n\nטיפ: לאבטחה מרבית, אפשר גם לפתוח את \"אפשרויות למפתחים\" ולבחור \"ביטול הרשאות לניפוי באגים ב-USB\"."</string>
     <string name="message_keep_alive_monitors_the_accessibility_service_an" formatted="false">"השמירה על פעילות עוקבת אחר שירות הנגישות ומשחזרת אותו אוטומטית אם הטלוויזיה מכבה אותו.\n\n✓ מכיוון שההרשאה WRITE_SECURE_SETTINGS הוענקה בטלוויזיה הזו, השמירה על פעילות מתקנת את שירות הנגישות ישירות מתוך האפליקציה, בלי צורך להשאיר את ADB ברשת (פורט 5555) פתוח."</string>
     <string name="message_security_warning_keep_alive_monitors_and_restore" formatted="false">"⚠️ אזהרת אבטחה:\n\nהשמירה על פעילות עוקבת אחר ההרשאות ומשחזרת אותן אם הטלוויזיה מכבה אותן ברקע.\n\nללא ההרשאה WRITE_SECURE_SETTINGS, השמירה על פעילות מחייבת להשאיר את ניפוי הבאגים ברשת (ADB בפורט 5555) מופעל ברשת הביתית. לאבטחה טובה יותר, מומלץ להריץ קודם את \"צימוד / תיקון ADB\" במצב מאובטח, כדי שההרשאה WRITE_SECURE_SETTINGS תוענק ואפשר יהיה לסגור את פורט 5555.\n\nלהפעיל שמירה על פעילות בכל זאת?"</string>
-    <string name="message_write_secure_settings_and_all_launcher_permissio" formatted="false">"ההרשאה WRITE_SECURE_SETTINGS וכל ההרשאות של מסך הבית פעילות עכשיו, ו-ADB (פורט 5555) נסגר לשמירה על האבטחה.\n\nטיפ: לאבטחה מרבית, אפשר לבחור גם \"ביטול הרשאות ניפוי באגים ב-USB\" באפשרויות למפתחים."</string>
     <string name="search_offer_subscription">מנוי</string>
     <string name="search_offer_free">חינם</string>
     <string name="search_offer_free_with_ads">חינם עם פרסומות</string>
@@ -862,7 +709,6 @@
     <string name="profile_color_lavender" formatted="false">"לבנדר"</string>
     <string name="profile_color_peach" formatted="false">"אפרסק"</string>
     <string name="profile_color_silver" formatted="false">"כסוף"</string>
-    <string name="setup_adb_close_steps" formatted="false">"1. יש לפתוח את הגדרות הטלוויזיה ← מערכת ← מידע כללי וללחוץ 7 פעמים על \"מספר Build\" כדי להפעיל את האפשרויות למפתחים.\n2. יש לפתוח את הגדרות ← מערכת ← אפשרויות למפתחים ולהפעיל ניפוי באגים ב-USB או ניפוי באגים ברשת.\n3. יש לחזור לכאן ולבחור \"מתן הרשאות עכשיו\" (פורט 5555 של ADB ייסגר אוטומטית מיד בסיום ההגדרה)."</string>
     <string name="remaining_minutes" formatted="false">"נותרו %1$s דק׳"</string>
     <string name="remaining_hours_minutes" formatted="false">"נותרו %1$s שע׳ ו-%2$s דק׳"</string>
     <string name="unit_minute_one" formatted="false">"דקה"</string>
@@ -891,9 +737,6 @@
     <string name="button_remap_removed_empty" formatted="false">"הוסר: remap for ."</string>
     <string name="dock_move_tooltip" formatted="false">"הזזת %1$s  ·  חצים ימינה/שמאלה, OK לסיום"</string>
     <string name="dock_move_tooltip_empty" formatted="false">"הזזה   ·  Left/Right, OK when done"</string>
-    <string name="profile_switch_to" formatted="false">"מעבר אל %1$s"</string>
-    <string name="profile_switch_to_empty" formatted="false">"מעבר: "</string>
-    <string name="profile_switch_to_manual_setup" formatted="false">"מעבר להגדרה ידנית"</string>
     <string name="profile_name_default" formatted="false">"ברירת מחדל"</string>
     <string name="profile_name_kids" formatted="false">"ילדים"</string>
     <string name="profile_name_person" formatted="false">"פרופיל %1$s"</string>
@@ -903,7 +746,6 @@
     <string name="language_option_description" formatted="false">"שימוש ב-tvOS Launcher בעברית"</string>
     <string name="search_keywords_control_center" formatted="false">"לוח בקרה כיבוי שינה"</string>
     <string name="search_keywords_weather" formatted="false">"מזג אוויר טמפרטורה גשם תחזית"</string>
-    <string name="search_keywords_profile" formatted="false">"פרופיל משתמש צופה"</string>
     <string name="search_keywords_home_settings" formatted="false">"הגדרות מסך הבית שפה סצנות"</string>
     <string name="search_keywords_refresh" formatted="false">"רענון חדשות המלצות"</string>
     <string name="search_keywords_wifi" formatted="false">"רשת אינטרנט אלחוטי"</string>
@@ -1013,24 +855,8 @@
     <string name="settings_searchable_apps_sub">"בחירת האפליקציות שיופיעו בלשוניות החיפוש ובתוצאות ›"</string>
     <string name="settings_searchable_apps_title">"אפליקציות לחיפוש…"</string>
     <string name="settings_show_greeting_line">"הצגת שורת ברכה"</string>
-    <string name="setup_adb_mode_wifi_desc">"משתמש בניפוי באגים אלחוטי עם קוד צימוד בן 6 ספרות — עובד כשפורט 5555 מושבת ב-Android 14"</string>
-    <string name="setup_adb_mode_wifi_title">"מצב: ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
 
     <!-- Updater ADB-to-manual fallback strings -->
-    <string name="update_adb_fail_auth_required">"נדרש אישור ADB או שהוא בוטל. בצע צימוד מחדש בהגדרות → מתקדם → ADB מקומי, או התקן ידנית למטה."</string>
-    <string name="update_adb_fail_blocked">"הטלוויזיה חסמה את ההתקנה האוטומטית דרך ADB (%1$s)."</string>
-    <string name="update_adb_fail_generic">"לא ניתן להשלים את ההתקנה האוטומטית דרך ADB (%1$s)."</string>
-    <string name="update_adb_fail_port_closed">"פורט ה-ADB אינו זמין בטלוויזיה זו."</string>
-    <string name="update_adb_fail_wifi_unavailable">"ניפוי באגים אלחוטי כבוי או מנותק. הפעל אותו באפשרויות מפתח, או התקן ידנית למטה."</string>
-    <string name="update_adb_failed_title">"עדכון ADB אוטומטי נכשל — v%1$s"</string>
-    <string name="update_manual_btn_allow_unknown">"אפשר אפליקציות לא ידועות"</string>
-    <string name="update_manual_btn_alt_installer">"מתקין חלופי"</string>
-    <string name="update_manual_btn_install">"התקן ידנית"</string>
-    <string name="update_manual_file_hint">"אם הטלוויזיה חוסמת התקנה מתוך האפליקציה, פתח את קובץ ה-APK השמור למעלה דרך כל מנהל קבצים."</string>
-    <string name="update_manual_installer_failed">"שגיאת מתקין: %1$s"</string>
-    <string name="update_manual_perm_needed">"אפשר \'התקנת אפליקציות ממקורות לא ידועים\' עבור tvOS Launcher, ולאחר מכן חזור לכאן להתקנה."</string>
-    <string name="update_manual_saved_apk">"קובץ ה-APK לעדכון כבר הורד ומוכן להתקנה:\n%1$s"</string>
-    <string name="update_manual_title">"התקנה ידנית — v%1$s"</string>
 
     <!-- Full 100% locale coverage strings -->
     <string name="folder_shuffle_enabled_empty">"ערבוב תיקייה הופעל: "</string>
@@ -1038,7 +864,6 @@
     <string name="message_connected_paired_port_1_s_open">"מחובר ומותאם (פורט %1$s פתוח)"</string>
     <string name="message_persistent_adb_mode_keep_port_1_s_open">"מצב ADB קבוע (שמור פורט %1$s פתוח)"</string>
     <string name="message_port_1_s_open_ready_to_pair">"פורט %1$s פתוח · מוכן להתאמה"</string>
-    <string name="message_update_signature_mismatch">"העדכון שהורד (v%1$s) חתום במפתח שונה מהאפליקציה המותקנת אצלך.\\n\\nמערכת Android מחייבת הסרת התקנה לפני החלפת חתימה. להתקנה, גבה את ההגדרות שלך תחת הגדרות -&gt; גיבוי ושחזור, ולאחר מכן התקן מחדש."</string>
     <string name="power_service_desc">"מאפשר ל-tvOS Launcher מאת techgenius למפות מחדש כפתורי שלט, לפתוח את שכבת לוח הבקרה מעל כל אפליקציה, להעביר את הטלוויזיה למצב שינה (כיבוי, טיימר שינה) ולסגור אפליקציות ברקע."</string>
     <string name="scene_gradient_aurora">"@string/wallpaper_aurora"</string>
     <string name="scene_photo_tessellated">"@string/wallpaper_tessellated_pavement"</string>
@@ -1077,8 +902,6 @@
     <string name="text_suggested">"מוצע"</string>
     <string name="text_top_right_search_shortcut">"קיצור דרך לחיפוש בפינה הימנית העליונה"</string>
     <string name="text_turn_off_screen_put_tv_to_sleep">"כבה מסך / העבר טלוויזיה למצב שינה"</string>
-    <string name="text_update_signature_mismatch">"אי-התאמת חתימת עדכון"</string>
-    <string name="text_update_signature_mismatch_cannot_update">"אי-התאמת חתימת עדכון: לא ניתן לעדכן במקום."</string>
     <string name="text_wi_fi">"Wi-Fi"</string>
     <string name="unit_row_one">"שורה"</string>
     <string name="unit_row_other">"שורות"</string>
@@ -1132,37 +955,4 @@
     <string name="settings_notif_status_shown" formatted="false">"מוצג"</string>
     <string name="settings_notif_reset_hidden" formatted="false">"הצג את כל אפליקציות ההתראות"</string>
     <string name="settings_notif_reset_hidden_done" formatted="false">"כל אפליקציות ההתראות שוחזרו"</string>
-    <string name="applock_title" formatted="false">"נעילת אפליקציות"</string>
-    <string name="applock_status_not_set" formatted="false">"לא הוגדר קוד PIN"</string>
-    <string name="applock_status_no_apps" formatted="false">"0 אפליקציות נעולות"</string>
-    <string name="applock_status_count" formatted="false">"%s נעולות"</string>
-    <string name="applock_pin_saved" formatted="false">"קוד נעילת אפליקציות נשמר"</string>
-    <string name="applock_info" formatted="false">"דרוש קוד PIN בן 4 ספרות לפני פתיחת אפליקציות נבחרות מכל מקום בממשק."</string>
-    <string name="applock_security_section" formatted="false">"קוד PIN לנעילת אפליקציות"</string>
-    <string name="applock_change_pin" formatted="false">"שנה קוד PIN לנעילת אפליקציות"</string>
-    <string name="applock_pin_changed" formatted="false">"קוד נעילת האפליקציות שונה"</string>
-    <string name="applock_remove_pin" formatted="false">"הסר קוד PIN לנעילת אפליקציות"</string>
-    <string name="applock_remove_pin_confirm" formatted="false">"להסיר את קוד הנעילה ולפתוח את כל האפליקציות?"</string>
-    <string name="applock_pin_removed" formatted="false">"נעילת האפליקציות הושבתה"</string>
-    <string name="applock_manage_apps" formatted="false">"ניהול אפליקציות נעולות"</string>
-    <string name="applock_status_locked" formatted="false">"נעול"</string>
-    <string name="applock_status_unlocked" formatted="false">"פתוח"</string>
-    <string name="applock_unlock_title" formatted="false">"שחרר נעילה: %s"</string>
-    <string name="pin_enter_to_open_app" formatted="false">"הזן קוד PIN בן 4 ספרות לנעילת אפליקציות"</string>
-    <string name="profile_unlock_title" formatted="false">"שחרר פרופיל: %s"</string>
-    <string name="pin_enter_to_switch_profile" formatted="false">"הזן קוד PIN בן 4 ספרות לפרופיל"</string>
-    <string name="pin_enter_new_sub" formatted="false">"הזן קוד PIN חדש בן 4 ספרות"</string>
-    <string name="pin_confirm_new_sub" formatted="false">"הזן שוב את הקוד לאישור"</string>
-    <string name="pin_enter_current_sub" formatted="false">"הזן קוד PIN נוכחי בן 4 ספרות"</string>
-    <string name="pin_mismatch_error" formatted="false">"הקודים אינם תואמים — נסה שוב"</string>
-    <string name="pin_wrong_error" formatted="false">"קוד שגוי — נסה שוב"</string>
-    <string name="profile_pin_set" formatted="false">"הגדר PIN לפרופיל"</string>
-    <string name="profile_pin_set_title" formatted="false">"הגדר PIN עבור %s"</string>
-    <string name="profile_pin_change" formatted="false">"שנה PIN לפרופיל"</string>
-    <string name="profile_pin_remove" formatted="false">"הסר PIN לפרופיל"</string>
-    <string name="profile_pin_saved" formatted="false">"קוד הפרופיל נשמר"</string>
-    <string name="profile_pin_removed" formatted="false">"קוד הפרופיל הוסר"</string>
-    <string name="setup_profile_pin_title" formatted="false">"נעילת פרופיל בקוד PIN"</string>
-    <string name="setup_profile_pin_set" formatted="false">"קוד בן 4 ספרות הוגדר · לחץ לשינוי או הסרה"</string>
-    <string name="setup_profile_pin_optional" formatted="false">"אופציונלי · הגן על החלפת פרופיל באמצעות PIN"</string>
 </resources>

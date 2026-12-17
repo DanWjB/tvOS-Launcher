@@ -77,7 +77,6 @@ final class SearchPanel {
         void toast(String msg);
         void openControlCenter();
         void openWeather();
-        void openProfilePicker();
         void openHomeSettings();
         void refreshHome();
     }
@@ -101,7 +100,6 @@ final class SearchPanel {
         @Override public void toast(String msg) { a.toast(msg); }
         @Override public void openControlCenter() { a.showControlCenter(); }
         @Override public void openWeather() { a.showWeather(); }
-        @Override public void openProfilePicker() { a.showProfilePicker(false); }
         @Override public void openHomeSettings() {
             a.returningFromSettings = true;
             a.startActivity(new Intent(a, SettingsActivity.class));
@@ -1116,7 +1114,6 @@ final class SearchPanel {
         List<Object[]> l = new ArrayList<>();
         l.add(new Object[]{I18n.resourceString(a, R.string.text_control_center), keywords(R.string.search_keywords_control_center), "controls", (Runnable) () -> { close(); host.openControlCenter(); }});
         l.add(new Object[]{I18n.resourceString(a, R.string.text_weather_forecast_0d1601), keywords(R.string.search_keywords_weather), "refresh", (Runnable) () -> { close(); host.openWeather(); }});
-        l.add(new Object[]{I18n.resourceString(a, R.string.text_switch_profile), keywords(R.string.search_keywords_profile), "controls", (Runnable) () -> { close(); host.openProfilePicker(); }});
         l.add(new Object[]{I18n.resourceString(a, R.string.text_home_settings_c5e57e), keywords(R.string.search_keywords_home_settings), "gear", (Runnable) () -> host.openHomeSettings()});
         l.add(new Object[]{I18n.resourceString(a, R.string.text_refresh_carousel), keywords(R.string.search_keywords_refresh), "refresh", (Runnable) () -> { close(); host.refreshHome(); }});
         l.add(new Object[]{"Wi-Fi", keywords(R.string.search_keywords_wifi), "wifi", settings(Settings.ACTION_WIFI_SETTINGS)});

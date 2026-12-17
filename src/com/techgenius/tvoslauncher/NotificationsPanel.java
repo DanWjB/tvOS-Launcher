@@ -133,7 +133,7 @@ final class NotificationsPanel {
                     .setDuration(150).setInterpolator(MainActivity.EASE).start();
         });
         settingsBtn.setOnClickListener(v -> {
-            host.closeProfilePicker();
+            host.closeOverlayLayer();
             host.returningFromSettings = true;
             Intent intent = new Intent(host, SettingsActivity.class)
                     .putExtra("page", "control_panel")
@@ -391,7 +391,7 @@ final class NotificationsPanel {
                     .setDuration(150).setInterpolator(MainActivity.EASE).start();
         });
         btn.setOnClickListener(v -> {
-            host.closeProfilePicker();
+            host.closeOverlayLayer();
             Perms.requestListener(host);
         });
         enableBtn = btn;
@@ -585,7 +585,7 @@ final class NotificationsPanel {
         });
 
         card.setOnClickListener(v -> {
-            host.closeProfilePicker();
+            host.closeOverlayLayer();
             MediaWatchService.openNotification(host, item);
         });
 

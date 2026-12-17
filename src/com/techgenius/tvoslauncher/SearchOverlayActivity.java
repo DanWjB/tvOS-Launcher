@@ -350,15 +350,6 @@ public class SearchOverlayActivity extends Activity {
         }
 
         @Override
-        public void openProfilePicker() {
-            finishImmediate();
-            Intent i = new Intent(SearchOverlayActivity.this, MainActivity.class)
-                    .putExtra("panel", "profiles")
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            Suggestions.start(SearchOverlayActivity.this, i);
-        }
-
-        @Override
         public void openHomeSettings() {
             finishImmediate();
             Intent i = new Intent(SearchOverlayActivity.this, SettingsActivity.class)

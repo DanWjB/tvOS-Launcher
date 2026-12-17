@@ -77,7 +77,6 @@ public class SettingsActivity extends Activity {
         {LOOK_SCENES, "scene"},
         {WEATHER, "cloud"},
         {APPS, "apps"},
-        {PROFILES, "person"},
         {CONTROL_PANEL, "sliders"},
         {BUTTON_MAPPER, "remote"},
         {QUICK, "bolt"},
@@ -147,8 +146,6 @@ public class SettingsActivity extends Activity {
             return ABOUT;
         } else if ("apps".equalsIgnoreCase(pg)) {
             return APPS;
-        } else if ("profiles".equalsIgnoreCase(pg) || "people".equalsIgnoreCase(pg)) {
-            return PROFILES;
         } else if ("language".equalsIgnoreCase(pg)) {
             return LANGUAGE;
         }
@@ -827,9 +824,6 @@ public class SettingsActivity extends Activity {
                     case APPS:
                         pageApps();
                         break;
-                    case PROFILES:
-                        pageProfiles();
-                        break;
                     case CONTROL_PANEL:
                         pageControlPanel();
                         break;
@@ -1200,35 +1194,6 @@ public class SettingsActivity extends Activity {
                     rebuildMainRows();
                     focusFirstRow();
                 });
-        row(I18n.resourceString(SettingsActivity.this, R.string.applock_title),
-                () -> {
-                    if (!PinLock.isAppLockPinSet(this)) {
-                        return I18n.resourceString(SettingsActivity.this, R.string.applock_status_not_set) + "  " + chev();
-                    }
-                    int count = PinLock.getLockedApps(this).size();
-                    return (count > 0
-                            ? I18n.resourceString(SettingsActivity.this, R.string.applock_status_count, String.valueOf(count))
-                            : I18n.resourceString(SettingsActivity.this, R.string.applock_status_no_apps)) + "  " + chev();
-                },
-                () -> {
-                    if (!PinLock.isAppLockPinSet(this)) {
-                        PinLock.promptSetPin(
-                                this,
-                                I18n.resourceString(SettingsActivity.this, R.string.applock_title),
-                                pin -> {
-                                    PinLock.setAppLockPin(this, pin);
-                                    showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.applock_pin_saved));
-                                    openSubMenu("applock_mgr");
-                                });
-                    } else {
-                        PinLock.promptVerifyPin(
-                                this,
-                                I18n.resourceString(SettingsActivity.this, R.string.applock_title),
-                                I18n.resourceString(SettingsActivity.this, R.string.pin_enter_current_sub),
-                                pin -> PinLock.verifyAppLockPin(this, pin),
-                                () -> openSubMenu("applock_mgr"));
-                    }
-                });
         row(I18n.resourceString(SettingsActivity.this, R.string.text_reset_app_order_unhide_all),
                 () -> "",
                 () -> {
@@ -1562,32 +1527,6 @@ public class SettingsActivity extends Activity {
         lp.bottomMargin = u(5);
         list.addView(r, lp);
     }
-
-    void pageProfiles() {
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_people_c31d4d));
-        List<Profiles.Profile> ps = Profiles.list(this);
-        String curId = Profiles.current(this).id;
-        for (int i = 0; i < ps.size(); i++) {
-            final Profiles.Profile p = ps.get(i);
-            boolean isActive = p.id.equals(curId);
-            boolean hasPin = PinLock.hasProfilePin(this, p.id);
-            choiceRow(
-                    (hasPin ? "\uD83D\uDD12 " : "") + I18n.profileName(this, p.name),
-                    isActive ? I18n.resourceString(SettingsActivity.this, R.string.text_watching_now_ok_to_switch_or_rename)
-                             : I18n.resourceString(SettingsActivity.this, R.string.text_ok_to_switch_or_edit),
-                    isActive,
-                    () -> openSubMenu("profile_actions:" + p.id));
-        }
-        if (Profiles.canAdd(this)) {
-            row(I18n.resourceString(SettingsActivity.this, R.string.text_add_a_person_ef7edb), () -> chev(), this::promptAddPerson);
-        }
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_options));
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_ask_who_is_watching_on_wake),
-                () -> Profiles.askOnWake(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
-                () -> Profiles.setAskOnWake(this, !Profiles.askOnWake(this)));
-        infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_each_person_keeps_their_own_keep_watchin));
-    }
-
     private void promptRenamePerson(Profiles.Profile p, int rowIdx) {
         android.widget.EditText in = new android.widget.EditText(this);
         in.setSingleLine(true);
@@ -1612,30 +1551,6 @@ public class SettingsActivity extends Activity {
         Ui.setupDialogEditText(in, dlg);
         in.requestFocus();
     }
-
-    private void promptAddPerson() {
-        android.widget.EditText in = new android.widget.EditText(this);
-        in.setSingleLine(true);
-        in.setHint(I18n.resourceString(SettingsActivity.this, R.string.text_name));
-        int pad = u(14);
-        FrameLayout box = new FrameLayout(this);
-        box.setPaddingRelative(pad, pad / 2, pad, 0);
-        box.addView(in);
-        AlertDialog dlg = dialog(I18n.resourceString(SettingsActivity.this, R.string.text_add_a_person_f14c89))
-                .setView(box)
-                .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_add), (d, w) -> {
-                    String n = in.getText().toString().trim();
-                    if (!n.isEmpty()) {
-                        Profiles.add(this, n);
-                        selectSection(PROFILES, true, Profiles.list(this).size() - 1);
-                    }
-                })
-                .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
-                .show();
-        Ui.setupDialogEditText(in, dlg);
-        in.requestFocus();
-    }
-
     void pageControlPanel() {
         section(I18n.resourceString(SettingsActivity.this, R.string.text_background_mode));
         row(I18n.resourceString(this, R.string.text_cp_bg_mode),
@@ -2361,8 +2276,6 @@ public class SettingsActivity extends Activity {
             subMenuControlPanelInputs();
         } else if ("cp_notif_hidden_apps".equals(subId)) {
             subMenuNotificationHiddenApps();
-        } else if ("applock_mgr".equals(subId)) {
-            subMenuAppLock();
         } else if ("search_apps".equals(subId)) {
             subMenuSearchApps();
         } else if (subId.startsWith("custom_wall:")) {
@@ -2377,8 +2290,6 @@ public class SettingsActivity extends Activity {
             subMenuTopShelf();
         } else if ("nuvio_apps".equals(subId)) {
             subMenuNuvioApps();
-        } else if (subId.startsWith("profile_actions:")) {
-            subMenuProfileActions(subId.substring("profile_actions:".length()));
         } else if (subId.startsWith("cp_app:")) {
             subMenuControlPanelApps(subId.substring("cp_app:".length()));
         } else if (subId.startsWith("cp_act:")) {
@@ -2499,67 +2410,6 @@ public class SettingsActivity extends Activity {
             });
         }
     }
-
-    private void subMenuAppLock() {
-        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.applock_title));
-        backSubMenuRow();
-        infoNote(I18n.resourceString(SettingsActivity.this, R.string.applock_info));
-
-        section(I18n.resourceString(SettingsActivity.this, R.string.applock_security_section));
-        row(I18n.resourceString(SettingsActivity.this, R.string.applock_change_pin),
-                () -> chev(),
-                () -> PinLock.promptSetPin(
-                        this,
-                        I18n.resourceString(SettingsActivity.this, R.string.applock_change_pin),
-                        pin -> {
-                            PinLock.setAppLockPin(this, pin);
-                            showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.applock_pin_changed));
-                        }));
-        row(I18n.resourceString(SettingsActivity.this, R.string.applock_remove_pin),
-                () -> "",
-                () -> dialog(I18n.resourceString(SettingsActivity.this, R.string.applock_remove_pin))
-                        .setMessage(I18n.resourceString(SettingsActivity.this, R.string.applock_remove_pin_confirm))
-                        .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_delete), (d, w) -> {
-                            PinLock.clearAppLockPin(this);
-                            closeSubMenu();
-                            showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.applock_pin_removed));
-                        })
-                        .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
-                        .show());
-
-        section(I18n.resourceString(SettingsActivity.this, R.string.applock_manage_apps));
-        PackageManager pm = getPackageManager();
-        Map<String, String> appsMap = new java.util.LinkedHashMap<>();
-        String selfPkg = getPackageName();
-        String[] cats = {Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER};
-        for (String cat : cats) {
-            Intent q = new Intent(Intent.ACTION_MAIN).addCategory(cat);
-            for (ResolveInfo ri : pm.queryIntentActivities(q, 0)) {
-                if (ri == null || ri.activityInfo == null) continue;
-                String pkg = ri.activityInfo.packageName;
-                if (pkg == null || selfPkg.equals(pkg) || appsMap.containsKey(pkg)) continue;
-                android.content.ComponentName cn = new android.content.ComponentName(pkg, ri.activityInfo.name);
-                String defLbl = ri.loadLabel(pm).toString();
-                String lbl = MainActivity.getCustomAppName(this, cn.flattenToShortString(), pkg, defLbl);
-                appsMap.put(pkg, (lbl != null && !lbl.isEmpty()) ? lbl : pkg);
-            }
-        }
-        List<Map.Entry<String, String>> appList = new ArrayList<>(appsMap.entrySet());
-        Collections.sort(appList, (a, b) -> a.getValue().compareToIgnoreCase(b.getValue()));
-        for (final Map.Entry<String, String> ent : appList) {
-            final String pkg = ent.getKey();
-            row(ent.getValue(),
-                    () -> PinLock.isAppLocked(this, pkg)
-                            ? I18n.resourceString(SettingsActivity.this, R.string.applock_status_locked)
-                            : I18n.resourceString(SettingsActivity.this, R.string.applock_status_unlocked),
-                    () -> {
-                        boolean next = !PinLock.isAppLocked(this, pkg);
-                        PinLock.setAppLocked(this, pkg, next);
-                        refreshAll();
-                    });
-        }
-    }
-
     private void subMenuNotificationHiddenApps() {
         mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.settings_notif_hidden_apps));
         backSubMenuRow();
@@ -2999,98 +2849,6 @@ public class SettingsActivity extends Activity {
             });
         }
     }
-
-    private void subMenuProfileActions(String profileId) {
-        Profiles.Profile found = null;
-        int idx = 0;
-        List<Profiles.Profile> all = Profiles.list(this);
-        for (int i = 0; i < all.size(); i++) {
-            if (all.get(i).id.equals(profileId)) {
-                found = all.get(i);
-                idx = i;
-                break;
-            }
-        }
-        if (found == null) {
-            closeSubMenu();
-            return;
-        }
-        final Profiles.Profile p = found;
-        final int rowIdx = idx;
-        String dispName = I18n.profileName(this, p.name);
-        mainHeadView.setText(dispName);
-        backSubMenuRow();
-        section(dispName);
-        row(Profiles.switchLabel(this, dispName),
-                () -> Profiles.current(this).id.equals(p.id) ? I18n.resourceString(SettingsActivity.this, R.string.text_active_60b543) : chev(),
-                () -> PinLock.guardProfileSwitch(this, p, false, () -> {
-                    Profiles.setCurrent(this, p.id);
-                    closeSubMenu();
-                }));
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_rename_e8372b),
-                () -> chev(),
-                () -> promptRenamePerson(p, rowIdx));
-        if (!PinLock.hasProfilePin(this, p.id)) {
-            row(I18n.resourceString(SettingsActivity.this, R.string.profile_pin_set),
-                    () -> I18n.resourceString(SettingsActivity.this, R.string.status_off),
-                    () -> PinLock.promptSetPin(
-                            this,
-                            I18n.resourceString(SettingsActivity.this, R.string.profile_pin_set_title, dispName),
-                            pin -> {
-                                PinLock.setProfilePin(this, p.id, pin);
-                                rebuildMainRows();
-                                showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.profile_pin_saved));
-                            }));
-        } else {
-            row(I18n.resourceString(SettingsActivity.this, R.string.profile_pin_change),
-                    () -> I18n.resourceString(SettingsActivity.this, R.string.status_on),
-                    () -> PinLock.promptVerifyPin(
-                            this,
-                            dispName,
-                            I18n.resourceString(SettingsActivity.this, R.string.pin_enter_current_sub),
-                            pin -> PinLock.verifyProfilePin(this, p.id, pin),
-                            () -> PinLock.promptSetPin(
-                                    this,
-                                    I18n.resourceString(SettingsActivity.this, R.string.profile_pin_change),
-                                    newPin -> {
-                                        PinLock.setProfilePin(this, p.id, newPin);
-                                        showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.profile_pin_saved));
-                                    })));
-            row(I18n.resourceString(SettingsActivity.this, R.string.profile_pin_remove),
-                    () -> "",
-                    () -> PinLock.promptVerifyPin(
-                            this,
-                            dispName,
-                            I18n.resourceString(SettingsActivity.this, R.string.pin_enter_current_sub),
-                            pin -> PinLock.verifyProfilePin(this, p.id, pin),
-                            () -> {
-                                PinLock.clearProfilePin(this, p.id);
-                                rebuildMainRows();
-                                showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.profile_pin_removed));
-                            }));
-        }
-        if (all.size() > 1) {
-            row(I18n.resourceString(SettingsActivity.this, R.string.text_remove_person),
-                    () -> "",
-                    () -> {
-                        Runnable doDel = () -> {
-                            Profiles.delete(this, p.id);
-                            closeSubMenu();
-                        };
-                        if (PinLock.hasProfilePin(this, p.id)) {
-                            PinLock.promptVerifyPin(
-                                    this,
-                                    dispName,
-                                    I18n.resourceString(SettingsActivity.this, R.string.pin_enter_current_sub),
-                                    pin -> PinLock.verifyProfilePin(this, p.id, pin),
-                                    doDel);
-                        } else {
-                            doDel.run();
-                        }
-                    });
-        }
-    }
-
     private String controlPanelActionTitle(String actionKey) {
         if (ControlPanelOverlay.ACTION_WIFI.equals(actionKey)) return I18n.resourceString(SettingsActivity.this, R.string.text_wi_fi);
         if (ControlPanelOverlay.ACTION_BLUETOOTH.equals(actionKey)) return I18n.resourceString(SettingsActivity.this, R.string.text_bluetooth);

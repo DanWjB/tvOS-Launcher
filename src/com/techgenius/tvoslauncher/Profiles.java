@@ -25,19 +25,6 @@ final class Profiles {
 
     /** At most three profiles. */
     static final int MAX = 3;
-
-    static boolean canAdd(Context c) {
-        return list(c).size() < MAX;
-    }
-
-    static String switchLabel(Context c, String name) {
-        String label = String.valueOf(name);
-        if (label.isEmpty()) return I18n.resourceString(c, R.string.profile_switch_to_empty);
-        if (label.equals("Manual Setup")) return I18n.resourceString(c, R.string.profile_switch_to_manual_setup);
-        label = I18n.profileName(c, label);
-        return I18n.resourceString(c, R.string.profile_switch_to, label);
-    }
-
     static final class Profile {
         String id, name, emoji = "";
         int color;
@@ -56,23 +43,6 @@ final class Profiles {
             R.string.profile_emoji_dog, R.string.profile_emoji_cat, R.string.profile_emoji_bear,
             R.string.profile_emoji_bunny, R.string.profile_emoji_ghost, R.string.profile_emoji_robot,
             R.string.profile_emoji_alien, R.string.profile_emoji_pumpkin};
-
-    /** Emoji not used by any profile other than `exceptId`. */
-    static List<String> freeEmojis(Context c, String exceptId) {
-        java.util.Set<String> used = new java.util.HashSet<>();
-        for (Profile p : list(c)) if (!p.id.equals(exceptId)) used.add(p.emoji);
-        List<String> out = new ArrayList<>();
-        for (String e : EMOJIS) if (!used.contains(e)) out.add(e);
-        return out;
-    }
-
-    static String emojiName(Context c, String e) {
-        for (int i = 0; i < EMOJIS.length; i++) {
-            if (EMOJIS[i].equals(e)) return I18n.resourceString(c, EMOJI_NAME_RESOURCES[i]);
-        }
-        return "";
-    }
-
     /** Monogram gradients (top, bottom), Apple-style. */
     /** Pastel avatar discs (Apple's profile bubbles), with darker initials. {background, text} */
     static final int[][] COLORS = {
@@ -87,13 +57,6 @@ final class Profiles {
             R.string.profile_color_sky, R.string.profile_color_pink, R.string.profile_color_mint,
             R.string.profile_color_lemon, R.string.profile_color_lavender, R.string.profile_color_peach,
             R.string.profile_color_silver};
-
-    static String[] colorNames(Context c) {
-        String[] names = new String[COLOR_NAME_RESOURCES.length];
-        for (int i = 0; i < names.length; i++) names[i] = I18n.resourceString(c, COLOR_NAME_RESOURCES[i]);
-        return names;
-    }
-
     static SharedPreferences store(Context c) {
         return c.getSharedPreferences("profiles", Context.MODE_PRIVATE);
     }
@@ -135,7 +98,8 @@ final class Profiles {
             used.add(p.emoji);
         }
         if (fixed || store(c).getString("list", "").isEmpty()) save(c, out);
-        return out;
+        // Single built-in user: anything beyond the first stored profile is ignored.
+        return new ArrayList<>(out.subList(0, 1));
     }
 
     private static boolean emojiTakenLater(List<Profile> ps, Profile self, String e) {
@@ -162,43 +126,8 @@ final class Profiles {
     }
 
     static Profile current(Context c) {
-        String id = store(c).getString("current", "p1");
-        List<Profile> ps = list(c);
-        for (Profile p : ps) if (p.id.equals(id)) return p;
-        return ps.get(0);
+        return list(c).get(0);
     }
-
-    static void setCurrent(Context c, String id) {
-        store(c).edit().putString("current", id).apply();
-    }
-
-    static Profile add(Context c, String name) {
-        List<Profile> ps = list(c);
-        if (ps.size() >= MAX) return null;
-        int n = 1;
-        for (Profile p : ps) {
-            try {
-                n = Math.max(n, Integer.parseInt(p.id.substring(1)) + 1);
-            } catch (NumberFormatException ignored) {
-            }
-        }
-        Profile p = new Profile();
-        p.id = "p" + n;
-        p.name = name;
-        p.color = ps.size() % COLORS.length;
-        java.util.Set<String> used = new java.util.HashSet<>();
-        for (Profile x : ps) used.add(x.emoji);
-        for (String e : EMOJIS) {
-            if (!used.contains(e)) {
-                p.emoji = e;
-                break;
-            }
-        }
-        ps.add(p);
-        save(c, ps);
-        return p;
-    }
-
     static void update(Context c, Profile changed) {
         List<Profile> ps = list(c);
         for (Profile p : ps) {
@@ -210,28 +139,6 @@ final class Profiles {
         }
         save(c, ps);
     }
-
-    /** Removes a profile and its layout and Continue Watching data (never the last profile). */
-    static void delete(Context c, String id) {
-        List<Profile> ps = list(c);
-        if (ps.size() <= 1) return;
-        List<Profile> keep = new ArrayList<>();
-        for (Profile p : ps) if (!p.id.equals(id)) keep.add(p);
-        save(c, keep);
-        PinLock.clearProfilePin(c, id);
-        c.getSharedPreferences(prefsName(id), Context.MODE_PRIVATE).edit().clear().apply();
-        new java.io.File(c.getFilesDir(), continueFile(id)).delete();
-        if (current(c).id.equals(id) || store(c).getString("current", "p1").equals(id)) setCurrent(c, keep.get(0).id);
-    }
-
-    static boolean askOnWake(Context c) {
-        return store(c).getBoolean("ask_on_wake", false);
-    }
-
-    static void setAskOnWake(Context c, boolean on) {
-        store(c).edit().putBoolean("ask_on_wake", on).apply();
-    }
-
     static String prefsName(String id) {
         return id.equals("p1") ? "home" : "home_" + id;
     }

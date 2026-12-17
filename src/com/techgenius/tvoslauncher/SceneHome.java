@@ -294,24 +294,6 @@ final class SceneHome {
                 overlay.post(this::syncDashboardIfFocusChanged);
             }
         });
-        whoBar.setOnClickListener(v -> {
-            List<Profiles.Profile> ps = Profiles.list(host);
-            if (ps.size() == 2) {
-                String cur = Profiles.current(host).id;
-                Profiles.Profile nextProfile = ps.get(0).id.equals(cur) ? ps.get(1) : ps.get(0);
-                PinLock.guardProfileSwitch(host, nextProfile, false, () -> {
-                    host.switchProfile(nextProfile.id);
-                    whoBar.requestFocus();
-                });
-            } else {
-                host.showProfilePicker(false);
-            }
-        });
-        whoBar.setOnLongClickListener(v -> {
-            host.showProfilePicker(false);
-            return true;
-        });
-
         LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         wlp.rightMargin = dp(10);

@@ -10,6 +10,7 @@ simplified and reworked to look and behave more like Apple's tvOS home screen.
 - The home-screen widget dashboard (news, prayer times, cinema, notes, Bible verse, etc.) is removed.
   `HomeDashboard.java` is a no-op stub kept only so the home screens compile.
 - The setup wizard, the news feed, the in-app updater (and its file provider) and the trailer player are removed. A fresh install goes straight to the Home screen and asks Android for the Home role.
+- Multiple profiles, the profile picker, Profile PIN and App Lock are removed. There is one built-in user; `Profiles.java` keeps only that user's storage namespace, and `PinLock.java` is a no-op stub.
 - The Updates settings page is removed, and about 12,000 unused string entries (from removed features) are pruned from the language files.
 - Releases are signed with this fork's own key, so they do not update over upstream builds.
 

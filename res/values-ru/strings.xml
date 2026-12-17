@@ -18,15 +18,8 @@
         <item quantity="many">"Закрыто %1$s приложений · освобождено %2$s МБ"</item>
         <item quantity="other">"Закрыто %1$s приложения · освобождено %2$s МБ"</item>
     </plurals>
-    <string name="cinema_trailer_error">"Не удалось воспроизвести трейлер."</string>
     <string name="message_no_place_found">"Место «%1$s» не найдено."</string>
     <string name="message_location_set">"Местоположение: %1$s."</string>
-    <string name="message_update_current">"Установлена последняя версия (v%1$s)"</string>
-    <string name="message_update_changelog">"Список изменений — v%1$s"</string>
-    <string name="message_update_downloading">"Загрузка обновления v%1$s…"</string>
-    <string name="message_update_installing_adb">"Автоматическая установка обновления v%1$s через ADB…"</string>
-    <string name="message_update_available_details">"На GitHub доступна новая версия tvOS Launcher.\nТекущая версия: v%1$s  →  Новая версия: v%2$s\n\n%3$s"</string>
-    <string name="message_update_signature_mismatch">"Загруженное обновление (v%1$s) подписано другим ключом.\n\nAndroid требует удалить текущую версию перед сменой подписи. Сохраните настройки в Настройки -&gt; Резервное копирование и переустановите приложение."</string>
     <string name="message_cloud_sign_in">"Войти в %1$s"</string>
     <string name="message_cloud_unreachable">"Не удалось подключиться к %1$s"</string>
     <string name="message_cloud_unreachable_retry">"Не удалось подключиться к %1$s. Наведите на плитку снова для повтора."</string>
@@ -42,17 +35,12 @@
     <string name="message_app_hidden">"%1$s скрыто (Настройки &gt; Приложения &gt; Скрытые приложения)"</string>
     <string name="message_app_back_home">"%1$s снова на главном экране"</string>
     <string name="message_app_restored_home">"%1$s восстановлено на главном экране."</string>
-    <string name="message_delete_profile">"Удалить «%1$s»?"</string>
     <string name="search_open_in">"▶  Открыть в %1$s"</string>
     <string name="search_get_app">"Установить %1$s"</string>
     <string name="message_removed">"Удалено: %1$s"</string>
     <string name="message_refreshing">"Обновление"</string>
     <string name="message_not_available_on_tv">"Недоступно на этом TV"</string>
     <string name="message_use_arrows_to_move">"Стрелки — перемещение · OK — готово"</string>
-    <string name="news_age_now">"Только что"</string>
-    <string name="news_age_yesterday">"Вчера"</string>
-    <string name="news_age_minutes">"%1$s мин назад"</string>
-    <string name="news_age_hours">"%1$s ч назад"</string>
     <string name="power_service_desc">"Позволяет tvOS Launcher от techgenius переназначать кнопки пульта, открывать Панель управления поверх любых приложений, переводить TV в спящий режим (Выключение, Таймер сна) и закрывать фоновые приложения."</string>
     <string name="text_12_hour" formatted="false">"12 часов"</string>
     <string name="text_1_set_tvos_launcher_as_default_via_local" formatted="false">"1. Сделать tvOS Launcher лаунчером по умолчанию через локальный ADB"</string>
@@ -69,8 +57,6 @@
     <string name="text_account" formatted="false">"Аккаунт"</string>
     <string name="text_active_42209d" formatted="false">"активно"</string>
     <string name="text_active_60b543" formatted="false">"Активен"</string>
-    <string name="text_active_in_accessibility" formatted="false">"Включено в Спец. возможностях"</string>
-    <string name="text_active_set_as_default_home_launcher" formatted="false">"Активно — установлен как лаунчер по умолчанию"</string>
     <string name="text_active_works_in_all_apps" formatted="false">"Активно (работает во всех приложениях)"</string>
     <string name="text_activities_in" formatted="false">"АКТИВНОСТИ В "</string>
     <string name="text_adb_connection_status" formatted="false">"Статус подключения ADB"</string>
@@ -79,24 +65,16 @@
     <string name="text_adb_debugging_needed" formatted="false">"Требуется отладка по ADB"</string>
     <string name="text_adb_enabled_and_switched_to_persistent_a" formatted="false">"ADB включён, выбран постоянный режим ADB."</string>
     <string name="text_adb_enabled_not_paired" formatted="false">"ADB включён · Не сопряжено"</string>
-    <string name="text_adb_install_failed_opening_package_insta" formatted="false">"Установка через ADB не удалась, открывается системный установщик…"</string>
-    <string name="text_adb_is_active_selecting_install_will_dow" formatted="false">"ADB активен — при выборе «Установить» обновление будет загружено и установлено автоматически."</string>
-    <string name="text_adb_is_turned_off_secure_mode_selecting" formatted="false">"ADB выключен (Безопасный режим) — при выборе «Установить» обновление будет загружено и откроется системный установщик пакетов."</string>
-    <string name="text_adb_mode_required" formatted="false">"Требуется режим ADB"</string>
     <string name="text_adb_operating_mode_01f44c" formatted="false">"Режим работы ADB"</string>
     <string name="text_adb_operating_mode_1c02d4" formatted="false">"Режим работы ADB"</string>
     <string name="text_adb_paired_and_all_permissions_granted" formatted="false">"ADB сопряжён, все разрешения предоставлены!"</string>
     <string name="text_adb_security_mode" formatted="false">"ADB И РЕЖИМ БЕЗОПАСНОСТИ"</string>
-    <string name="text_add_a_person_ef7edb" formatted="false">"Добавить пользователя…"</string>
-    <string name="text_add_a_person_f14c89" formatted="false">"Добавить профиль"</string>
     <string name="text_add_as_many_custom_wallpapers_as_you_wan" formatted="false">"Добавляйте сколько угодно собственных обоев без ограничений"</string>
     <string name="text_add" formatted="false">"Добавить"</string>
     <string name="text_add_custom_subreddit" formatted="false">"Добавить свой сабреддит…"</string>
-    <string name="text_add_new_button_to_remap_7d8e68" formatted="false">"+ Добавить кнопку для переназначения…"</string>
     <string name="text_add_new_button_to_remap_e322f7" formatted="false">"Добавить кнопку"</string>
     <string name="text_add_new_wallpaper" formatted="false">"Добавить новые обои…"</string>
     <string name="text_add_subreddit" formatted="false">"Добавить сабреддит"</string>
-    <string name="text_add_user" formatted="false">"Добавить пользователя"</string>
     <string name="text_added_custom_wallpaper_s" formatted="false">"Добавлены пользовательские обои №%s."</string>
     <string name="text_advanced_e7d42a" formatted="false">"Дополнительно"</string>
     <string name="text_align_center" formatted="false">"По центру"</string>
@@ -104,7 +82,6 @@
     <string name="text_align_left" formatted="false">"Слева"</string>
     <string name="text_align_right" formatted="false">"Справа"</string>
     <string name="text_all_button_mappings_cleared" formatted="false">"Все назначения кнопок сброшены."</string>
-    <string name="text_all_permissions_granted_automatically" formatted="false">"Все разрешения предоставлены автоматически!"</string>
     <string name="text_allow" formatted="false">"Разрешить…"</string>
     <string name="text_allowed" formatted="false">"Разрешено"</string>
     <string name="text_always_on" formatted="false">"Всегда включено"</string>
@@ -123,7 +100,6 @@
     <string name="text_app_info_c575c9" formatted="false">"О приложении"</string>
     <string name="text_app_layout_reset_to_default" formatted="false">"Расположение приложений сброшено к стандартному."</string>
     <string name="text_app_switch_recents_187" formatted="false">"Переключение приложений / Недавние (187)"</string>
-    <string name="text_appearance" formatted="false">"Внешний вид"</string>
     <string name="text_appearance_and_scenes" formatted="false">"Вид и сцены"</string>
     <string name="text_application" formatted="false">"ПРИЛОЖЕНИЕ"</string>
     <string name="text_applications" formatted="false">"Приложения"</string>
@@ -131,9 +107,7 @@
     <string name="text_apps_825c0a" formatted="false">"Приложения"</string>
     <string name="text_apps_settings" formatted="false">"Приложения и настройки"</string>
     <string name="text_apps_using_nuvio" formatted="false">"Приложения с Nuvio"</string>
-    <string name="text_ask_who_is_watching_on_wake" formatted="false">"Спрашивать, кто смотрит, при пробуждении"</string>
     <string name="text_assign_single_tap_1x_double_tap_2x_and_t" formatted="false">"Назначайте действия на одиночное (1x), двойное (2x) и тройное (3x) нажатие кнопок пульта — например, открытие Панели управления, Недавних приложений или любой программы."</string>
-    <string name="text_assign_single_tap_1x_double_tap_2x_tripl" formatted="false">"Назначить действия для одиночного (1x), двойного (2x) и тройного (3x) нажатия"</string>
     <string name="text_audio" formatted="false">"Звук"</string>
     <string name="text_audio_track_222" formatted="false">"Аудиодорожка (222)"</string>
     <string name="text_auto" formatted="false">"Авто"</string>
@@ -142,16 +116,12 @@
     <string name="text_auto_launch_lock_screen_when_idle" formatted="false">"Автозапуск экрана блокировки при бездействии"</string>
     <string name="text_automatic_from_internet" formatted="false">"Автоматически (из интернета)"</string>
     <string name="text_automatic_launch_on_boot_disabled" formatted="false">"Автозапуск при включении отключён."</string>
-    <string name="text_automatic_updates" formatted="false">"Автоматические обновления"</string>
-    <string name="text_automatic_updates_disabled" formatted="false">"Автоматические обновления отключены."</string>
-    <string name="text_automatic_updates_enabled" formatted="false">"Автоматические обновления включены."</string>
     <string name="text_back_4" formatted="false">"Назад (4)"</string>
     <string name="text_back" formatted="false">"Назад"</string>
     <string name="text_back_to_apps" formatted="false">"Назад к Приложениям"</string>
     <string name="text_back_to_folders" formatted="false">"Назад к папкам"</string>
     <string name="text_back_to_parent_folder" formatted="false">"В родительскую папку"</string>
     <string name="text_back_to_return_hold_ok_for_options" formatted="false">"Назад — вернуться   ·   Удерживайте OK для меню"</string>
-    <string name="text_back_to_usage_mode_selection" formatted="false">"Назад к выбору режима работы"</string>
     <string name="text_background_color" formatted="false">"Цвет фона"</string>
     <string name="text_background_mode" formatted="false">"РЕЖИМ ФОНА"</string>
     <string name="text_backup_failed" formatted="false">"Ошибка резервного копирования"</string>
@@ -165,10 +135,8 @@
     <string name="text_bm_inputs_overlay" formatted="false">"Панель входов TV (поверх окон)"</string>
     <string name="text_bookmark_favorite" formatted="false">"Закладка / Избранное"</string>
     <string name="text_built_in_actions" formatted="false">"ВСТРОЕННЫЕ ДЕЙСТВИЯ"</string>
-    <string name="text_button_mapper_7fa6e3" formatted="false">"Кнопки пульта"</string>
     <string name="text_button_mapper_accessibility_service" formatted="false">"Служба спец. возможностей «Назначение кнопок»"</string>
     <string name="text_button_mapper_bed8af" formatted="false">"Кнопки пульта"</string>
-    <string name="text_button_mapper_control_panel" formatted="false">"Кнопки пульта и Панель управления"</string>
     <string name="text_button_mapper_control_panel_accessibilit" formatted="false">"Назначение кнопок и Панель управления (Спец. возможности)"</string>
     <string name="text_button_remapping" formatted="false">"ПЕРЕНАЗНАЧЕНИЕ КНОПОК"</string>
     <string name="text_caffeine_desc" formatted="false">"Caffeine блокирует переход Android в режим бездействия и не позволяет Android TV автоматически включать фоновый режим, удерживая телевизор активным и предотвращая засыпание."</string>
@@ -178,23 +146,13 @@
     <string name="text_can_t_reach_the_internet" formatted="false">"Нет подключения к интернету"</string>
     <string name="text_cancel" formatted="false">"Отмена"</string>
     <string name="text_center" formatted="false">"По центру"</string>
-    <string name="text_change_any_of_this_later_in_settings_fro" formatted="false">"Всё это можно изменить позже в «Настройках» (значок шестерёнки в Пункте управления)."</string>
     <string name="text_change_app_icon" formatted="false">"Изменить значок приложения"</string>
-    <string name="text_change_colour" formatted="false">"Изменить цвет"</string>
-    <string name="text_change_emoji" formatted="false">"Изменить эмодзи"</string>
     <string name="text_change_name_of_input" formatted="false">"Изменить название входа"</string>
     <string name="text_changes_the_words_on_the_home_screen_dat" formatted="false">"Изменяет язык главного экрана, даты, погоды и настроек."</string>
     <string name="text_channel_down" formatted="false">"Предыдущий канал"</string>
     <string name="text_channel_up" formatted="false">"Следующий канал"</string>
     <string name="text_channels" formatted="false">"Каналы"</string>
-    <string name="text_check_for_updates" formatted="false">"Проверить обновления"</string>
-    <string name="text_check_now" formatted="false">"Проверить сейчас ›"</string>
     <string name="text_check_permissions" formatted="false">"Проверить разрешения"</string>
-    <string name="text_checking" formatted="false">"Проверка…"</string>
-    <string name="text_checks_github_releases_techgenius1_tvos" formatted="false">"Проверяет GitHub Releases (techgenius1/tvOS-Launcher) на наличие нового APK и устанавливает обновления прямо на TV."</string>
-    <string name="text_choose_a_background" formatted="false">"Выберите фон"</string>
-    <string name="text_choose_a_city" formatted="false">"Выбрать город…"</string>
-    <string name="text_choose_a_photo_or_ambient_colour_theme_b" formatted="false">"Выберите фото или цветовую тему позади приложений."</string>
     <string name="text_choose_action" formatted="false">"Выберите действие"</string>
     <string name="text_choose_activity" formatted="false">"Выберите активность"</string>
     <string name="text_choose_background_folder_to_shuffle" formatted="false">"Выберите папку с фоновыми изображениями"</string>
@@ -204,22 +162,16 @@
     <string name="text_choose_folder_768e16" formatted="false">"Выбрать папку…"</string>
     <string name="text_choose_folder_840d4f" formatted="false">"Выбрать папку ›"</string>
     <string name="text_choose_folder_to_restore_settings" formatted="false">"Выберите папку для восстановления настроек"</string>
-    <string name="text_choose_how_you_want_your_home_screen_to" formatted="false">"Выберите внешний вид главного экрана."</string>
     <string name="text_choose_image_44c803" formatted="false">"Выбрать изображение…"</string>
     <string name="text_choose_image_d3f17f" formatted="false">"Выбрать изображение ›"</string>
     <string name="text_choose_lock_screen_folder_to_shuffle" formatted="false">"Выберите папку для слайд-шоу экрана блокировки"</string>
     <string name="text_choose_lock_screen_image" formatted="false">"Выберите изображение для экрана блокировки"</string>
-    <string name="text_choose_tvos_launcher_when_asked" formatted="false">"Выберите tvOS Launcher при запросе"</string>
     <string name="text_choose_wallpaper_folder_to_shuffle" formatted="false">"Выберите папку с обоями для смены"</string>
-    <string name="text_choose_which_scenes_take_turns_behind_th" formatted="false">"Выберите сцены, которые будут сменять друг друга за часами."</string>
-    <string name="text_choose_your_scenes" formatted="false">"Выберите сцены"</string>
     <string name="text_city_name_e_g_istanbul" formatted="false">"Название города, напр. Москва"</string>
     <string name="text_classic" formatted="false">"Классический"</string>
     <string name="text_classic_background" formatted="false">"КЛАССИЧЕСКИЙ ФОН"</string>
     <string name="text_classic_clock_weather" formatted="false">"КЛАССИЧЕСКИЕ ЧАСЫ И ПОГОДА"</string>
     <string name="text_classic_custom_wallpaper" formatted="false">"Свои классические обои"</string>
-    <string name="text_classic_look" formatted="false">"Классический вид"</string>
-    <string name="text_classic_photo" formatted="false">"Классическое фото"</string>
     <string name="text_classic_top_shelf" formatted="false">"Классическая верхняя полка"</string>
     <string name="text_classic_wallpapers" formatted="false">"КЛАССИЧЕСКИЕ ОБОИ"</string>
     <string name="text_clear_aeec76" formatted="false">"Ясно"</string>
@@ -234,7 +186,6 @@
     <string name="text_close_all" formatted="false">"Закрыть все"</string>
     <string name="text_close" formatted="false">"Закрыть"</string>
     <string name="text_closing_adb" formatted="false">"Закрытие ADB…"</string>
-    <string name="text_colour" formatted="false">"Цвет"</string>
     <string name="text_connected" formatted="false">"Подключено"</string>
     <string name="text_connecting_to_local_adb_on_port_5555_and" formatted="false">"Подключение к локальному ADB по порту 5555 и выдача разрешений…\n\nЕсли появится запрос «Разрешить отладку по USB?», отметьте «Всегда разрешать» и нажмите «Разрешить»."</string>
     <string name="text_continue" formatted="false">"Продолжить"</string>
@@ -251,20 +202,14 @@
     <string name="text_control_panel_actions_and_items_reset_to" formatted="false">"Действия и элементы Панели управления сброшены по умолчанию."</string>
     <string name="text_control_panel_items_show_hide" formatted="false">"ЭЛЕМЕНТЫ ПАНЕЛИ УПРАВЛЕНИЯ (ПОКАЗАТЬ / СКРЫТЬ)"</string>
     <string name="text_control_panel_overlay" formatted="false">"Панель управления (поверх окон)"</string>
-    <string name="text_could_not_check_for_updates" formatted="false">"Не удалось проверить обновления."</string>
-    <string name="text_could_not_connect_to_adb_enable_usb_netw" formatted="false">"Не удалось подключиться к ADB — включите отладку по USB/сети или используйте Шаг 3 / Шаг 4."</string>
-    <string name="text_could_not_connect_to_local_adb_on_port_5_1f7e75" formatted="false">"Не удалось подключиться к локальному ADB на порту 5555.\n\nУбедитесь, что «Отладка по USB» / «Отладка по сети» включена в разделе «Для разработчиков», затем повторите попытку — или выберите «Ручная настройка»."</string>
     <string name="text_could_not_connect_to_local_adb_on_port_5_2d1be7" formatted="false">"Не удалось подключиться к локальному ADB на порту 5555.\n\n1. Откройте Настройки → Система → Об устройстве и нажмите на «Номер сборки» 7 раз.\n2. Откройте «Для разработчиков» и включите «Отладка по USB» / «Отладка по сети».\n3. Вернитесь сюда и снова нажмите «Сопрячь / Восстановить»."</string>
     <string name="text_could_not_decode_image_file" formatted="false">"Не удалось декодировать файл изображения."</string>
     <string name="text_could_not_load_selected_image" formatted="false">"Не удалось загрузить выбранное изображение."</string>
-    <string name="text_could_not_start_installer" formatted="false">"Не удалось запустить установщик."</string>
     <string name="text_couldn_t_search_check_the_internet_conne" formatted="false">"Не удалось выполнить поиск. Проверьте подключение к интернету."</string>
     <string name="text_cp_bg_blurry" formatted="false">"Размытие (размытие текущего экрана)"</string>
     <string name="text_cp_bg_mode" formatted="false">"Фон Панели управления"</string>
     <string name="text_cp_bg_transparent" formatted="false">"Прозрачный"</string>
-    <string name="text_create_your_profile" formatted="false">"Создайте свой профиль"</string>
     <string name="text_current_place" formatted="false">"Текущее место"</string>
-    <string name="text_current_version" formatted="false">"Текущая версия"</string>
     <string name="text_custom" formatted="false">"Свой"</string>
     <string name="text_custom_background_updated" formatted="false">"Свой фон обновлён."</string>
     <string name="text_custom_folder_shuffle" formatted="false">"СВОИ ОБОИ И ПАПКА"</string>
@@ -292,7 +237,6 @@
     <string name="text_default_launcher_setup_tcl_philips_googl" formatted="false">"НАСТРОЙКА ЛАУНЧЕРА ПО УМОЛЧАНИЮ (TCL / PHILIPS / GOOGLE TV)"</string>
     <string name="text_default_screen_off" formatted="false">"По умолчанию (Выкл. экрана)"</string>
     <string name="text_default_wallpaper_clock_alignment" formatted="false">"Выравнивание часов на стандартных обоях"</string>
-    <string name="text_delete" formatted="false">"Удалить"</string>
     <string name="text_depth_effect_foreground_png" formatted="false">"Передний план эффекта глубины (PNG) №"</string>
     <string name="text_depth_effect_foreground_removed" formatted="false">"Передний план эффекта глубины удалён."</string>
     <string name="text_depth_effect_foreground_updated" formatted="false">"Передний план эффекта глубины обновлён."</string>
@@ -309,48 +253,34 @@
     <string name="text_dock_rows" formatted="false">"Ряды дока"</string>
     <string name="text_dock_scale_50_to_50" formatted="false">"МАСШТАБ ДОКА (ОТ -50% ДО +50%)"</string>
     <string name="text_dock_size" formatted="false">"Размер дока"</string>
-    <string name="text_don_t_show_weather" formatted="false">"Не показывать погоду"</string>
     <string name="text_done" formatted="false">"Готово"</string>
     <string name="text_double_tap_2x" formatted="false">"Двойное нажатие (2x)"</string>
     <string name="text_down" formatted="false">"Вниз"</string>
     <string name="text_download" formatted="false">"Скачать"</string>
     <string name="text_e_g_85_play_pause_164_mute_178_tv_input" formatted="false">"напр., 85 (Воспр./Пауза), 164 (Без звука), 178 (Вход TV)"</string>
-    <string name="text_each_person_keeps_their_own_keep_watchin" formatted="false">"У каждого пользователя своя строка «Продолжить просмотр» и порядок приложений."</string>
     <string name="text_each_scene_stays" formatted="false">"Длительность сцены"</string>
     <string name="text_each_tv_brand_uses_different_package_and" formatted="false">"Разные производители TV используют разные имена пакетов и активностей для Wi-Fi, Bluetooth, звука, входов и фонового режима. Вы также можете выбрать «Экран блокировки» вместо фонового режима (для TV без встроенного фонового режима) и включать или скрывать отдельные пункты Панели управления."</string>
     <string name="text_each_wallpaper_stays" formatted="false">"Длительность обоев"</string>
-    <string name="text_emoji" formatted="false">"Эмодзи"</string>
     <string name="text_enable_accessibility_service_in_settings" formatted="false">"Включите службу специальных возможностей в «Настройках», чтобы открывать меню питания Android"</string>
-    <string name="text_enable_adb_debugging" formatted="false">"Включите отладку ADB"</string>
     <string name="text_enable_adb_for_persistent_mode" formatted="false">"Включить ADB для постоянного режима?"</string>
-    <string name="text_enable_adb_now" formatted="false">"Включить ADB сейчас"</string>
     <string name="text_enable_adb_switch" formatted="false">"Включить ADB и переключить"</string>
-    <string name="text_enable_button_mapper_in_accessibility" formatted="false">"Включить «Назначение кнопок» в спец. возможностях…"</string>
     <string name="text_enable_home_button_fix_accessibility_rem" formatted="false">"Включить исправление кнопки «Домой» (через спец. возможности)"</string>
     <string name="text_enable_in_accessibility" formatted="false">"Включить в Спец. возможностях…"</string>
-    <string name="text_enable_in_accessibility_so_remapped_butt" formatted="false">"Включить в Спец. возможностях для работы кнопок во всех приложениях"</string>
     <string name="text_enable_keep_alive_348093" formatted="false">"Включить поддержание работы"</string>
     <string name="text_enable_keep_alive_5ae818" formatted="false">"Включить поддержание работы?"</string>
-    <string name="text_enable_usb_network_debugging_in_develope" formatted="false">"Включите отладку по USB / сети в разделе «Для разработчиков»"</string>
     <string name="text_enable_via_adb" formatted="false">"Включить через ADB"</string>
     <string name="text_enabled_in_shuffle" formatted="false">"Включено в подборку"</string>
-    <string name="text_enabling_adb" formatted="false">"Включение ADB…"</string>
     <string name="text_enabling_adb_debugging" formatted="false">"Включение отладки по ADB…"</string>
     <string name="text_enabling_adb_debugging_and_switching_to" formatted="false">"Включение отладки по ADB и переход в постоянный режим ADB…"</string>
     <string name="text_enter_android_key_code" formatted="false">"Введите код клавиши Android"</string>
     <string name="text_fast_forward" formatted="false">"Перемотка вперёд"</string>
     <string name="text_fetching_next_reddit_wallpaper" formatted="false">"Загрузка следующих обоев с Reddit…"</string>
-    <string name="text_finish_setting_up" formatted="false">"Завершение настройки"</string>
     <string name="text_fix_home_button_launch_tvos_launcher" formatted="false">"Исправить кнопку «Домой» (запуск tvOS Launcher)"</string>
     <string name="text_folder_shuffle" formatted="false">"Случайные фото из папки"</string>
     <string name="text_forecast_provider" formatted="false">"ПОСТАВЩИК ПРОГНОЗА"</string>
-    <string name="text_found_from_your_internet_connection" formatted="false">"Определено по интернет-подключению"</string>
     <string name="text_free_forecast_service_no_account_needed" formatted="false">"Бесплатный прогноз погоды без регистрации"</string>
     <string name="text_get" formatted="false">"Установить"</string>
-    <string name="text_get_started" formatted="false">"Начать"</string>
     <string name="text_getting_the_weather" formatted="false">"Загрузка погоды…"</string>
-    <string name="text_github_release_latest_version" formatted="false">"Последняя версия на GitHub"</string>
-    <string name="text_go_to_home_screen" formatted="false">"Перейти на главный экран"</string>
     <string name="text_good_afternoon" formatted="false">"Добрый день"</string>
     <string name="text_good_evening" formatted="false">"Добрый вечер"</string>
     <string name="text_good_morning" formatted="false">"Доброе утро"</string>
@@ -358,19 +288,12 @@
     <string name="text_grant_all" formatted="false">"Выдать все ›"</string>
     <string name="text_grant_all_files_access" formatted="false">"Выдать доступ ко всем файлам…"</string>
     <string name="text_grant_all_permissions_via_local_adb" formatted="false">"Выдать все разрешения через локальный ADB"</string>
-    <string name="text_grant_permissions_close_adb_now" formatted="false">"Выдать разрешения и закрыть ADB"</string>
-    <string name="text_grant_permissions_now_keep_adb_open" formatted="false">"Выдать разрешения сейчас (оставить ADB открытым)"</string>
-    <string name="text_grant_permissions_one_by_one_manually_th" formatted="false">"Выдайте разрешения вручную по одному в настройках Android TV"</string>
     <string name="text_grant_storage_access" formatted="false">"Выдать доступ к хранилищу…"</string>
-    <string name="text_granting_permissions_via_local_adb_if_an" formatted="false">"Выдача разрешений через локальный ADB…\n\nЕсли на экране появится запрос «Разрешить отладку по USB?», отметьте «Всегда разрешать» и нажмите «Разрешить»."</string>
-    <string name="text_grants_write_secure_settings_closes_port" formatted="false">"Выдаёт WRITE_SECURE_SETTINGS и закрывает порт 5555 по завершении"</string>
-    <string name="text_grants_write_secure_settings_once_to_sel" formatted="false">"Однократно выдаёт WRITE_SECURE_SETTINGS для автовосстановления спец. возможностей, затем закрывает порт 5555"</string>
     <string name="text_gray" formatted="false">"Серый"</string>
     <string name="text_green_button" formatted="false">"Зелёная кнопка"</string>
     <string name="text_green" formatted="false">"Зелёный"</string>
     <string name="text_guide_button" formatted="false">"Кнопка «Телегид»"</string>
     <string name="text_h" formatted="false">"Макс:"</string>
-    <string name="text_headlines_from_your_city_and_the_world" formatted="false">"Главные новости вашего города и мира"</string>
     <string name="text_hidden_apps" formatted="false">"Скрытые приложения"</string>
     <string name="text_hide" formatted="false">"Скрыть"</string>
     <string name="text_hide_input" formatted="false">"Скрыть вход"</string>
@@ -392,21 +315,16 @@
     <string name="text_how_to_watch" formatted="false">"ГДЕ СМОТРЕТЬ"</string>
     <string name="text_humidity" formatted="false">"Влажность "</string>
     <string name="text_images" formatted="false">"изобр."</string>
-    <string name="text_in_control_center_needs_location_access" formatted="false">"В Пункте управления (требуется доступ к геолокации)"</string>
-    <string name="text_included_in_rotation" formatted="false">"Участвует в смене"</string>
     <string name="text_indigo" formatted="false">"Индиго"</string>
     <string name="text_info_button" formatted="false">"Кнопка «Инфо»"</string>
     <string name="text_input" formatted="false">"Вход"</string>
     <string name="text_inputs_app_on_dock" formatted="false">"ПРИЛОЖЕНИЕ ВХОДОВ В ДОКЕ"</string>
     <string name="text_inputs" formatted="false">"Входы"</string>
     <string name="text_inputs_control_panel_dock" formatted="false">"Входы (Панель управления и док)"</string>
-    <string name="text_install" formatted="false">"Установить"</string>
     <string name="text_installed_apps" formatted="false">"УСТАНОВЛЕННЫЕ ПРИЛОЖЕНИЯ"</string>
     <string name="text_internal_storage" formatted="false">"Внутренняя память"</string>
     <string name="text_iphone_duo" formatted="false">"iPhone Duo"</string>
     <string name="text_iphone_rounded" formatted="false">"Скруглённый стиль iPhone"</string>
-    <string name="text_its_layout_and_continue_watching_list_wi" formatted="false">"Его расположение приложений и список «Продолжить просмотр» будут удалены."</string>
-    <string name="text_just_your_background_for_now" formatted="false">"Пока только ваш фон"</string>
     <string name="text_keep_alive_auto_repair_accessibility" formatted="false">"Поддержание работы (автовосстановление спец. возможностей)"</string>
     <string name="text_keep_alive_disabled" formatted="false">"Поддержание работы отключено."</string>
     <string name="text_keep_alive_enabled" formatted="false">"Поддержание работы включено."</string>
@@ -417,7 +335,6 @@
     <string name="text_last_channel" formatted="false">"Предыдущий канал"</string>
     <string name="text_launch_automatically_on_system_boot" formatted="false">"Автозапуск при включении системы"</string>
     <string name="text_left" formatted="false">"Слева"</string>
-    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"Давайте настроим tvOS Launcher."</string>
     <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"Привяжите форки Nuvio (например, Nuvio Native Legacy), вошедшие в тот же аккаунт Nuvio. Их плитка в доке покажет «Продолжить просмотр» Nuvio, а Поиск будет открывать в них фильмы и сериалы."</string>
     <string name="text_listening" formatted="false">"Слушаю…"</string>
     <string name="text_loading_next_reddit_wallpaper" formatted="false">"Загрузка следующих обоев с Reddit…"</string>
@@ -431,15 +348,10 @@
     <string name="text_long_press_volume_fix_disabled_using_nat" formatted="false">"Исправление удержания громкости выключено (используется стандартная громкость TV)."</string>
     <string name="text_long_press_volume_fix_enabled_for_tvs_wh" formatted="false">"Исправление удержания громкости включено (для TV, где удержание кнопки перестаёт менять громкость)."</string>
     <string name="text_look" formatted="false">"ВИД"</string>
-    <string name="text_looks_like" formatted="false">"Похоже, это "</string>
     <string name="text_m" formatted="false">" мин"</string>
     <string name="text_make_home_screen" formatted="false">"Сделать главным экраном"</string>
-    <string name="text_make_tvos_launcher_default_home" formatted="false">"Сделать tvOS Launcher главным экраном по умолчанию"</string>
-    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"Сделать tvOS Launcher главным экраном"</string>
     <string name="text_make_tvos_launcher_your_home_screen" formatted="false">"Сделать tvOS Launcher вашим главным экраном?"</string>
     <string name="text_manage_system_apps_in_tv_settings" formatted="false">"Управление системными приложениями в настройках TV…"</string>
-    <string name="text_manual_setup" formatted="false">"Ручная настройка"</string>
-    <string name="text_map_any_button_on_your_remote_with_singl" formatted="false">"Назначьте на любую кнопку пульта одиночное (1x), двойное (2x) и тройное (3x) нажатие — открывайте Панель управления, Недавние приложения или любое приложение."</string>
     <string name="text_matching_places" formatted="false">"Подходящие места"</string>
     <string name="text_memory" formatted="false">"Память"</string>
     <string name="text_menu_button" formatted="false">"Кнопка «Меню»"</string>
@@ -452,9 +364,6 @@
     <string name="text_mode_2_hy320_projector" formatted="false">"Режим 2 (HY320 / Проектор)"</string>
     <string name="text_mode_2_hy320_projector_audioservice_ir_p" formatted="false">"Режим 2 — HY320 / Проектор (AudioService и импульсный режим ИК)"</string>
     <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex" formatted="false">"Режим 3 — Onn TV Box (мгновенная остановка при отпускании, 0 лишних шагов, режимы ADB и Безопасный)"</string>
-    <string name="text_mode_manual_setup_without_adb" formatted="false">"Режим: Ручная настройка (без ADB)"</string>
-    <string name="text_mode_persistent_adb_setup_keep_adb_open" formatted="false">"Режим: Постоянный ADB (держать ADB открытым)"</string>
-    <string name="text_mode_secure_auto_setup_close_adb_recomme" formatted="false">"Режим: Безопасная автонастройка и закрытие ADB (рекомендуется)"</string>
     <string name="text_move" formatted="false">"Переместить"</string>
     <string name="text_move_icon" formatted="false">"Переместить значок"</string>
     <string name="text_move_to_other_apps" formatted="false">"Переместить в Другие приложения"</string>
@@ -462,11 +371,7 @@
     <string name="text_movies_tv" formatted="false">"Фильмы и ТВ"</string>
     <string name="text_mute_unmute_164" formatted="false">"Выкл. / Вкл. звук (164)"</string>
     <string name="text_my_location" formatted="false">"Моё местоположение"</string>
-    <string name="text_name" formatted="false">"Имя"</string>
     <string name="text_navigation_click_sounds" formatted="false">"Звуки щелчков навигации"</string>
-    <string name="text_new_profile" formatted="false">"Новый профиль"</string>
-    <string name="text_news" formatted="false">"Новости"</string>
-    <string name="text_next_9f81b4" formatted="false">"Далее"</string>
     <string name="text_next_track" formatted="false">"Следующий трек"</string>
     <string name="text_next_wallpaper_b7a1c2" formatted="false">"Следующие обои"</string>
     <string name="text_next_wallpaper_f38b4f" formatted="false">"Следующие обои"</string>
@@ -475,7 +380,6 @@
     <string name="text_night_scenes_clock" formatted="false">"ЧАСЫ НОЧНЫХ СЦЕН"</string>
     <string name="text_night_scenes_custom_wallpaper" formatted="false">"Свои обои для ночных сцен"</string>
     <string name="text_no_apps_to_close" formatted="false">"Нет приложений для закрытия"</string>
-    <string name="text_no_changelog_text_provided_for_this_rele" formatted="false">"Для этого релиза описание изменений не указано."</string>
     <string name="text_no_hidden_apps_hold_ok_on_any_app_on_the" formatted="false">"Нет скрытых приложений. Удерживайте OK на любом приложении в доке и выберите «Скрыть»."</string>
     <string name="text_no_images_in_this_folder_open_a_subfolde" formatted="false">"В этой папке нет изображений (откройте подпапку ниже)"</string>
     <string name="text_no_movies_or_shows_found" formatted="false">"Фильмы и сериалы не найдены"</string>
@@ -508,12 +412,10 @@
     <string name="text_ok_to_change_hold_ok_to_move_back_to_go" formatted="false">"OK — изменить, удерживайте OK — переместить, Назад — вернуться"</string>
     <string name="text_ok_to_open_hold_ok_to_restore" formatted="false">"OK — открыть  ·  Удерживайте OK — восстановить"</string>
     <string name="text_ok_to_open_hold_ok_to_restore_back_to_go" formatted="false">"OK — открыть  ·  Удерживайте OK — восстановить  ·  Назад — вернуться"</string>
-    <string name="text_ok_to_switch_or_edit" formatted="false">"OK — переключить или изменить"</string>
     <string name="text_on_default" formatted="false">"Вкл. (по умолчанию)"</string>
     <string name="status_on" formatted="false">"Вкл."</string>
     <string name="text_on_pressing_home_launches_tvos_launcher" formatted="false">"Вкл. — нажатие «Домой» открывает tvOS Launcher"</string>
     <string name="text_on_tcl_and_philips_android_11_12_tvs_the" formatted="false">"На телевизорах TCL и Philips с Android 11/12 прошивка производителя часто скрывает системный выбор главного экрана и принудительно открывает штатный лаунчер по кнопке «Домой». Отключение штатного лаунчера (пункт 2) или включение исправления кнопки «Домой» (пункт 3) гарантирует, что кнопка «Домой» всегда будет открывать tvOS Launcher."</string>
-    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa" formatted="false">"На телевизорах TCL, Philips и Google TV прошивка часто принудительно запускает штатный лаунчер при нажатии «Домой». Выполните шаги ниже, чтобы кнопка «Домой» всегда открывала tvOS Launcher, затем нажмите «Продолжить»."</string>
     <string name="text_on_the_lock_screen_only_clock_date_and_g" formatted="false">"На экране блокировки поверх выбранного фона отображаются только часы, дата и приветствие. Нажатие любой кнопки пульта вернёт вас обратно."</string>
     <string name="text_on_this_tv" formatted="false">"На этом ТВ"</string>
     <string name="text_one_photo_and_a_grid_of_app_banners" formatted="false">"Одно фото и сетка баннеров приложений"</string>
@@ -526,12 +428,10 @@
     <string name="text_open_developer_options_and_turn_on_usb_d_9d4f5e" formatted="false">"Откройте «Для разработчиков» и включите «Отладка по USB» / «Отладка по сети»."</string>
     <string name="text_open_developer_options_and_turn_on_usb_d_c22f55" formatted="false">"Откройте «Для разработчиков» и включите «Отладка по USB» / «Отладка по сети», чтобы завершить переход в постоянный режим ADB."</string>
     <string name="text_open_developer_options" formatted="false">"Открыть «Для разработчиков»…"</string>
-    <string name="text_open_developer_options_tv_settings" formatted="false">"Открыть «Для разработчиков» / Настройки TV…"</string>
     <string name="text_open_settings" formatted="false">"Открыть настройки"</string>
     <string name="text_open_system_file_picker" formatted="false">"Открыть системный выбор файлов…"</string>
     <string name="text_open_system_selector_if_supported_by_tv" formatted="false">"Открыть системный выбор (если поддерживается TV) ›"</string>
     <string name="text_open_tv_ambient_mode_screensaver_or_buil" formatted="false">"Открыть фоновый режим / заставку TV (или встроенный вариант)"</string>
-    <string name="text_options" formatted="false">"ПАРАМЕТРЫ"</string>
     <string name="text_or_open" formatted="false">"Или откройте "</string>
     <string name="text_orange" formatted="false">"Оранжевый"</string>
     <string name="text_other_apps_5ccac2" formatted="false">"Другие приложения"</string>
@@ -543,18 +443,12 @@
     <string name="text_paired_adb_enabled" formatted="false">"Сопряжено · ADB включён"</string>
     <string name="text_pause" formatted="false">"Пауза"</string>
     <string name="text_people_3a2eb8" formatted="false">"Профили"</string>
-    <string name="text_people_c31d4d" formatted="false">"ПОЛЬЗОВАТЕЛИ"</string>
     <string name="text_permission_status" formatted="false">"СТАТУС РАЗРЕШЕНИЙ"</string>
-    <string name="text_permissions_granted_adb_closed" formatted="false">"Разрешения выданы, ADB закрыт"</string>
     <string name="text_persistent_adb_mode_required" formatted="false">"Требуется постоянный режим ADB"</string>
-    <string name="text_persistent_adb_setup" formatted="false">"Настройка постоянного ADB"</string>
     <string name="text_pictures" formatted="false">"Изображения"</string>
     <string name="text_pink" formatted="false">"Розовый"</string>
     <string name="text_play" formatted="false">"Воспроизвести"</string>
     <string name="text_play_pause" formatted="false">"Воспроизведение / Пауза"</string>
-    <string name="text_please_allow_install_unknown_apps_for_tv" formatted="false">"Разрешите установку неизвестных приложений для tvOS Launcher."</string>
-    <string name="text_please_enable_usb_debugging_network_debu" formatted="false">"Включите «Отладку по USB / сети» в разделе «Для разработчиков», затем вернитесь сюда для выполнения этого шага."</string>
-    <string name="text_popular_movies_and_series_on_your_stream" formatted="false">"Популярные фильмы и сериалы на ваших стриминговых сервисах"</string>
     <string name="text_power_menu" formatted="false">"Меню питания"</string>
     <string name="text_power_off" formatted="false">"Выключить"</string>
     <string name="text_power_off_screen_off" formatted="false">"Выключить экран"</string>
@@ -565,7 +459,6 @@
     <string name="text_preview" formatted="false">"Предпросмотр"</string>
     <string name="text_preview_lock_screen_now" formatted="false">"Предпросмотр экрана блокировки"</string>
     <string name="text_previous_track" formatted="false">"Предыдущий трек"</string>
-    <string name="text_proceed_to_the_next_setup_step_when_you" formatted="false">"Переходите к следующему шагу настройки, когда закончите здесь"</string>
     <string name="text_profile" formatted="false">"Профиль "</string>
     <string name="text_purple" formatted="false">"Фиолетовый"</string>
     <string name="text_quick_settings" formatted="false">"Быстрые настройки"</string>
@@ -576,7 +469,6 @@
     <string name="text_recent_apps_switcher_overlay" formatted="false">"Недавние приложения (поверх окон)"</string>
     <string name="text_recent_searches" formatted="false">"Недавние запросы"</string>
     <string name="text_recommendations" formatted="false">"Рекомендации"</string>
-    <string name="text_recommendations_news" formatted="false">"Рекомендации и новости"</string>
     <string name="text_record_button" formatted="false">"Кнопка «Запись»"</string>
     <string name="text_red" formatted="false">"Красный"</string>
     <string name="text_red_button" formatted="false">"Красная кнопка"</string>
@@ -585,26 +477,21 @@
     <string name="text_reddit_wallpapers" formatted="false">"Обои с Reddit"</string>
     <string name="text_refresh_carousel" formatted="false">"Обновить карусель"</string>
     <string name="text_remapped_buttons_1x_2x_3x_tap" formatted="false">"ПЕРЕНАЗНАЧЕННЫЕ КНОПКИ (1X / 2X / 3X НАЖАТИЕ)"</string>
-    <string name="text_remember_what_you_play_in_each_app" formatted="false">"Запоминать, что вы смотрите в каждом приложении"</string>
     <string name="text_remove_7e2800" formatted="false">"УДАЛИТЬ"</string>
     <string name="text_remove_8d75c6" formatted="false">"Удалить"</string>
     <string name="text_remove_button_remap" formatted="false">"Удалить переназначение"</string>
     <string name="text_remove_foreground_cutout" formatted="false">"Удалить вырез переднего плана"</string>
     <string name="text_remove_from_continue_watching" formatted="false">"Убрать из «Продолжить просмотр»"</string>
     <string name="text_remove_from_keep_watching" formatted="false">"Убрать из «Продолжить просмотр»"</string>
-    <string name="text_remove_person" formatted="false">"Удалить пользователя"</string>
     <string name="text_remove_revoke_all_permissions_0a9dac" formatted="false">"Отозвать все разрешения"</string>
     <string name="text_remove_revoke_all_permissions_c108cc" formatted="false">"Отозвать все разрешения"</string>
     <string name="text_remove_this_wallpaper" formatted="false">"Удалить эти обои"</string>
     <string name="text_remove_wallpaper" formatted="false">"Удалить обои №"</string>
     <string name="text_rename_app" formatted="false">"Переименовать приложение"</string>
-    <string name="text_rename_e8372b" formatted="false">"Переименовать…"</string>
     <string name="text_rename_f9a6a6" formatted="false">"Переименовать"</string>
     <string name="text_rename_person" formatted="false">"Переименовать пользователя"</string>
-    <string name="text_rename_profile" formatted="false">"Переименовать профиль"</string>
     <string name="text_repair" formatted="false">"Исправить"</string>
     <string name="text_replace_wallpaper" formatted="false">"Заменить обои №"</string>
-    <string name="text_required_so_mapped_buttons_work_over_eve" formatted="false">"Необходимо, чтобы переназначенные кнопки работали поверх всех приложений"</string>
     <string name="text_reset_043c3c" formatted="false">"СБРОС"</string>
     <string name="text_reset_a1f27d" formatted="false">"Сбросить"</string>
     <string name="text_reset_app_order_unhide_all" formatted="false">"Сбросить порядок приложений и показать все скрытые"</string>
@@ -626,10 +513,7 @@
     <string name="text_revoking_permissions" formatted="false">"Отзыв разрешений…"</string>
     <string name="text_rewind" formatted="false">"Перемотка назад"</string>
     <string name="text_right" formatted="false">"Справа"</string>
-    <string name="text_rotating_nature_scenes_with_a_glass_cloc" formatted="false">"Сменяющиеся природные сцены со стеклянными часами и нижним доком"</string>
-    <string name="text_run_first_time_setup_again" formatted="false">"Запустить первоначальную настройку заново…"</string>
     <string name="text_run_role_home_set_home_activity" formatted="false">"Выполнить ROLE_HOME и set-home-activity ›"</string>
-    <string name="text_run_role_home_set_home_activity_over_loc" formatted="false">"Выполнить ROLE_HOME и set-home-activity через локальный ADB ›"</string>
     <string name="text_running_settings_put_global_adb_enabled" formatted="false">"Выполнение «settings put global adb_enabled 0» и проверка порта 5555…"</string>
     <string name="text_save" formatted="false">"Сохранить"</string>
     <string name="text_say_a_movie_show_or_app" formatted="false">"Назовите фильм, сериал или приложение"</string>
@@ -641,7 +525,6 @@
     <string name="text_scroll_for_more" formatted="false">"Прокрутите, чтобы увидеть больше ›"</string>
     <string name="text_search_946f53" formatted="false">"Поиск"</string>
     <string name="text_search_button" formatted="false">"Кнопка «Поиск»"</string>
-    <string name="text_search_by_name" formatted="false">"Поиск по названию"</string>
     <string name="text_search_for_a_city_or_town" formatted="false">"Найти город или населенный пункт…"</string>
     <string name="text_searching" formatted="false">"Поиск…"</string>
     <string name="text_seconds_344f8a" formatted="false">"сек"</string>
@@ -651,10 +534,8 @@
     <string name="text_secure_mode_needs_one_time_pair_to_grant" formatted="false">"Безопасный режим (нужно разовое сопряжение для выдачи разрешений)"</string>
     <string name="text_secure_mode_selected_adb_will_grant_writ" formatted="false">"Выбран Безопасный режим — после сопряжения ADB выдаст WRITE_SECURE_SETTINGS и закроет порт 5555."</string>
     <string name="text_secure_mode_write_secure_settings_close" formatted="false">"Безопасный режим — WRITE_SECURE_SETTINGS и закрыть ADB (рекомендуется)"</string>
-    <string name="text_secure_setup_adb" formatted="false">"Безопасная настройка (ADB)"</string>
     <string name="text_security_note_keep_alive_is_enabled_by_d" formatted="false">"Примечание по безопасности: поддержание работы включено по умолчанию. В Безопасном режиме tvOS Launcher использует WRITE_SECURE_SETTINGS для восстановления спец. возможностей напрямую без обращения к ADB (даже если ADB включён на TV). В постоянном режиме ADB также может использоваться локальный ADB на порту 5555."</string>
     <string name="text_select_a_folder_and_enable_or_disable_in" formatted="false">"Выберите папку и включайте или отключайте отдельные обои в ней"</string>
-    <string name="text_select_a_usage_mode_for_permissions_butt" formatted="false">"Выберите режим выдачи разрешений (спец. возможности для кнопок, «Продолжить просмотр» и Wi-Fi). Выберите ОДИН вариант ниже:"</string>
     <string name="text_select_home_app" formatted="false">"Выберите главный экран"</string>
     <string name="text_select_transparent_png_foreground" formatted="false">"Выберите прозрачный PNG для переднего плана"</string>
     <string name="text_select_wallpaper_folder_0c14ac" formatted="false">"Выберите папку с обоями"</string>
@@ -680,13 +561,11 @@
     <string name="text_settings_kept" formatted="false">"Хранение настроек"</string>
     <string name="text_settings_restored" formatted="false">"Настройки восстановлены"</string>
     <string name="text_show_app_names" formatted="false">"Показывать названия приложений"</string>
-    <string name="text_show_changelog" formatted="false">"Показать список изменений"</string>
     <string name="text_show_clock_date_greeting_over_your_chose" formatted="false">"Показ часов, даты и приветствия поверх выбранных обоев (нажмите любую кнопку для возврата)"</string>
     <string name="text_show_continue_watching_on_home" formatted="false">"Показывать «Продолжить просмотр» на главном экране"</string>
     <string name="text_show_inputs_app_on_dock" formatted="false">"Показывать приложение «Входы» в доке"</string>
     <string name="text_show_native_android_shutdown_reboot_and" formatted="false">"Открыть системное меню выключения, перезагрузки и сна Android"</string>
     <string name="text_show_on_home_screen" formatted="false">"Показывать на главном экране"</string>
-    <string name="text_show_the_wi_fi_name" formatted="false">"Показывать имя сети Wi-Fi"</string>
     <string name="text_shows_and_movies_you_play_will_appear_he" formatted="false">"Здесь появятся фильмы и сериалы, которые вы смотрите."</string>
     <string name="text_shuffle_folder_86fcb0" formatted="false">"ПАПКА ДЛЯ СЛАЙД-ШОУ"</string>
     <string name="text_shuffle_folder_dc8ec3" formatted="false">"Случайные фото из папки"</string>
@@ -695,8 +574,6 @@
     <string name="text_single_multi_wallpapers" formatted="false">"Одни / Несколько обоев"</string>
     <string name="text_single_tap_1x" formatted="false">"Одиночное нажатие (1x)"</string>
     <string name="text_skip_now" formatted="false">"Пропустить ›"</string>
-    <string name="text_skip_setup" formatted="false">"Пропустить настройку"</string>
-    <string name="text_skip_this_step" formatted="false">"Пропустить этот шаг"</string>
     <string name="text_skip_to_the_next_reddit_wallpaper" formatted="false">"Перейти к следующим обоям с Reddit"</string>
     <string name="text_sleep_standby_223" formatted="false">"Сон / Ожидание (223)"</string>
     <string name="text_sleep_timer_3ba051" formatted="false">"Таймер сна"</string>
@@ -707,22 +584,15 @@
     <string name="text_sources_input_602_scan_757" formatted="false">"Источники / Вход (#602 · скан-код 757)"</string>
     <string name="text_standard_apple_tvos_dock_size" formatted="false">"Стандартный размер дока Apple tvOS"</string>
     <string name="text_startup_keep_alive" formatted="false">"ЗАПУСК И ПОДДЕРЖАНИЕ РАБОТЫ"</string>
-    <string name="text_step_1_complete_default_home_launcher_se" formatted="false">"Шаг 1 выполнен: лаунчер по умолчанию установлен через ADB!"</string>
-    <string name="text_step_1_set_tvos_launcher_as_default_via" formatted="false">"Шаг 1: Сделать tvOS Launcher лаунчером по умолчанию через локальный ADB"</string>
-    <string name="text_step_3_fix_home_button_via_accessibility" formatted="false">"Шаг 3: Исправить кнопку «Домой» через спец. возможности (Назначение кнопок)"</string>
-    <string name="text_step_4_open_android_system_home_settings" formatted="false">"Шаг 4: Открыть системные настройки главного экрана Android"</string>
     <string name="text_stop" formatted="false">"Стоп"</string>
     <string name="text_storage" formatted="false">"Хранилище"</string>
     <string name="text_subreddits_select_single_or_multiple" formatted="false">"САБРЕДДИТЫ (ВЫБЕРИТЕ ОДИН ИЛИ НЕСКОЛЬКО)"</string>
     <string name="text_subtitles_cc" formatted="false">"Субтитры / CC"</string>
     <string name="text_suggested" formatted="false">"Рекомендуется"</string>
     <string name="text_suggestions" formatted="false">"Рекомендации"</string>
-    <string name="text_switch_between_secure_auto_setup_persist" formatted="false">"Переключение между Безопасной автонастройкой, Постоянным ADB и Ручной настройкой"</string>
-    <string name="text_switch_profile" formatted="false">"Сменить профиль"</string>
     <string name="text_switch_tv_hdmi_inputs_on_screen_even_if" formatted="false">"Переключайте входы TV / HDMI на экране, даже если лаунчер Google TV отключён"</string>
     <string name="text_tall_glass" formatted="false">"Высокое стекло"</string>
     <string name="text_tap_actions" formatted="false">"ДЕЙСТВИЯ ПО НАЖАТИЮ"</string>
-    <string name="text_tap_check_for_updates" formatted="false">"Нажмите «Проверить обновления»"</string>
     <string name="text_tap_to_include" formatted="false">"Нажмите, чтобы добавить"</string>
     <string name="text_tap_to_set_as_active_wallpaper" formatted="false">"Нажмите, чтобы сделать активными обоями"</string>
     <string name="text_tap_to_toggle_in_scene_rotation_long_pre" formatted="false">"Нажмите, чтобы вкл./выкл. в смене сцен · Удерживайте или используйте действия ниже"</string>
@@ -730,7 +600,6 @@
     <string name="text_teal" formatted="false">"Бирюзовый"</string>
     <string name="text_temperature" formatted="false">"Температура"</string>
     <string name="text_the_home_button_on_the_remote_will_open" formatted="false">"Кнопка «Домой» на пульте будет открывать tvOS Launcher."</string>
-    <string name="text_the_home_button_opens_tvos_launcher" formatted="false">"Кнопка «Домой» открывает tvOS Launcher"</string>
     <string name="text_this_resets_look_scenes_clock_and_langua" formatted="false">"Вид, сцены, часы и язык будут сброшены к значениям по умолчанию."</string>
     <string name="text_this_tv_does_not_have_a_built_in_accessi" formatted="false">"На этом TV нет встроенного экрана настроек спец. возможностей. Вы можете автоматически включить службу «Назначение кнопок и Панель управления» через локальный ADB."</string>
     <string name="text_this_tv_s_settings_have_no_switch_for_th" formatted="false">"В настройках этого TV нет переключателя для данного разрешения. Его можно один раз включить с компьютера в той же сети:\n\n"</string>
@@ -743,7 +612,6 @@
     <string name="text_tomorrow_short" formatted="false">"Завтра"</string>
     <string name="text_top_right_search_shortcut" formatted="false">"Ярлык поиска в правом верхнем углу"</string>
     <string name="text_top_right_weather_shortcut" formatted="false">"Ярлык погоды в правом верхнем углу"</string>
-    <string name="text_top_shelf_6_column_app_grid_and_custom_w" formatted="false">"Верхняя полка, сетка приложений в 6 столбцов и свои обои"</string>
     <string name="text_top_shelf_content" formatted="false">"СОДЕРЖИМОЕ ВЕРХНЕЙ ПОЛКИ"</string>
     <string name="text_trending" formatted="false">"В тренде"</string>
     <string name="text_triple_tap_3x" formatted="false">"Тройное нажатие (3x)"</string>
@@ -758,13 +626,11 @@
     <string name="text_turn_on_off_adb" formatted="false">"Включить / Выключить ADB"</string>
     <string name="text_turn_the_tv_off_after" formatted="false">"Выключить ТВ через"</string>
     <string name="text_turning_on_adb" formatted="false">"Включение ADB…"</string>
-    <string name="text_turning_on_adb_debugging_for_this_troubl" formatted="false">"Включение отладки по ADB для этого шага устранения неполадок…"</string>
     <string name="text_tv_input_source" formatted="false">"Вход / источник TV"</string>
     <string name="text_tv_settings_32ce87" formatted="false">"Настройки ТВ"</string>
     <string name="text_tv_settings_95b137" formatted="false">"Настройки ТВ"</string>
     <string name="text_tv_speakers" formatted="false">"Динамики TV"</string>
     <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"tvOS Launcher будет запускаться сразу при включении системы."</string>
-    <string name="text_tvos_launcher_works_best_as_the_home_scr" formatted="false">"tvOS Launcher лучше всего работает в качестве главного экрана. Разрешите эти пункты один раз; всё, что не поддерживается вашим TV, будет пропущено."</string>
     <string name="text_uninstall_3fd78c" formatted="false">"Удалить"</string>
     <string name="text_uninstall_f2f89e" formatted="false">"УДАЛЕНИЕ"</string>
     <string name="text_uninstall_tvos_launcher" formatted="false">"Удалить tvOS Launcher"</string>
@@ -773,26 +639,17 @@
     <string name="text_up_and_down_to_move_ok_when_done" formatted="false">"Вверх и вниз для перемещения, OK для завершения"</string>
     <string name="text_up" formatted="false">"Вверх"</string>
     <string name="text_up_next" formatted="false">"Далее"</string>
-    <string name="text_update_available" formatted="false">"Доступно обновление"</string>
-    <string name="text_update_download_failed" formatted="false">"Не удалось загрузить обновление."</string>
     <string name="text_update_every" formatted="false">"Обновлять каждые"</string>
-    <string name="text_update_installed" formatted="false">"Обновление установлено!"</string>
-    <string name="text_update_signature_mismatch" formatted="false">"Несовпадение подписи обновления"</string>
-    <string name="text_update_signature_mismatch_cannot_update" formatted="false">"Несовпадение подписи обновления: невозможно обновить поверх текущей версии."</string>
     <string name="text_updated" formatted="false">"Обновлено "</string>
-    <string name="text_updates_22906d" formatted="false">"ОБНОВЛЕНИЯ"</string>
     <string name="text_updates_3c957c" formatted="false">"Обновления"</string>
     <string name="text_usb_storage" formatted="false">"USB / Хранилище"</string>
     <string name="text_use_automatic_location" formatted="false">"Использовать автоопределение"</string>
     <string name="text_use_built_in_android_tv_shortcut" formatted="false">"Использовать встроенный ярлык Android TV"</string>
     <string name="text_use_custom_background" formatted="false">"Использовать свой фон"</string>
     <string name="text_use_folder_shuffle_background" formatted="false">"Использовать случайный фон из папки"</string>
-    <string name="text_use_my_location" formatted="false">"Использовать моё местоположение"</string>
     <string name="text_used_clean" formatted="false">"% занято  ·  Очистить"</string>
     <string name="text_used_for_the_weather_on_the_home_screen" formatted="false">"Используется для прогноза погоды на главном экране и местных новостей."</string>
-    <string name="text_uses_local_adb_to_grant_permissions_and" formatted="false">"Использует локальный ADB для выдачи разрешений и оставляет ADB открытым"</string>
     <string name="text_version" formatted="false">"Версия"</string>
-    <string name="text_version_info" formatted="false">"ИНФОРМАЦИЯ О ВЕРСИИ"</string>
     <string name="text_voice_input_isn_t_available_on_this_tv" formatted="false">"Голосовой ввод недоступен на этом TV"</string>
     <string name="text_voice_needs_the_internet" formatted="false">"Для голосового ввода нужен интернет"</string>
     <string name="text_volume_button_fix_mode_28c643" formatted="false">"Режим исправления кнопок громкости"</string>
@@ -804,8 +661,6 @@
     <string name="text_volume_up_24" formatted="false">"Увеличить громкость (24)"</string>
     <string name="text_waiting_for_approval" formatted="false">"Ожидание подтверждения…"</string>
     <string name="text_wallpapers_in_folder_tap_to_enable_disab" formatted="false">"ОБОИ В ПАПКЕ (НАЖМИТЕ ДЛЯ ВКЛ. / ВЫКЛ.)"</string>
-    <string name="text_watching_now_ok_to_switch_or_rename" formatted="false">"Сейчас смотрит · OK — сменить или переименовать"</string>
-    <string name="text_weather" formatted="false">"Погода"</string>
     <string name="text_weather_a5c8c4" formatted="false">"ПОГОДА"</string>
     <string name="text_weather_and_location" formatted="false">"Погода и местоположение"</string>
     <string name="text_weather_forecast_0d1601" formatted="false">"Прогноз погоды"</string>
@@ -814,23 +669,13 @@
     <string name="text_weather_on_the_home_screen" formatted="false">"Погода на главном экране"</string>
     <string name="text_weather_source" formatted="false">"Источник погоды"</string>
     <string name="text_weather_updating" formatted="false">"Обновление…"</string>
-    <string name="text_welcome" formatted="false">"Добро пожаловать"</string>
-    <string name="text_what_appears_at_the_top_of_home_behind_y" formatted="false">"Что отображается в верхней части главного экрана за приложениями. Выберите нужные варианты, все или ни одного."</string>
-    <string name="text_what_you_were_watching_mixed_into_the_ca" formatted="false">"Недосмотренный контент в общей карусели"</string>
     <string name="text_white" formatted="false">"Белый"</string>
-    <string name="text_who_s_watching" formatted="false">"Кто смотрит?"</string>
     <string name="text_wi_fi" formatted="false">"Wi-Fi"</string>
     <string name="text_wi_fi_name_location" formatted="false">"Имя Wi-Fi (геолокация)"</string>
     <string name="text_wi_fi_picture_sound_and_the_rest_of_the" formatted="false">"Wi-Fi, изображение, звук и другие настройки ТВ"</string>
     <string name="text_wind" formatted="false">"Ветер "</string>
     <string name="text_yellow" formatted="false">"Жёлтый"</string>
     <string name="text_yellow_button" formatted="false">"Жёлтая кнопка"</string>
-    <string name="text_you_can_also_configure_buttons_later_in" formatted="false">"Кнопки также можно настроить позже в «Настройках»"</string>
-    <string name="text_you_need_the_adb_mode_enabled_for_this_t" formatted="false">"Для этого шага устранения неполадок требуется включённый режим ADB. Позже вы всегда сможете изменить режим ADB в «Настройках».\n\nВключить ADB сейчас или пропустить этот шаг?"</string>
-    <string name="text_you_re_all_set" formatted="false">"Всё готово"</string>
-    <string name="text_your_home_screen" formatted="false">"Ваш главный экран"</string>
-    <string name="text_your_name" formatted="false">"Ваше имя"</string>
-    <string name="text_your_name_and_an_avatar_each_profile_kee" formatted="false">"Ваше имя и аватар. У каждого профиля свои приложения, фон и главный экран. Можно создать до трёх профилей."</string>
     <string name="text_zoom" formatted="false">"Масштаб"</string>
     <string name="text_zoom_in" formatted="false">"Увеличить"</string>
     <string name="text_zoom_out" formatted="false">"Уменьшить"</string>
@@ -854,7 +699,6 @@
     <string name="message_this_runs_settings_put_global_adb_enabled_0_over" formatted="false">"Будет выполнена команда «settings put global adb_enabled 0» через локальный ADB и проверено, что порт 5555 закрыт в вашей домашней сети.\n\nЕсли разрешение WRITE_SECURE_SETTINGS уже выдано, tvOS Launcher продолжит восстанавливать спец. возможности напрямую без ADB!\n\nСовет: для максимальной безопасности также откройте «Для разработчиков» и выберите «Отозвать доступ к отладке по USB»."</string>
     <string name="message_keep_alive_monitors_the_accessibility_service_an" formatted="false">"Функция поддержания работы следит за службой специальных возможностей и автоматически включает её обратно, если телевизор её отключает.\n\n✓ Поскольку на этом TV выдано разрешение WRITE_SECURE_SETTINGS, восстановление выполняется напрямую внутри процесса — держать сетевой ADB (порт 5555) открытым не нужно."</string>
     <string name="message_security_warning_keep_alive_monitors_and_restore" formatted="false">"⚠️ Предупреждение безопасности:\n\n«Поддержание работы» отслеживает и восстанавливает разрешения, если телевизор отключает их в фоне.\n\nБез разрешения WRITE_SECURE_SETTINGS для поддержания работы требуется постоянно включённая отладка по сети (ADB на порту 5555) в домашней сети. Для лучшей защиты сначала выполните «Сопрячь / Восстановить ADB» в Безопасном режиме, чтобы выдать WRITE_SECURE_SETTINGS и закрыть порт 5555.\n\nВсё равно включить «Поддержание работы»?"</string>
-    <string name="message_write_secure_settings_and_all_launcher_permissio" formatted="false">"Разрешение WRITE_SECURE_SETTINGS и все права лаунчера активны, а ADB (порт 5555) закрыт для вашей безопасности.\n\nСовет: для максимальной защиты также выберите «Отозвать доступ к отладке по USB» в разделе «Для разработчиков»."</string>
     <string name="search_offer_subscription">"Подписка"</string>
     <string name="search_offer_free">"Бесплатно"</string>
     <string name="search_offer_free_with_ads">"Бесплатно с рекламой"</string>
@@ -910,7 +754,6 @@
     <string name="profile_color_lavender" formatted="false">"Лаванда"</string>
     <string name="profile_color_peach" formatted="false">"Персиковый"</string>
     <string name="profile_color_silver" formatted="false">"Серебристый"</string>
-    <string name="setup_adb_close_steps" formatted="false">"1. Откройте Настройки ТВ → Система → О системе и нажмите «Сборка» 7 раз, чтобы открыть параметры разработчика.\n2. Откройте Настройки → Система → Для разработчиков и включите Отладку по USB / Сети.\n3. Вернитесь сюда и выберите «Выдать разрешения» (порт ADB 5555 закроется автоматически сразу после настройки)."</string>
     <string name="remaining_minutes">"Осталось %1$s мин"</string>
     <string name="remaining_hours_minutes">"Осталось %1$s ч %2$s мин"</string>
     <string name="unit_row_one" formatted="false">"ряд"</string>
@@ -943,9 +786,6 @@
     <string name="button_remap_removed_empty" formatted="false">"Переназначение удалено."</string>
     <string name="dock_move_tooltip">"Переместить %1$s  ·  Влево/Вправо, OK по завершении"</string>
     <string name="dock_move_tooltip_empty" formatted="false">"Перемещение  ·  Влево/Вправо, OK по завершении"</string>
-    <string name="profile_switch_to">"Переключиться на %1$s"</string>
-    <string name="profile_switch_to_empty" formatted="false">"Переключиться на "</string>
-    <string name="profile_switch_to_manual_setup" formatted="false">"Перейти к ручной настройке"</string>
     <string name="profile_name_default" formatted="false">"По умолчанию"</string>
     <string name="profile_name_kids" formatted="false">"Дети"</string>
     <string name="profile_name_person">"Пользователь %1$s"</string>
@@ -956,7 +796,6 @@
     <string name="search_keywords_input" formatted="false">"вход hdmi av scart тв источник"</string>
     <string name="search_keywords_control_center" formatted="false">"панель управления питание сон выключение"</string>
     <string name="search_keywords_weather" formatted="false">"погода температура дождь прогноз"</string>
-    <string name="search_keywords_profile" formatted="false">"профиль пользователь кто смотрит"</string>
     <string name="search_keywords_home_settings" formatted="false">"настройки лаунчер вид сцены язык"</string>
     <string name="search_keywords_refresh" formatted="false">"обновить перезагрузить новости рекомендации"</string>
     <string name="search_keywords_wifi" formatted="false">"wifi вайфай сеть интернет"</string>
@@ -1065,24 +904,8 @@
     <string name="settings_searchable_apps_sub">"Выберите приложения для вкладок и результатов поиска ›"</string>
     <string name="settings_searchable_apps_title">"Приложения для поиска…"</string>
     <string name="settings_show_greeting_line">"Показывать строку приветствия"</string>
-    <string name="setup_adb_mode_wifi_desc">"Использует беспроводную отладку с 6-значным кодом — работает, когда порт 5555 отключён на Android 14"</string>
-    <string name="setup_adb_mode_wifi_title">"Режим: ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
 
     <!-- Updater ADB-to-manual fallback strings -->
-    <string name="update_adb_fail_auth_required">"Требуется авторизация ADB или она была отозвана. Повторите сопряжение в Настройки → Расширенные → Локальный ADB или установите вручную ниже."</string>
-    <string name="update_adb_fail_blocked">"Телевизор заблокировал автоматическую установку по ADB (%1$s)."</string>
-    <string name="update_adb_fail_generic">"Не удалось завершить автоматическую установку по ADB (%1$s)."</string>
-    <string name="update_adb_fail_port_closed">"Порт ADB недоступен на этом телевизоре."</string>
-    <string name="update_adb_fail_wifi_unavailable">"Отладка по Wi-Fi выключена или отключена. Включите её в Параметрах разработчика или установите вручную ниже."</string>
-    <string name="update_adb_failed_title">"Автообновление по ADB не удалось — v%1$s"</string>
-    <string name="update_manual_btn_allow_unknown">"Разрешить установку"</string>
-    <string name="update_manual_btn_alt_installer">"Другой установщик"</string>
-    <string name="update_manual_btn_install">"Установить вручную"</string>
-    <string name="update_manual_file_hint">"Если телевизор блокирует встроенные установщики, откройте сохранённый APK выше через любой файловый менеджер."</string>
-    <string name="update_manual_installer_failed">"Ошибка установщика: %1$s"</string>
-    <string name="update_manual_perm_needed">"Включите «Установка неизвестных приложений» для tvOS Launcher, затем вернитесь сюда для установки."</string>
-    <string name="update_manual_saved_apk">"APK-файл обновления уже загружен и готов к установке:\n%1$s"</string>
-    <string name="update_manual_title">"Ручная установка — v%1$s"</string>
 
     <!-- Full 100% locale coverage strings -->
     <string name="scene_gradient_aurora">"@string/wallpaper_aurora"</string>
@@ -1137,37 +960,4 @@
     <string name="settings_notif_status_shown" formatted="false">"Показано"</string>
     <string name="settings_notif_reset_hidden" formatted="false">"Показать все уведомления"</string>
     <string name="settings_notif_reset_hidden_done" formatted="false">"Уведомления всех приложений восстановлены"</string>
-    <string name="applock_title" formatted="false">"Блокировка приложений"</string>
-    <string name="applock_status_not_set" formatted="false">"PIN-код не задан"</string>
-    <string name="applock_status_no_apps" formatted="false">"Заблокировано: 0"</string>
-    <string name="applock_status_count" formatted="false">"Заблокировано: %s"</string>
-    <string name="applock_pin_saved" formatted="false">"PIN-код блокировки сохранён"</string>
-    <string name="applock_info" formatted="false">"Запрашивать 4-значный PIN-код перед открытием выбранных приложений."</string>
-    <string name="applock_security_section" formatted="false">"PIN-код блокировки"</string>
-    <string name="applock_change_pin" formatted="false">"Изменить PIN-код блокировки"</string>
-    <string name="applock_pin_changed" formatted="false">"PIN-код блокировки изменён"</string>
-    <string name="applock_remove_pin" formatted="false">"Удалить PIN-код блокировки"</string>
-    <string name="applock_remove_pin_confirm" formatted="false">"Удалить PIN-код блокировки и разблокировать все приложения?"</string>
-    <string name="applock_pin_removed" formatted="false">"Блокировка приложений отключена"</string>
-    <string name="applock_manage_apps" formatted="false">"Управление заблокированными"</string>
-    <string name="applock_status_locked" formatted="false">"Заблокировано"</string>
-    <string name="applock_status_unlocked" formatted="false">"Разблокировано"</string>
-    <string name="applock_unlock_title" formatted="false">"Разблокировать %s"</string>
-    <string name="pin_enter_to_open_app" formatted="false">"Введите 4-значный PIN-код блокировки"</string>
-    <string name="profile_unlock_title" formatted="false">"Разблокировать %s"</string>
-    <string name="pin_enter_to_switch_profile" formatted="false">"Введите 4-значный PIN-код профиля"</string>
-    <string name="pin_enter_new_sub" formatted="false">"Введите новый 4-значный PIN-код"</string>
-    <string name="pin_confirm_new_sub" formatted="false">"Повторите PIN-код для подтверждения"</string>
-    <string name="pin_enter_current_sub" formatted="false">"Введите текущий 4-значный PIN-код"</string>
-    <string name="pin_mismatch_error" formatted="false">"PIN-коды не совпадают — попробуйте снова"</string>
-    <string name="pin_wrong_error" formatted="false">"Неверный PIN-код — попробуйте снова"</string>
-    <string name="profile_pin_set" formatted="false">"Задать PIN профиля"</string>
-    <string name="profile_pin_set_title" formatted="false">"Задать PIN для %s"</string>
-    <string name="profile_pin_change" formatted="false">"Изменить PIN профиля"</string>
-    <string name="profile_pin_remove" formatted="false">"Удалить PIN профиля"</string>
-    <string name="profile_pin_saved" formatted="false">"PIN-код профиля сохранён"</string>
-    <string name="profile_pin_removed" formatted="false">"PIN-код профиля удалён"</string>
-    <string name="setup_profile_pin_title" formatted="false">"Защита профиля PIN-кодом"</string>
-    <string name="setup_profile_pin_set" formatted="false">"4-значный PIN задан · Нажмите, чтобы изменить или удалить"</string>
-    <string name="setup_profile_pin_optional" formatted="false">"Необязательно · Защитить переключение профиля PIN-кодом"</string>
 </resources>

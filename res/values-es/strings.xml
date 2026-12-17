@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="cinema_trailer_error">No se pudo reproducir el tráiler.</string>
     <string name="text_12_hour" formatted="false">"12 horas"</string>
     <string name="text_24_hour" formatted="false">"24 horas"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Un gran reloj de cristal y escenas que rotan"</string>
@@ -8,11 +7,8 @@
     <string name="text_accessibility_service_a268b7" formatted="false">"SERVICIO DE ACCESIBILIDAD"</string>
     <string name="text_active_42209d" formatted="false">"activos"</string>
     <string name="text_active_60b543" formatted="false">"Activo"</string>
-    <string name="text_active_in_accessibility" formatted="false">"Activo en Accesibilidad"</string>
     <string name="text_adb_connection_status" formatted="false">"Estado de conexión ADB"</string>
-    <string name="text_add_a_person_f14c89" formatted="false">"Añadir persona"</string>
     <string name="text_add" formatted="false">"Añadir"</string>
-    <string name="text_add_new_button_to_remap_7d8e68" formatted="false">"+ Añadir nuevo botón para reasignar…"</string>
     <string name="text_add_new_button_to_remap_e322f7" formatted="false">"Añadir nuevo botón para reasignar"</string>
     <string name="text_advanced_e7d42a" formatted="false">"Avanzado"</string>
     <string name="text_align_center" formatted="false">"Centro"</string>
@@ -30,29 +26,16 @@
     <string name="text_apps_825c0a" formatted="false">"Aplicaciones"</string>
     <string name="text_apps_using_nuvio" formatted="false">"Apps que usan Nuvio"</string>
     <string name="text_assign_single_tap_1x_double_tap_2x_and_t" formatted="false">"Asigna acciones de un toque (1x), doble (2x) y triple (3x) para cada botón del mando, como abrir el Panel de control, el Selector de apps recientes o cualquier aplicación."</string>
-    <string name="text_assign_single_tap_1x_double_tap_2x_tripl" formatted="false">"Asignar acciones de un toque (1x), doble (2x) y triple (3x)"</string>
     <string name="text_automatic_from_internet" formatted="false">"Automático (por internet)"</string>
-    <string name="text_automatic_updates" formatted="false">"Actualizaciones automáticas"</string>
     <string name="text_back_to_apps" formatted="false">"Volver a Aplicaciones"</string>
-    <string name="text_button_mapper_7fa6e3" formatted="false">"Asignador de botones"</string>
     <string name="text_button_mapper_bed8af" formatted="false">"Asignador de botones"</string>
-    <string name="text_button_mapper_control_panel" formatted="false">"Asignador de botones y Panel de control"</string>
     <string name="text_cancel" formatted="false">"Cancelar"</string>
     <string name="text_center" formatted="false">"Centro"</string>
     <string name="text_change_app_icon" formatted="false">"Cambiar icono de la app"</string>
     <string name="text_change_name_of_input" formatted="false">"Cambiar nombre de entrada"</string>
     <string name="text_changes_the_words_on_the_home_screen_dat" formatted="false">"Cambia el idioma de la pantalla de inicio, la fecha, el clima y los ajustes."</string>
-    <string name="text_check_for_updates" formatted="false">"Buscar actualizaciones"</string>
-    <string name="text_check_now" formatted="false">"Comprobar ahora ›"</string>
     <string name="text_check_permissions" formatted="false">"Comprobar permisos"</string>
-    <string name="text_checking" formatted="false">"Comprobando…"</string>
-    <string name="text_choose_a_background" formatted="false">"Elige un fondo"</string>
-    <string name="text_choose_a_city" formatted="false">"Elegir una ciudad…"</string>
-    <string name="text_choose_a_photo_or_ambient_colour_theme_b" formatted="false">"Elige una foto o un tema de color ambiental detrás de tus aplicaciones."</string>
-    <string name="text_choose_how_you_want_your_home_screen_to" formatted="false">"Elige cómo quieres que se vea tu pantalla de inicio."</string>
     <string name="text_choose_image_44c803" formatted="false">"Elegir imagen…"</string>
-    <string name="text_choose_which_scenes_take_turns_behind_th" formatted="false">"Elige qué escenas se turnan detrás del reloj de cristal."</string>
-    <string name="text_choose_your_scenes" formatted="false">"Elige tus escenas"</string>
     <string name="text_classic" formatted="false">"Clásico"</string>
     <string name="text_classic_background" formatted="false">"FONDO CLÁSICO"</string>
     <string name="text_clear_aeec76" formatted="false">"Despejado"</string>
@@ -68,7 +51,6 @@
     <string name="text_control_panel" formatted="false">"Panel de control"</string>
     <string name="text_control_panel_overlay" formatted="false">"Panel de control (superposición)"</string>
     <string name="text_current_place" formatted="false">"Ubicación actual"</string>
-    <string name="text_current_version" formatted="false">"Versión actual"</string>
     <string name="text_custom" formatted="false">"Personalizado"</string>
     <string name="text_custom_label" formatted="false">"Etiqueta personalizada"</string>
     <string name="text_default_home_screen_57e442" formatted="false">"Pantalla de inicio predeterminada"</string>
@@ -76,17 +58,10 @@
     <string name="text_developer" formatted="false">"Desarrollador"</string>
     <string name="text_do_not_disturb" formatted="false">"No molestar"</string>
     <string name="text_dock_rows" formatted="false">"Filas del dock"</string>
-    <string name="text_don_t_show_weather" formatted="false">"No mostrar el clima"</string>
     <string name="text_done" formatted="false">"Listo"</string>
     <string name="text_double_tap_2x" formatted="false">"Doble toque (2x)"</string>
     <string name="text_each_scene_stays" formatted="false">"Duración de cada escena"</string>
-    <string name="text_enable_adb_debugging" formatted="false">"Activar depuración ADB"</string>
     <string name="text_enable_in_accessibility" formatted="false">"Activar en Accesibilidad…"</string>
-    <string name="text_enable_in_accessibility_so_remapped_butt" formatted="false">"Activar en Accesibilidad para que los botones funcionen en todas las apps"</string>
-    <string name="text_finish_setting_up" formatted="false">"Finalizar configuración"</string>
-    <string name="text_get_started" formatted="false">"Empezar"</string>
-    <string name="text_github_release_latest_version" formatted="false">"Última versión en GitHub"</string>
-    <string name="text_go_to_home_screen" formatted="false">"Ir a la pantalla de inicio"</string>
     <string name="text_good_afternoon" formatted="false">"Buenas tardes"</string>
     <string name="text_good_evening" formatted="false">"Buenas noches"</string>
     <string name="text_good_morning" formatted="false">"Buenos días"</string>
@@ -103,24 +78,17 @@
     <string name="text_language" formatted="false">"Idioma"</string>
     <string name="text_language_weather_scenes_apps_and_people" formatted="false">"Idioma, clima, escenas, aplicaciones y perfiles"</string>
     <string name="text_left" formatted="false">"Izquierda"</string>
-    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"Configuremos tvOS Launcher."</string>
     <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"Vincula versiones de Nuvio (como Nuvio Native Legacy) que inician sesión con la misma cuenta de Nuvio. Su icono del dock mostrará Seguir viendo de Nuvio y la Búsqueda abrirá los títulos en ellas."</string>
     <string name="text_location_873ca7" formatted="false">"UBICACIÓN"</string>
     <string name="text_long_press_volume_button_fix" formatted="false">"Corrección de mantener pulsado el volumen"</string>
     <string name="text_look" formatted="false">"APARIENCIA"</string>
-    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"Hacer que tvOS Launcher sea la pantalla de inicio"</string>
-    <string name="text_manual_setup" formatted="false">"Configuración manual"</string>
-    <string name="text_map_any_button_on_your_remote_with_singl" formatted="false">"Asigna cualquier botón del mando con un toque (1x), doble (2x) y triple (3x) para abrir el Panel de control, el Selector de apps recientes o cualquier aplicación."</string>
     <string name="text_memory" formatted="false">"Memoria"</string>
     <string name="text_min_left" formatted="false">" min"</string>
     <string name="text_minutes" formatted="false">" minutos"</string>
     <string name="text_move" formatted="false">"Mover"</string>
     <string name="text_move_icon" formatted="false">"Mover icon"</string>
     <string name="text_move_to_other_apps" formatted="false">"Mover a Otras aplicaciones"</string>
-    <string name="text_name" formatted="false">"Nombre"</string>
     <string name="text_navigation_click_sounds" formatted="false">"Sonidos de clic al navegar"</string>
-    <string name="text_news" formatted="false">"Noticias"</string>
-    <string name="text_next_9f81b4" formatted="false">"Siguiente"</string>
     <string name="text_night_scenes_6b95bc" formatted="false">"Escenas nocturnas"</string>
     <string name="text_no_hidden_apps_hold_ok_on_any_app_on_the" formatted="false">"No hay aplicaciones ocultas. Mantén pulsado OK en cualquier app del dock y elige Ocultar."</string>
     <string name="text_no_recent_apps_yet" formatted="false">"Aún no hay aplicaciones recientes"</string>
@@ -154,12 +122,9 @@
     <string name="text_recent_apps_switcher" formatted="false">"Selector de apps recientes"</string>
     <string name="text_recent_apps_switcher_overlay" formatted="false">"Selector de apps recientes (superposición)"</string>
     <string name="text_recommendations" formatted="false">"Recomendaciones"</string>
-    <string name="text_recommendations_news" formatted="false">"Recomendaciones y noticias"</string>
     <string name="text_remove_button_remap" formatted="false">"Eliminar asignación de botón"</string>
     <string name="text_rename_app" formatted="false">"Renombrar aplicación"</string>
-    <string name="text_rename_e8372b" formatted="false">"Cambiar nombre…"</string>
     <string name="text_rename_f9a6a6" formatted="false">"Renombrar"</string>
-    <string name="text_rename_profile" formatted="false">"Renombrar perfil"</string>
     <string name="text_repair" formatted="false">"Reparar"</string>
     <string name="text_reset_043c3c" formatted="false">"RESTABLECER"</string>
     <string name="text_reset_a1f27d" formatted="false">"Restablecer"</string>
@@ -169,13 +134,11 @@
     <string name="text_reset_to_default" formatted="false">"Restablecer predeterminado"</string>
     <string name="text_reset_to_default_icon" formatted="false">"Restablecer icono predeterminado"</string>
     <string name="text_right" formatted="false">"Derecha"</string>
-    <string name="text_run_first_time_setup_again" formatted="false">"Ejecutar configuración inicial de nuevo…"</string>
     <string name="text_save" formatted="false">"Guardar"</string>
     <string name="text_scenes" formatted="false">"ESCENAS"</string>
     <string name="text_screensaver" formatted="false">"Salvapantallas"</string>
     <string name="text_scroll_for_more" formatted="false">"Desplaza para ver más ›"</string>
     <string name="text_search_946f53" formatted="false">"Buscar"</string>
-    <string name="text_search_by_name" formatted="false">"Buscar por nombre"</string>
     <string name="text_search_for_a_city_or_town" formatted="false">"Buscar una ciudad o localidad…"</string>
     <string name="text_set_as_default" formatted="false">"Establecer como predeterminado…"</string>
     <string name="text_set_manually" formatted="false">"Configurado manualmente"</string>
@@ -184,7 +147,6 @@
     <string name="text_show_inputs_app_on_dock" formatted="false">"Mostrar app de Entradas en el Dock"</string>
     <string name="text_show_on_home_screen" formatted="false">"Mostrar en pantalla de inicio"</string>
     <string name="text_single_tap_1x" formatted="false">"Un toque (1x)"</string>
-    <string name="text_skip_setup" formatted="false">"Omitir configuración"</string>
     <string name="text_sleep_timer_3ba051" formatted="false">"Temporizador de apagado"</string>
     <string name="text_sleep_timer_e034d8" formatted="false">"Temporizador de apagado"</string>
     <string name="text_small_clock" formatted="false">"Reloj pequeño"</string>
@@ -204,25 +166,18 @@
     <string name="text_universal_shortcut_actions" formatted="false">"ACCIONES DE ACCESO DIRECTO"</string>
     <string name="text_up_and_down_to_browse_ok_to_change_back" formatted="false">"Arriba y abajo para explorar, OK para cambiar, Atrás para cerrar"</string>
     <string name="text_up_and_down_to_move_ok_when_done" formatted="false">"Arriba y abajo para mover, OK al terminar"</string>
-    <string name="text_update_available" formatted="false">"Actualización disponible"</string>
     <string name="text_update_every" formatted="false">"Actualizar cada"</string>
-    <string name="text_updates_22906d" formatted="false">"ACTUALIZACIONES"</string>
     <string name="text_updates_3c957c" formatted="false">"Actualizaciones"</string>
     <string name="text_use_automatic_location" formatted="false">"Usar ubicación automática"</string>
     <string name="text_use_custom_background" formatted="false">"Usar fondo personalizado"</string>
-    <string name="text_use_my_location" formatted="false">"Usar mi ubicación"</string>
     <string name="text_used_for_the_weather_on_the_home_screen" formatted="false">"Se usa para el clima en la pantalla de inicio y las noticias locales."</string>
     <string name="text_version" formatted="false">"Versión"</string>
-    <string name="text_version_info" formatted="false">"INFORMACIÓN DE VERSIÓN"</string>
-    <string name="text_weather" formatted="false">"Clima"</string>
     <string name="text_weather_a5c8c4" formatted="false">"CLIMA"</string>
     <string name="text_weather_and_location" formatted="false">"Clima y ubicación"</string>
     <string name="text_weather_on_the_home_screen" formatted="false">"Clima en la pantalla de inicio"</string>
     <string name="text_weather_source" formatted="false">"Fuente meteorológica"</string>
     <string name="text_weather_updating" formatted="false">"Actualizando…"</string>
-    <string name="text_welcome" formatted="false">"Bienvenido"</string>
     <string name="text_wi_fi_picture_sound_and_the_rest_of_the" formatted="false">"Wi-Fi, imagen, sonido y el resto del televisor"</string>
-    <string name="text_you_re_all_set" formatted="false">"Todo listo"</string>
     <string name="weather_condition_sunny">"Soleado"</string>
     <string name="weather_condition_clear">"Despejado"</string>
     <string name="weather_condition_mostly_sunny">"Mayormente soleado"</string>
@@ -248,9 +203,6 @@
     <string name="scene_waterline" formatted="false">"Línea de agua"</string>
     <string name="dock_move_tooltip" formatted="false">"Mover %1$s  ·  Left/Right, OK when done"</string>
     <string name="dock_move_tooltip_empty" formatted="false">"Mover   ·  Left/Right, OK when done"</string>
-    <string name="profile_switch_to" formatted="false">"Cambiar: %1$s"</string>
-    <string name="profile_switch_to_empty" formatted="false">"Cambiar: "</string>
-    <string name="profile_switch_to_manual_setup" formatted="false">"Cambiar a configuración manual"</string>
     <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"Quitar del dock"</string>
     <string name="language_option_title" formatted="false">"Español"</string>
     <string name="language_option_description" formatted="false">"Usar tvOS Launcher en español"</string>
@@ -352,24 +304,8 @@
     <string name="settings_searchable_apps_sub">"Elige qué apps aparecen en pestañas y resultados de búsqueda ›"</string>
     <string name="settings_searchable_apps_title">"Apps con búsqueda…"</string>
     <string name="settings_show_greeting_line">"Mostrar línea de saludo"</string>
-    <string name="setup_adb_mode_wifi_desc">"Usa Depuración inalámbrica con código de 6 dígitos — funciona cuando el puerto 5555 está desactivado en Android 14"</string>
-    <string name="setup_adb_mode_wifi_title">"Modo: ADB WiFi (Android 11+ / Chromecast Google TV Android 14)"</string>
 
     <!-- Updater ADB-to-manual fallback strings -->
-    <string name="update_adb_fail_auth_required">"Se requiere autorización ADB o fue revocada. Vuelve a vincular ADB en Ajustes → Avanzado → ADB local o instala manualmente abajo."</string>
-    <string name="update_adb_fail_blocked">"El TV bloqueó la instalación automática por ADB (%1$s)."</string>
-    <string name="update_adb_fail_generic">"No se pudo completar la instalación automática por ADB (%1$s)."</string>
-    <string name="update_adb_fail_port_closed">"El puerto ADB no está disponible en este TV."</string>
-    <string name="update_adb_fail_wifi_unavailable">"La depuración inalámbrica está desactivada o desconectada. Actívala en Opciones de desarrollador o instala manualmente abajo."</string>
-    <string name="update_adb_failed_title">"Error de actualización por ADB — v%1$s"</string>
-    <string name="update_manual_btn_allow_unknown">"Permitir apps desconocidas"</string>
-    <string name="update_manual_btn_alt_installer">"Instalador alternativo"</string>
-    <string name="update_manual_btn_install">"Instalar manualmente"</string>
-    <string name="update_manual_file_hint">"Si tu TV bloquea instaladores desde apps, abre el APK guardado arriba con cualquier gestor de archivos."</string>
-    <string name="update_manual_installer_failed">"Error del instalador: %1$s"</string>
-    <string name="update_manual_perm_needed">"Activa \'Instalar aplicaciones desconocidas\' para tvOS Launcher y vuelve aquí para instalar."</string>
-    <string name="update_manual_saved_apk">"El APK de actualización ya está descargado y listo para instalar:\n%1$s"</string>
-    <string name="update_manual_title">"Instalación manual — v%1$s"</string>
 
     <!-- Full 100% locale coverage strings -->
     <string name="button_remap_removed">"Se eliminó la reasignación de %1$s."</string>
@@ -404,7 +340,6 @@
     <string name="message_cloud_unreachable">"No se pudo conectar con %1$s"</string>
     <string name="message_cloud_unreachable_retry">"No se pudo conectar con %1$s. Vuelve a seleccionar el mosaico para reintentar."</string>
     <string name="message_connected_paired_port_1_s_open">"Conectado y emparejado (Puerto %1$s abierto)"</string>
-    <string name="message_delete_profile">"¿Eliminar “%1$s”?"</string>
     <string name="message_keep_alive_monitors_the_accessibility_service_an">"Keep Alive supervisa el servicio de accesibilidad y lo restaura automáticamente si tu TV lo desactiva.\n\n✓ Como WRITE_SECURE_SETTINGS está concedido en este TV, Keep Alive repara la accesibilidad directamente en el proceso sin necesidad de mantener abierto ADB de red (puerto 5555)."</string>
     <string name="message_location_set">"Ubicación establecida en %1$s."</string>
     <string name="message_no_place_found">"No se encontró ningún lugar para “%1$s”."</string>
@@ -416,22 +351,11 @@
     <string name="message_security_warning_keep_alive_monitors_and_restore">"⚠️ Advertencia de seguridad:\n\nKeep Alive supervisa y restaura permisos si tu TV los desactiva en segundo plano.\n\nSin WRITE_SECURE_SETTINGS, Keep Alive requiere que la depuración por red (ADB en el puerto 5555) permanezca activada en tu red doméstica. Para mayor seguridad, ejecuta primero Emparejar / Reparar ADB en modo seguro para conceder WRITE_SECURE_SETTINGS y poder cerrar el puerto 5555.\n\n¿Activar Keep Alive de todos modos?"</string>
     <string name="message_sleep_off_in_minutes">"Se apaga en %1$s min"</string>
     <string name="message_this_runs_settings_put_global_adb_enabled_0_over">"Esto ejecuta \'settings put global adb_enabled 0\' mediante ADB local y verifica que el puerto 5555 esté cerrado en tu red doméstica.\n\nSi WRITE_SECURE_SETTINGS ya está concedido, tvOS Launcher seguirá reparando la accesibilidad en el proceso sin necesidad de ADB.\n\nConsejo: Para máxima seguridad, también puedes abrir Opciones de desarrollador y pulsar \'Revocar autorizaciones de depuración USB\'."</string>
-    <string name="message_update_available_details">"Hay una nueva versión de tvOS Launcher disponible en GitHub.\nVersión actual: v%1$s  →  Nueva versión: v%2$s\n\n%3$s"</string>
-    <string name="message_update_changelog">"Registro de cambios — v%1$s"</string>
-    <string name="message_update_current">"Tienes la última versión (v%1$s)"</string>
-    <string name="message_update_downloading">"Descargando actualización v%1$s…"</string>
-    <string name="message_update_installing_adb">"Instalando actualización v%1$s automáticamente por ADB…"</string>
-    <string name="message_update_signature_mismatch">"La actualización descargada (v%1$s) está firmada con una clave distinta a la de la app instalada.\n\nAndroid requiere desinstalar la versión actual antes de cambiar de firma. Para instalarla, haz una copia de seguridad en Ajustes -&gt; Copia de seguridad y restauración y luego vuelve a instalar."</string>
     <string name="message_use_arrows_to_move">"Usa las flechas para mover · OK al terminar"</string>
-    <string name="message_write_secure_settings_and_all_launcher_permissio">"WRITE_SECURE_SETTINGS y todos los permisos del launcher ya están activos, y ADB (puerto 5555) se ha cerrado por tu seguridad.\n\nConsejo: Para máxima seguridad, también puedes seleccionar “Revocar autorizaciones de depuración USB” en Opciones de desarrollador."</string>
     <string name="message_your_current_tvos_launcher_settings_have_been_sa">"Tus ajustes actuales de tvOS Launcher se han guardado en:\n\n%1$s"</string>
     <string name="network_no_internet">"Sin internet"</string>
     <string name="network_offline">"Sin conexión"</string>
     <string name="network_online">"En línea"</string>
-    <string name="news_age_hours">"Hace %1$s h"</string>
-    <string name="news_age_minutes">"Hace %1$s min"</string>
-    <string name="news_age_now">"Ahora mismo"</string>
-    <string name="news_age_yesterday">"Ayer"</string>
     <string name="power_service_desc">"Permite que tvOS Launcher de techgenius reasigne botones del control remoto, abra el Panel de control sobre cualquier app, ponga el TV en reposo (Apagar, Temporizador de reposo) y cierre apps en segundo plano."</string>
     <string name="profile_color_lavender">"Lavanda"</string>
     <string name="profile_color_lemon">"Limón"</string>
@@ -479,7 +403,6 @@
     <string name="search_keywords_display">"pantalla resolución imagen"</string>
     <string name="search_keywords_home_settings">"ajustes lanzador preferencias"</string>
     <string name="search_keywords_input">"entrada hdmi av tv fuente"</string>
-    <string name="search_keywords_profile">"perfil usuario quién"</string>
     <string name="search_keywords_refresh">"actualizar recargar noticias recomendaciones"</string>
     <string name="search_keywords_screen_saver">"protector de pantalla salvapantallas ambiente"</string>
     <string name="search_keywords_sound">"sonido audio volumen altavoz"</string>
@@ -499,7 +422,6 @@
     <string name="settings_restore_from_download">"Restaurar desde Download/%1$s"</string>
     <string name="settings_restore_from_folder">"Restaurar desde esta carpeta (%1$s)"</string>
     <string name="settings_restored_from_path">"Los ajustes se restauraron correctamente desde:\\n%1$s"</string>
-    <string name="setup_adb_close_steps">"1. Abre Ajustes de la TV → Sistema → Acerca de y pulsa Compilación 7 veces para desbloquear Opciones de desarrollador.\\n2. Abre Ajustes → Sistema → Opciones de desarrollador y activa Depuración USB / Depuración de red.\\n3. Vuelve aquí y selecciona Conceder permisos ahora (el puerto ADB 5555 se cerrará automáticamente al finalizar)."</string>
     <string name="text_1_set_tvos_launcher_as_default_via_local">"1. Establecer tvOS Launcher como predeterminado vía ADB local"</string>
     <string name="text_3_days">"3 días"</string>
     <string name="text_3_fix_home_button_via_accessibility_butt">"3. Corregir botón de inicio vía Accesibilidad (Button Mapper)"</string>
@@ -508,7 +430,6 @@
     <string name="text_accessibility">"Accesibilidad"</string>
     <string name="text_accessibility_service_bb9182">"Servicio de accesibilidad"</string>
     <string name="text_account">"Cuenta"</string>
-    <string name="text_active_set_as_default_home_launcher">"Activo — Establecido como lanzador de inicio predeterminado"</string>
     <string name="text_active_works_in_all_apps">"Activo (funciona en todas las apps)"</string>
     <string name="text_activities_in">"ACTIVIDADES EN "</string>
     <string name="text_adb_debugging_enabled">"Depuración ADB activada."</string>
@@ -516,24 +437,17 @@
     <string name="text_adb_debugging_needed">"Se necesita depuración ADB"</string>
     <string name="text_adb_enabled_and_switched_to_persistent_a">"ADB activado y cambiado al modo ADB persistente."</string>
     <string name="text_adb_enabled_not_paired">"ADB activado · Sin vincular"</string>
-    <string name="text_adb_install_failed_opening_package_insta">"Error de instalación por ADB, abriendo el instalador de paquetes…"</string>
-    <string name="text_adb_is_active_selecting_install_will_dow">"ADB está activo — al seleccionar Instalar se descargará e instalará la actualización automáticamente."</string>
-    <string name="text_adb_is_turned_off_secure_mode_selecting">"ADB está desactivado (Modo seguro) — al seleccionar Instalar se descargará la actualización y se abrirá el instalador de paquetes del sistema."</string>
-    <string name="text_adb_mode_required">"Modo ADB requerido"</string>
     <string name="text_adb_operating_mode_01f44c">"Modo de operación ADB"</string>
     <string name="text_adb_operating_mode_1c02d4">"Modo de operación ADB"</string>
     <string name="text_adb_paired_and_all_permissions_granted">"¡ADB emparejado y todos los permisos concedidos!"</string>
     <string name="text_adb_security_mode">"MODO ADB Y SEGURIDAD"</string>
-    <string name="text_add_a_person_ef7edb">"Añadir persona…"</string>
     <string name="text_add_as_many_custom_wallpapers_as_you_wan">"Añade tantos fondos personalizados como quieras, sin límite"</string>
     <string name="text_add_custom_subreddit">"Añadir subreddit personalizado…"</string>
     <string name="text_add_new_wallpaper">"Añadir nuevo fondo…"</string>
     <string name="text_add_subreddit">"Añadir subreddit"</string>
-    <string name="text_add_user">"Añadir usuario"</string>
     <string name="text_added_custom_wallpaper_s" formatted="false">"Fondo personalizado #%s añadido."</string>
     <string name="text_align_dynamic">"Dinámico"</string>
     <string name="text_all_button_mappings_cleared">"Se borraron todas las asignaciones de botones."</string>
-    <string name="text_all_permissions_granted_automatically">"¡Todos los permisos se concedieron automáticamente!"</string>
     <string name="text_ambient_colour_themes_930057">"Temas de color ambiental"</string>
     <string name="text_ambient_mode_standby">"Modo ambiente / StandBy"</string>
     <string name="text_ambient_themes">"TEMAS AMBIENTALES"</string>
@@ -546,10 +460,8 @@
     <string name="text_app_info_c575c9">"Información de la app"</string>
     <string name="text_app_layout_reset_to_default">"Diseño de apps restablecido al predeterminado."</string>
     <string name="text_app_switch_recents_187">"Cambiar de app / Recientes (187)"</string>
-    <string name="text_appearance">"Apariencia"</string>
     <string name="text_apply">"Aplicar"</string>
     <string name="text_apps_settings">"Apps y Ajustes"</string>
-    <string name="text_ask_who_is_watching_on_wake">"Preguntar quién está viendo al despertar"</string>
     <string name="text_audio">"Audio"</string>
     <string name="text_audio_track_222">"Pista de audio (222)"</string>
     <string name="text_auto">"Auto"</string>
@@ -557,14 +469,11 @@
     <string name="text_auto_changing_1080p_4k_wallpapers_from_y">"Cambio automático de fondos 1080p/4K de tus subreddits seleccionados"</string>
     <string name="text_auto_launch_lock_screen_when_idle">"Abrir pantalla de bloqueo automáticamente al estar inactivo"</string>
     <string name="text_automatic_launch_on_boot_disabled">"Inicio automático al arrancar desactivado."</string>
-    <string name="text_automatic_updates_disabled">"Actualizaciones automáticas desactivadas."</string>
-    <string name="text_automatic_updates_enabled">"Actualizaciones automáticas activadas."</string>
     <string name="text_back">"Atrás"</string>
     <string name="text_back_4">"Atrás (4)"</string>
     <string name="text_back_to_folders">"Volver a carpetas"</string>
     <string name="text_back_to_parent_folder">"Volver a la carpeta superior"</string>
     <string name="text_back_to_return_hold_ok_for_options">"Atrás para volver   ·   Mantén OK para opciones"</string>
-    <string name="text_back_to_usage_mode_selection">"Volver a selección de modo de uso"</string>
     <string name="text_background_color">"Color de fondo"</string>
     <string name="text_background_mode">"MODO DE FONDO"</string>
     <string name="text_backup_failed">"Error al hacer copia de seguridad"</string>
@@ -586,13 +495,9 @@
     <string name="text_caffeine_enabled_tv_will_stay_awake_and">"Cafeína activada: el TV permanecerá despierto y bloqueará el Modo ambiente y el reposo automáticos."</string>
     <string name="text_caffeine_title">"Cafeína (evitar reposo y Modo ambiente)"</string>
     <string name="text_can_t_reach_the_internet">"No se puede acceder a Internet"</string>
-    <string name="text_change_any_of_this_later_in_settings_fro">"Puedes cambiar esto más tarde en Ajustes, desde el ícono de engranaje en el Centro de control."</string>
-    <string name="text_change_colour">"Cambiar color"</string>
-    <string name="text_change_emoji">"Cambiar emoji"</string>
     <string name="text_channel_down">"Bajar canal"</string>
     <string name="text_channel_up">"Subir canal"</string>
     <string name="text_channels">"Canales"</string>
-    <string name="text_checks_github_releases_techgenius1_tvos">"Busca en GitHub Releases (techgenius1/tvOS-Launcher) el APK más reciente e instala las actualizaciones directamente en tu TV."</string>
     <string name="text_choose_action">"Elegir acción"</string>
     <string name="text_choose_activity">"Elegir actividad"</string>
     <string name="text_choose_background_folder_to_shuffle">"Elegir carpeta de fondos para alternar"</string>
@@ -605,13 +510,10 @@
     <string name="text_choose_image_d3f17f">"Elegir imagen ›"</string>
     <string name="text_choose_lock_screen_folder_to_shuffle">"Elegir carpeta de pantalla de bloqueo para alternar"</string>
     <string name="text_choose_lock_screen_image">"Elegir imagen de pantalla de bloqueo"</string>
-    <string name="text_choose_tvos_launcher_when_asked">"Elige tvOS Launcher cuando se te solicite"</string>
     <string name="text_choose_wallpaper_folder_to_shuffle">"Elegir carpeta de fondos de pantalla para alternar"</string>
     <string name="text_city_name_e_g_istanbul">"Nombre de ciudad, p. ej., Estambul"</string>
     <string name="text_classic_clock_weather">"RELOJ Y CLIMA CLÁSICOS"</string>
     <string name="text_classic_custom_wallpaper">"Fondo personalizado clásico"</string>
-    <string name="text_classic_look">"Aspecto clásico"</string>
-    <string name="text_classic_photo">"Foto clásica"</string>
     <string name="text_classic_top_shelf">"Barra superior clásica"</string>
     <string name="text_classic_wallpapers">"FONDOS CLÁSICOS"</string>
     <string name="text_clear_all_remapped_buttons">"Borrar todos los botones reasignados"</string>
@@ -620,7 +522,6 @@
     <string name="text_close_adb_disable_port_5555">"Cerrar ADB (desactivar puerto 5555)"</string>
     <string name="text_close_adb_now">"Cerrar ADB ahora"</string>
     <string name="text_closing_adb">"Cerrando ADB…"</string>
-    <string name="text_colour">"Color"</string>
     <string name="text_connecting_to_local_adb_on_port_5555_and">"Conectando al ADB local en el puerto 5555 y concediendo permisos…\\n\\nSi aparece el aviso «¿Permitir depuración por USB?», marca «Permitir siempre» y pulsa Permitir."</string>
     <string name="text_continue_watching_5df929">"Seguir viendo"</string>
     <string name="text_continue_watching_cleared">"Se borró Seguir viendo."</string>
@@ -631,18 +532,13 @@
     <string name="text_control_center">"Centro de control"</string>
     <string name="text_control_panel_actions_and_items_reset_to">"Acciones y elementos del Panel de control restablecidos a los predeterminados."</string>
     <string name="text_control_panel_items_show_hide">"ELEMENTOS DEL PANEL DE CONTROL (MOSTRAR / OCULTAR)"</string>
-    <string name="text_could_not_check_for_updates">"No se pudo buscar actualizaciones."</string>
-    <string name="text_could_not_connect_to_adb_enable_usb_netw">"No se pudo conectar a ADB: activa la depuración USB/por red o usa el Paso 3 / Paso 4."</string>
-    <string name="text_could_not_connect_to_local_adb_on_port_5_1f7e75">"No se pudo conectar al ADB local en el puerto 5555.\\n\\nAsegúrate de que la Depuración USB / Depuración por red esté ACTIVADA en Opciones para desarrolladores e inténtalo de nuevo, o elige Configuración manual."</string>
     <string name="text_could_not_connect_to_local_adb_on_port_5_2d1be7">"No se pudo conectar al ADB local en el puerto 5555.\\n\\n1. Abre Ajustes → Sistema → Información y pulsa Compilación 7 veces.\\n2. Abre Opciones para desarrolladores y activa Depuración USB / Depuración por red.\\n3. Vuelve aquí y pulsa Emparejar / Reparar de nuevo."</string>
     <string name="text_could_not_decode_image_file">"No se pudo decodificar el archivo de imagen."</string>
     <string name="text_could_not_load_selected_image">"No se pudo cargar la imagen seleccionada."</string>
-    <string name="text_could_not_start_installer">"No se pudo iniciar el instalador."</string>
     <string name="text_couldn_t_search_check_the_internet_conne">"No se pudo realizar la búsqueda. Comprueba la conexión a Internet."</string>
     <string name="text_cp_bg_blurry">"Desenfocado (desenfoque del contenido actual)"</string>
     <string name="text_cp_bg_mode">"Fondo del Panel de control"</string>
     <string name="text_cp_bg_transparent">"Transparente"</string>
-    <string name="text_create_your_profile">"Crea tu perfil"</string>
     <string name="text_custom_background_updated">"Fondo personalizado actualizado."</string>
     <string name="text_custom_folder_shuffle">"PERSONALIZADO Y CARPETA ALEATORIA"</string>
     <string name="text_custom_image">"Imagen personalizada"</string>
@@ -667,7 +563,6 @@
     <string name="text_default_launcher_setup_tcl_philips_googl">"CONFIGURACIÓN DE LAUNCHER PREDETERMINADO (TCL / PHILIPS / GOOGLE TV)"</string>
     <string name="text_default_screen_off">"Predeterminado (Pantalla apagada)"</string>
     <string name="text_default_wallpaper_clock_alignment">"Alineación del reloj en fondo predeterminado"</string>
-    <string name="text_delete">"Eliminar"</string>
     <string name="text_depth_effect_foreground_png">"Primer plano de efecto de profundidad (PNG) #"</string>
     <string name="text_depth_effect_foreground_removed">"Primer plano de efecto de profundidad eliminado."</string>
     <string name="text_depth_effect_foreground_updated">"Primer plano de efecto de profundidad actualizado."</string>
@@ -683,22 +578,16 @@
     <string name="text_down">"Abajo"</string>
     <string name="text_download">"Descargar"</string>
     <string name="text_e_g_85_play_pause_164_mute_178_tv_input">"p. ej., 85 (Reproducir/Pausa), 164 (Silenciar), 178 (Entrada de TV)"</string>
-    <string name="text_each_person_keeps_their_own_keep_watchin">"Cada persona conserva su propia fila de Seguir viendo y su orden de apps."</string>
     <string name="text_each_tv_brand_uses_different_package_and">"Cada marca de TV usa distintos nombres de paquete y actividad para Wi-Fi, Bluetooth, Sonido, Entradas y Modo ambiente. También puedes elegir Pantalla de bloqueo para el Modo ambiente (en TVs sin Modo ambiente integrado) y activar o desactivar elementos del Panel de control."</string>
     <string name="text_each_wallpaper_stays">"Cada fondo permanece"</string>
-    <string name="text_emoji">"Emoji"</string>
     <string name="text_enable_accessibility_service_in_settings">"Activa el servicio de Accesibilidad en Ajustes para abrir el menú de energía de Android"</string>
     <string name="text_enable_adb_for_persistent_mode">"¿Activar ADB para el modo persistente?"</string>
-    <string name="text_enable_adb_now">"Activar ADB ahora"</string>
     <string name="text_enable_adb_switch">"Activar ADB y cambiar"</string>
-    <string name="text_enable_button_mapper_in_accessibility">"Activar asignador de botones en Accesibilidad…"</string>
     <string name="text_enable_home_button_fix_accessibility_rem">"Activar corrección del botón Inicio (reasignación por Accesibilidad)"</string>
     <string name="text_enable_keep_alive_348093">"Activar Mantener activo"</string>
     <string name="text_enable_keep_alive_5ae818">"¿Activar Mantener activo?"</string>
-    <string name="text_enable_usb_network_debugging_in_develope">"Activa la depuración por USB / red en Opciones de desarrollador"</string>
     <string name="text_enable_via_adb">"Activar vía ADB"</string>
     <string name="text_enabled_in_shuffle">"Activado en aleatorio"</string>
-    <string name="text_enabling_adb">"Activando ADB…"</string>
     <string name="text_enabling_adb_debugging">"Activando depuración ADB…"</string>
     <string name="text_enabling_adb_debugging_and_switching_to">"Activando depuración ADB y cambiando al modo ADB persistente…"</string>
     <string name="text_enter_android_key_code">"Introduce el código de tecla de Android"</string>
@@ -707,26 +596,18 @@
     <string name="text_fix_home_button_launch_tvos_launcher">"Corregir botón Inicio (abrir tvOS Launcher)"</string>
     <string name="text_folder_shuffle">"Carpeta en aleatorio"</string>
     <string name="text_forecast_provider">"PROVEEDOR DEL PRONÓSTICO"</string>
-    <string name="text_found_from_your_internet_connection">"Detectado desde tu conexión a internet"</string>
     <string name="text_free_forecast_service_no_account_needed">"Servicio de pronóstico gratuito, sin cuenta"</string>
     <string name="text_get">"Obtener"</string>
     <string name="text_getting_the_weather">"Obteniendo el clima…"</string>
     <string name="text_grant_all">"Conceder todos ›"</string>
     <string name="text_grant_all_files_access">"Conceder acceso a todos los archivos…"</string>
     <string name="text_grant_all_permissions_via_local_adb">"Conceder todos los permisos vía ADB local"</string>
-    <string name="text_grant_permissions_close_adb_now">"Conceder permisos y cerrar ADB ahora"</string>
-    <string name="text_grant_permissions_now_keep_adb_open">"Conceder permisos ahora (mantener ADB abierto)"</string>
-    <string name="text_grant_permissions_one_by_one_manually_th">"Concede los permisos uno a uno manualmente en Ajustes de Android TV"</string>
     <string name="text_grant_storage_access">"Conceder acceso al almacenamiento…"</string>
-    <string name="text_granting_permissions_via_local_adb_if_an">"Concediendo permisos vía ADB local…\\n\\nSi aparece en pantalla el aviso «¿Permitir depuración por USB?», marca «Permitir siempre» y pulsa Permitir."</string>
-    <string name="text_grants_write_secure_settings_closes_port">"Concede WRITE_SECURE_SETTINGS y cierra el puerto 5555 al terminar"</string>
-    <string name="text_grants_write_secure_settings_once_to_sel">"Concede WRITE_SECURE_SETTINGS una vez para autorreparar Accesibilidad y luego cierra el puerto 5555"</string>
     <string name="text_gray">"Gris"</string>
     <string name="text_green">"Verde"</string>
     <string name="text_green_button">"Botón verde"</string>
     <string name="text_guide_button">"Botón Guía"</string>
     <string name="text_h">"Máx:"</string>
-    <string name="text_headlines_from_your_city_and_the_world">"Titulares de tu ciudad y del mundo"</string>
     <string name="text_hide">"Ocultar"</string>
     <string name="text_hide_inputs_or_change_name_of_hdmi_tv_in">"Ocultar entradas o cambiar el nombre de entradas HDMI y TV ›"</string>
     <string name="text_home_3">"Inicio (3)"</string>
@@ -742,18 +623,13 @@
     <string name="text_how_to_watch">"CÓMO VER"</string>
     <string name="text_humidity">"Humedad "</string>
     <string name="text_images">"imágenes"</string>
-    <string name="text_in_control_center_needs_location_access">"En el Centro de control (requiere acceso a ubicación)"</string>
-    <string name="text_included_in_rotation">"Incluido en rotación"</string>
     <string name="text_indigo">"Índigo"</string>
     <string name="text_info_button">"Botón Info"</string>
     <string name="text_input">"Entrada"</string>
-    <string name="text_install">"Instalar"</string>
     <string name="text_installed_apps">"APPS INSTALADAS"</string>
     <string name="text_internal_storage">"Almacenamiento interno"</string>
     <string name="text_iphone_duo">"iPhone Duo"</string>
     <string name="text_iphone_rounded">"iPhone Redondeado"</string>
-    <string name="text_its_layout_and_continue_watching_list_wi">"Se eliminarán su diseño y su lista de Seguir viendo."</string>
-    <string name="text_just_your_background_for_now">"Solo tu fondo por ahora"</string>
     <string name="text_keep_alive_auto_repair_accessibility">"Mantener activo (autorreparar Accesibilidad)"</string>
     <string name="text_keep_alive_disabled">"«Mantener activo» desactivado."</string>
     <string name="text_keep_alive_enabled">"«Mantener activo» activado."</string>
@@ -770,10 +646,8 @@
     <string name="text_lock_screen_settings_d4db1f">"Ajustes de pantalla de bloqueo"</string>
     <string name="text_long_press_volume_fix_disabled_using_nat">"Corrección de pulsación larga de volumen desactivada (usando volumen nativo del TV)."</string>
     <string name="text_long_press_volume_fix_enabled_for_tvs_wh">"Corrección de pulsación larga de volumen activada (para TVs donde mantener pulsado el volumen deja de repetirse)."</string>
-    <string name="text_looks_like">"Parece ser "</string>
     <string name="text_m">"m"</string>
     <string name="text_make_home_screen">"Fijar como pantalla de inicio"</string>
-    <string name="text_make_tvos_launcher_default_home">"Fijar tvOS Launcher como inicio predeterminado"</string>
     <string name="text_make_tvos_launcher_your_home_screen">"¿Fijar tvOS Launcher como tu pantalla de inicio?"</string>
     <string name="text_manage_system_apps_in_tv_settings">"Gestionar apps del sistema en ajustes del TV…"</string>
     <string name="text_matching_places">"Lugares coincidentes"</string>
@@ -785,14 +659,10 @@
     <string name="text_mode_2_hy320_projector">"Modo 2 (HY320 / Proyector)"</string>
     <string name="text_mode_2_hy320_projector_audioservice_ir_p">"Modo 2 — HY320 / Proyector (AudioService y modo de ráfaga de pulsos IR)"</string>
     <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex">"Modo 3 — Onn TV Box (parada rápida al soltar, 0 pasos extra al soltar, modo ADB y Seguro)"</string>
-    <string name="text_mode_manual_setup_without_adb">"Modo: Configuración manual (sin ADB)"</string>
-    <string name="text_mode_persistent_adb_setup_keep_adb_open">"Modo: Configuración ADB persistente (mantener ADB abierto)"</string>
-    <string name="text_mode_secure_auto_setup_close_adb_recomme">"Modo: Configuración automática segura y cerrar ADB (recomendado)"</string>
     <string name="text_movie">"Película"</string>
     <string name="text_movies_tv">"Películas y TV"</string>
     <string name="text_mute_unmute_164">"Silenciar / Activar sonido (164)"</string>
     <string name="text_my_location">"Mi ubicación"</string>
-    <string name="text_new_profile">"Nuevo perfil"</string>
     <string name="text_next_track">"Pista siguiente"</string>
     <string name="text_next_wallpaper_b7a1c2">"Siguiente fondo"</string>
     <string name="text_next_wallpaper_f38b4f">"Siguiente fondo"</string>
@@ -800,7 +670,6 @@
     <string name="text_night_scenes_clock">"RELOJ DE ESCENAS NOCTURNAS"</string>
     <string name="text_night_scenes_custom_wallpaper">"Fondo personalizado de Escenas nocturnas"</string>
     <string name="text_no_apps_to_close">"No hay apps para cerrar"</string>
-    <string name="text_no_changelog_text_provided_for_this_rele">"No se proporcionaron notas de cambios para esta versión."</string>
     <string name="text_no_images_in_this_folder_open_a_subfolde">"No hay imágenes en esta carpeta (abre una subcarpeta abajo)"</string>
     <string name="text_no_movies_or_shows_found">"No se encontraron películas ni series"</string>
     <string name="text_no_results">"Sin resultados"</string>
@@ -821,41 +690,31 @@
     <string name="text_now">"Ahora"</string>
     <string name="text_off_tap_to_enable_home_button_remap">"Desactivado — Pulsa para activar la reasignación del botón Inicio"</string>
     <string name="text_ok">"OK"</string>
-    <string name="text_ok_to_switch_or_edit">"OK para cambiar o editar"</string>
     <string name="text_on_default">"Activado (predeterminado)"</string>
     <string name="text_on_pressing_home_launches_tvos_launcher">"Activado — Pulsar Inicio abre tvOS Launcher"</string>
     <string name="text_on_tcl_and_philips_android_11_12_tvs_the">"En televisores TCL y Philips con Android 11/12, el firmware OEM suele ocultar la interfaz de inicio predeterminada de Android y fuerza el lanzador de fábrica al pulsar Inicio. Desactivar el lanzador de fábrica (Opción 2) o activar la corrección del botón Inicio (Opción 3) garantiza que pulsar Inicio siempre abra tvOS Launcher."</string>
-    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa">"En televisores TCL, Philips y Google TV, el firmware OEM suele forzar el lanzador de fábrica al pulsar Inicio. Sigue estos pasos para que pulsar Inicio siempre abra tvOS Launcher y luego pulsa Continuar."</string>
     <string name="text_on_the_lock_screen_only_clock_date_and_g">"En la pantalla de bloqueo solo se muestran el reloj, la fecha y el saludo sobre tus fondos seleccionados. Pulsar cualquier botón del mando te devuelve a donde estabas."</string>
     <string name="text_one_wallpaper_has_to_stay_on">"Debe quedar al menos un fondo activado."</string>
     <string name="text_open_android_default_home_settings">"Abrir ajustes de inicio predeterminado de Android"</string>
     <string name="text_open_developer_options">"Abrir opciones para desarrolladores…"</string>
     <string name="text_open_developer_options_and_turn_on_usb_d_9d4f5e">"Abre las Opciones para desarrolladores y activa Depuración por USB / Depuración de red."</string>
     <string name="text_open_developer_options_and_turn_on_usb_d_c22f55">"Abre las Opciones para desarrolladores y activa Depuración por USB / Depuración de red para completar el cambio al Modo ADB persistente."</string>
-    <string name="text_open_developer_options_tv_settings">"Abrir opciones para desarrolladores / Ajustes del TV…"</string>
     <string name="text_open_settings">"Abrir Ajustes"</string>
     <string name="text_open_system_file_picker">"Abrir selector de archivos del sistema…"</string>
     <string name="text_open_system_selector_if_supported_by_tv">"Abrir selector del sistema (si el TV lo admite) ›"</string>
     <string name="text_open_tv_ambient_mode_screensaver_or_buil">"Abrir modo ambiente / protector de pantalla del TV (o respaldo integrado)"</string>
-    <string name="text_options">"OPCIONES"</string>
     <string name="text_or_open">"O abre "</string>
     <string name="text_orange">"Naranja"</string>
     <string name="text_pair_repair_adb">"Vincular / Reparar ADB"</string>
     <string name="text_paired">" vinculado"</string>
     <string name="text_paired_adb_enabled">"Vinculado · ADB activado"</string>
     <string name="text_pause">"Pausar"</string>
-    <string name="text_people_c31d4d">"PERSONAS"</string>
     <string name="text_permission_status">"ESTADO DE PERMISOS"</string>
-    <string name="text_permissions_granted_adb_closed">"Permisos concedidos y ADB cerrado"</string>
     <string name="text_persistent_adb_mode_required">"Se requiere Modo ADB persistente"</string>
-    <string name="text_persistent_adb_setup">"Configuración de ADB persistente"</string>
     <string name="text_pictures">"Imágenes"</string>
     <string name="text_pink">"Rosa"</string>
     <string name="text_play">"Reproducir"</string>
     <string name="text_play_pause">"Reproducir / Pausar"</string>
-    <string name="text_please_allow_install_unknown_apps_for_tv">"Permite \'Instalar apps desconocidas\' para tvOS Launcher."</string>
-    <string name="text_please_enable_usb_debugging_network_debu">"Activa Depuración por USB / Depuración de red en las Opciones para desarrolladores y vuelve aquí para ejecutar este paso."</string>
-    <string name="text_popular_movies_and_series_on_your_stream">"Películas y series populares en tus servicios de streaming"</string>
     <string name="text_power_menu">"Menú de energía"</string>
     <string name="text_power_off_screen_off">"Apagar (pantalla apagada)"</string>
     <string name="text_preparing_qr_code">"Preparando código QR…"</string>
@@ -863,7 +722,6 @@
     <string name="text_preview">"Vista previa"</string>
     <string name="text_preview_lock_screen_now">"Previsualizar pantalla de bloqueo ahora"</string>
     <string name="text_previous_track">"Pista anterior"</string>
-    <string name="text_proceed_to_the_next_setup_step_when_you">"Pasa al siguiente paso de configuración cuando termines aquí"</string>
     <string name="text_profile">"Perfil "</string>
     <string name="text_purple">"Morado"</string>
     <string name="text_ram_s_used_of_s" formatted="false">"RAM %s usada de %s"</string>
@@ -877,20 +735,17 @@
     <string name="text_reddit_wallpapers">"Fondos de Reddit"</string>
     <string name="text_refresh_carousel">"Actualizar carrusel"</string>
     <string name="text_remapped_buttons_1x_2x_3x_tap">"BOTONES REASIGNADOS (1X / 2X / 3X PULSACIÓN)"</string>
-    <string name="text_remember_what_you_play_in_each_app">"Recordar lo que reproduces en cada app"</string>
     <string name="text_remove_7e2800">"QUITAR"</string>
     <string name="text_remove_8d75c6">"Quitar"</string>
     <string name="text_remove_foreground_cutout">"Quitar recorte en primer plano"</string>
     <string name="text_remove_from_continue_watching">"Quitar de Seguir viendo"</string>
     <string name="text_remove_from_keep_watching">"Quitar de Seguir viendo"</string>
-    <string name="text_remove_person">"Quitar persona"</string>
     <string name="text_remove_revoke_all_permissions_0a9dac">"Quitar / Revocar todos los permisos"</string>
     <string name="text_remove_revoke_all_permissions_c108cc">"Quitar / revocar todos los permisos"</string>
     <string name="text_remove_this_wallpaper">"Quitar este fondo"</string>
     <string name="text_remove_wallpaper">"Quitar fondo #"</string>
     <string name="text_rename_person">"Renombrar persona"</string>
     <string name="text_replace_wallpaper">"Reemplazar fondo #"</string>
-    <string name="text_required_so_mapped_buttons_work_over_eve">"Necesario para que los botones asignados funcionen sobre cualquier app"</string>
     <string name="text_reset_app_order_unhide_all">"Restablecer orden de apps y mostrar todas"</string>
     <string name="text_reset_layout">"Restablecer diseño"</string>
     <string name="text_restore_failed">"Error al restaurar"</string>
@@ -904,9 +759,7 @@
     <string name="text_revoking_all_permissions_and_opening_and">"Revocando todos los permisos y abriendo la pantalla de desinstalación de Android…"</string>
     <string name="text_revoking_permissions">"Revocando permisos…"</string>
     <string name="text_rewind">"Retroceder"</string>
-    <string name="text_rotating_nature_scenes_with_a_glass_cloc">"Escenas de naturaleza rotativas con reloj de cristal y dock inferior"</string>
     <string name="text_run_role_home_set_home_activity">"Ejecutar ROLE_HOME y set-home-activity ›"</string>
-    <string name="text_run_role_home_set_home_activity_over_loc">"Ejecutar ROLE_HOME y set-home-activity por ADB local ›"</string>
     <string name="text_running_settings_put_global_adb_enabled">"Ejecutando settings put global adb_enabled 0 y verificando el puerto 5555…"</string>
     <string name="text_say_a_movie_show_or_app">"Di una película, serie o app"</string>
     <string name="text_scan_with_your_phone_and_approve">"Escanea con tu teléfono y aprueba."</string>
@@ -921,10 +774,8 @@
     <string name="text_secure_mode_needs_one_time_pair_to_grant">"Modo seguro (requiere emparejamiento único para conceder permisos)"</string>
     <string name="text_secure_mode_selected_adb_will_grant_writ">"Modo seguro seleccionado — ADB concederá WRITE_SECURE_SETTINGS y cerrará el puerto 5555 al emparejar."</string>
     <string name="text_secure_mode_write_secure_settings_close">"Modo seguro — WRITE_SECURE_SETTINGS y cerrar ADB (Recomendado)"</string>
-    <string name="text_secure_setup_adb">"Configuración segura (ADB)"</string>
     <string name="text_security_note_keep_alive_is_enabled_by_d">"Nota de seguridad: Mantener activo está habilitado de forma predeterminada. En Modo seguro, tvOS Launcher usa WRITE_SECURE_SETTINGS para restaurar la Accesibilidad directamente en el proceso sin tocar ADB (incluso si ADB está activado en el TV). En Modo ADB persistente, Mantener activo también puede usar ADB local en el puerto 5555."</string>
     <string name="text_select_a_folder_and_enable_or_disable_in">"Selecciona una carpeta y activa o desactiva fondos individuales dentro de ella"</string>
-    <string name="text_select_a_usage_mode_for_permissions_butt">"Selecciona un modo de uso para los permisos (Accesibilidad del asignador de botones, Seguir viendo y Wi-Fi). Elige UN modo de uso abajo:"</string>
     <string name="text_select_home_app">"Seleccionar app de inicio"</string>
     <string name="text_select_transparent_png_foreground">"Seleccionar PNG transparente de primer plano"</string>
     <string name="text_select_wallpaper_folder_0c14ac">"Seleccionar carpeta de fondos"</string>
@@ -946,11 +797,9 @@
     <string name="text_settings_button">"Botón de Ajustes"</string>
     <string name="text_settings_restored">"Ajustes restaurados"</string>
     <string name="text_show_app_names">"Mostrar nombres de apps"</string>
-    <string name="text_show_changelog">"Mostrar historial de cambios"</string>
     <string name="text_show_clock_date_greeting_over_your_chose">"Mostrar reloj, fecha y saludo sobre el fondo elegido (pulsa cualquier tecla para volver)"</string>
     <string name="text_show_continue_watching_on_home">"Mostrar Seguir viendo en Inicio"</string>
     <string name="text_show_native_android_shutdown_reboot_and">"Mostrar menú nativo de apagado, reinicio y suspensión de Android"</string>
-    <string name="text_show_the_wi_fi_name">"Mostrar nombre de Wi-Fi"</string>
     <string name="text_shows_and_movies_you_play_will_appear_he">"Las series y películas que reproduzcas aparecerán aquí."</string>
     <string name="text_shuffle_folder_86fcb0">"CARPETA ALEATORIA"</string>
     <string name="text_shuffle_folder_dc8ec3">"Carpeta aleatoria"</string>
@@ -958,35 +807,26 @@
     <string name="text_signed_in_sign_out">"Sesión iniciada · Cerrar sesión"</string>
     <string name="text_single_multi_wallpapers">"Fondos únicos / múltiples"</string>
     <string name="text_skip_now">"Omitir ahora ›"</string>
-    <string name="text_skip_this_step">"Omitir este paso"</string>
     <string name="text_skip_to_the_next_reddit_wallpaper">"Pasar al siguiente fondo de Reddit"</string>
     <string name="text_sleep_standby_223">"Suspender / Reposo (223)"</string>
     <string name="text_smaller_more_compact_dock">"Dock más pequeño y compacto"</string>
     <string name="text_sources_input_602_scan_757">"Fuentes / Entrada (#602 · Scan 757)"</string>
     <string name="text_standard_apple_tvos_dock_size">"Tamaño estándar del dock de Apple tvOS"</string>
     <string name="text_startup_keep_alive">"INICIO Y MANTENER ACTIVO"</string>
-    <string name="text_step_1_complete_default_home_launcher_se">"Paso 1 completado: ¡Launcher de inicio predeterminado establecido vía ADB!"</string>
-    <string name="text_step_1_set_tvos_launcher_as_default_via">"Paso 1: Establecer tvOS Launcher como predeterminado vía ADB local"</string>
-    <string name="text_step_3_fix_home_button_via_accessibility">"Paso 3: Corregir botón Inicio vía Accesibilidad (Button Mapper)"</string>
-    <string name="text_step_4_open_android_system_home_settings">"Paso 4: Abrir ajustes de inicio del sistema Android"</string>
     <string name="text_stop">"Detener"</string>
     <string name="text_storage">"Almacenamiento"</string>
     <string name="text_subreddits_select_single_or_multiple">"SUBREDDITS (SELECCIONA UNO O VARIOS)"</string>
     <string name="text_subtitles_cc">"Subtítulos / CC"</string>
     <string name="text_suggestions">"Sugerencias"</string>
-    <string name="text_switch_between_secure_auto_setup_persist">"Cambiar entre Configuración automática segura, ADB persistente o Configuración manual"</string>
-    <string name="text_switch_profile">"Cambiar perfil"</string>
     <string name="text_switch_tv_hdmi_inputs_on_screen_even_if">"Cambia entradas de TV / HDMI en pantalla aunque el launcher de Google TV esté desactivado"</string>
     <string name="text_tall_glass">"Cristal alto"</string>
     <string name="text_tap_actions">"ACCIONES AL PULSAR"</string>
-    <string name="text_tap_check_for_updates">"Pulsa Buscar actualizaciones"</string>
     <string name="text_tap_to_include">"Pulsa para incluir"</string>
     <string name="text_tap_to_set_as_active_wallpaper">"Pulsa para establecer como fondo activo"</string>
     <string name="text_tap_to_toggle_in_scene_rotation_long_pre">"Pulsa para alternar en la rotación de escenas · Mantén pulsado o usa las acciones abajo"</string>
     <string name="text_target_action_application">"ACCIÓN / APLICACIÓN DE DESTINO"</string>
     <string name="text_teal">"Verde azulado"</string>
     <string name="text_the_home_button_on_the_remote_will_open">"El botón Inicio del mando abrirá tvOS Launcher."</string>
-    <string name="text_the_home_button_opens_tvos_launcher">"El botón Inicio abre tvOS Launcher"</string>
     <string name="text_this_tv_does_not_have_a_built_in_accessi">"Este TV no tiene una pantalla integrada de Ajustes de accesibilidad. Puedes activar el servicio de Button Mapper y Panel de control automáticamente vía ADB local."</string>
     <string name="text_this_tv_s_settings_have_no_switch_for_th">"Los ajustes de este TV no tienen interruptor para este permiso. Quien configuró el TV puede activarlo una vez desde un ordenador en la misma red:\n\n"</string>
     <string name="text_this_will_disable_keep_alive_and_remove">"Esto desactivará Mantener activo y eliminará el Servicio de accesibilidad, Acceso a notificaciones, Rol de inicio predeterminado y permisos del launcher (localmente y vía ADB)."</string>
@@ -998,7 +838,6 @@
     <string name="text_tomorrow_short">"Mañana"</string>
     <string name="text_top_right_search_shortcut">"Acceso directo de búsqueda arriba a la derecha"</string>
     <string name="text_top_right_weather_shortcut">"Acceso directo de clima arriba a la derecha"</string>
-    <string name="text_top_shelf_6_column_app_grid_and_custom_w">"Estante superior, cuadrícula de 6 columnas y fondos personalizados"</string>
     <string name="text_top_shelf_content">"CONTENIDO DEL ESTANTE SUPERIOR"</string>
     <string name="text_trending">"Tendencias"</string>
     <string name="text_turn_off_custom_image">"Desactivar imagen personalizada"</string>
@@ -1009,23 +848,16 @@
     <string name="text_turn_on_folder_shuffle">"Activar carpeta aleatoria"</string>
     <string name="text_turn_on_off_adb">"Activar / Desactivar ADB"</string>
     <string name="text_turning_on_adb">"Activando ADB…"</string>
-    <string name="text_turning_on_adb_debugging_for_this_troubl">"Activando depuración ADB para este paso de solución de problemas…"</string>
     <string name="text_tv_input_source">"Entrada / Fuente del TV"</string>
     <string name="text_tv_speakers">"Altavoces del TV"</string>
     <string name="text_tvos_launcher_will_launch_immediately_on">"tvOS Launcher se iniciará inmediatamente al arrancar el sistema."</string>
-    <string name="text_tvos_launcher_works_best_as_the_home_scr">"tvOS Launcher funciona mejor como pantalla de inicio. Permite esto una vez; lo que este TV no admita se omitirá."</string>
     <string name="text_up">"Arriba"</string>
     <string name="text_up_next">"A continuación"</string>
-    <string name="text_update_download_failed">"Error al descargar la actualización."</string>
-    <string name="text_update_installed">"¡Actualización instalada!"</string>
-    <string name="text_update_signature_mismatch">"La firma de la actualización no coincide"</string>
-    <string name="text_update_signature_mismatch_cannot_update">"La firma de la actualización no coincide: no se puede actualizar directamente."</string>
     <string name="text_updated">"Actualizado "</string>
     <string name="text_usb_storage">"USB / Almacenamiento"</string>
     <string name="text_use_built_in_android_tv_shortcut">"Usar acceso directo integrado de Android TV"</string>
     <string name="text_use_folder_shuffle_background">"Usar fondo de carpeta aleatoria"</string>
     <string name="text_used_clean" formatted="false">"% usado  ·  Limpiar"</string>
-    <string name="text_uses_local_adb_to_grant_permissions_and">"Usa ADB local para conceder permisos y mantiene ADB abierto"</string>
     <string name="text_voice_input_isn_t_available_on_this_tv">"La entrada por voz no está disponible en este TV"</string>
     <string name="text_voice_needs_the_internet">"La función de voz requiere conexión a internet"</string>
     <string name="text_volume_button_fix_mode_28c643">"Modo de corrección de botones de volumen"</string>
@@ -1037,24 +869,15 @@
     <string name="text_volume_up_24">"Subir volumen (24)"</string>
     <string name="text_waiting_for_approval">"Esperando aprobación…"</string>
     <string name="text_wallpapers_in_folder_tap_to_enable_disab">"FONDOS EN LA CARPETA (PULSA PARA ACTIVAR / DESACTIVAR)"</string>
-    <string name="text_watching_now_ok_to_switch_or_rename">"Viendo ahora · OK para cambiar o renombrar"</string>
     <string name="text_weather_forecast_0d1601">"Pronóstico del clima"</string>
     <string name="text_weather_forecast_1f637b">"Pronóstico del clima"</string>
     <string name="text_weather_from">"Clima de"</string>
-    <string name="text_what_appears_at_the_top_of_home_behind_y">"Lo que aparece en la parte superior de Inicio, detrás de tus apps. Elige alguna, todas o ninguna."</string>
-    <string name="text_what_you_were_watching_mixed_into_the_ca">"Lo que estabas viendo, integrado en el carrusel"</string>
     <string name="text_white">"Blanco"</string>
-    <string name="text_who_s_watching">"¿Quién está viendo?"</string>
     <string name="text_wi_fi">"Wi-Fi"</string>
     <string name="text_wi_fi_name_location">"Nombre de Wi-Fi (Ubicación)"</string>
     <string name="text_wind">"Viento "</string>
     <string name="text_yellow">"Amarillo"</string>
     <string name="text_yellow_button">"Botón amarillo"</string>
-    <string name="text_you_can_also_configure_buttons_later_in">"También puedes configurar los botones más tarde en Ajustes"</string>
-    <string name="text_you_need_the_adb_mode_enabled_for_this_t">"Necesitas tener el modo ADB activado para este paso de solución de problemas. Siempre puedes cambiar el modo ADB en Ajustes más adelante.\n\n¿Deseas activar ADB ahora u omitir este paso?"</string>
-    <string name="text_your_home_screen">"Tu pantalla de inicio"</string>
-    <string name="text_your_name">"Tu nombre"</string>
-    <string name="text_your_name_and_an_avatar_each_profile_kee">"Tu nombre y un avatar. Cada perfil conserva sus propias apps, fondo y pantalla de inicio. Pueden tener uno hasta tres personas."</string>
     <string name="text_zoom">"Zoom"</string>
     <string name="text_zoom_in">"Acercar"</string>
     <string name="text_zoom_out">"Alejar"</string>
@@ -1136,37 +959,4 @@
     <string name="settings_notif_status_shown" formatted="false">"Visible"</string>
     <string name="settings_notif_reset_hidden" formatted="false">"Mostrar todas las apps de notificaciones"</string>
     <string name="settings_notif_reset_hidden_done" formatted="false">"Se restauraron todas las apps de notificaciones"</string>
-    <string name="applock_title" formatted="false">"Bloqueo de apps"</string>
-    <string name="applock_status_not_set" formatted="false">"PIN no establecido"</string>
-    <string name="applock_status_no_apps" formatted="false">"0 apps bloqueadas"</string>
-    <string name="applock_status_count" formatted="false">"%s bloqueada(s)"</string>
-    <string name="applock_pin_saved" formatted="false">"PIN de bloqueo guardado"</string>
-    <string name="applock_info" formatted="false">"Solicitar un PIN de 4 dígitos antes de abrir las apps seleccionadas en el lanzador."</string>
-    <string name="applock_security_section" formatted="false">"PIN de bloqueo de apps"</string>
-    <string name="applock_change_pin" formatted="false">"Cambiar PIN de bloqueo"</string>
-    <string name="applock_pin_changed" formatted="false">"PIN de bloqueo cambiado"</string>
-    <string name="applock_remove_pin" formatted="false">"Eliminar PIN de bloqueo"</string>
-    <string name="applock_remove_pin_confirm" formatted="false">"¿Eliminar el PIN de bloqueo y desbloquear todas las apps?"</string>
-    <string name="applock_pin_removed" formatted="false">"Bloqueo de apps desactivado"</string>
-    <string name="applock_manage_apps" formatted="false">"Gestionar apps bloqueadas"</string>
-    <string name="applock_status_locked" formatted="false">"Bloqueada"</string>
-    <string name="applock_status_unlocked" formatted="false">"Desbloqueada"</string>
-    <string name="applock_unlock_title" formatted="false">"Desbloquear %s"</string>
-    <string name="pin_enter_to_open_app" formatted="false">"Introduce el PIN de 4 dígitos de bloqueo"</string>
-    <string name="profile_unlock_title" formatted="false">"Desbloquear %s"</string>
-    <string name="pin_enter_to_switch_profile" formatted="false">"Introduce el PIN de 4 dígitos del perfil"</string>
-    <string name="pin_enter_new_sub" formatted="false">"Introduce un nuevo PIN de 4 dígitos"</string>
-    <string name="pin_confirm_new_sub" formatted="false">"Vuelve a introducir el PIN para confirmar"</string>
-    <string name="pin_enter_current_sub" formatted="false">"Introduce el PIN actual de 4 dígitos"</string>
-    <string name="pin_mismatch_error" formatted="false">"Los PIN no coinciden — inténtalo de nuevo"</string>
-    <string name="pin_wrong_error" formatted="false">"PIN incorrecto — inténtalo de nuevo"</string>
-    <string name="profile_pin_set" formatted="false">"Establecer PIN de perfil"</string>
-    <string name="profile_pin_set_title" formatted="false">"Establecer PIN para %s"</string>
-    <string name="profile_pin_change" formatted="false">"Cambiar PIN de perfil"</string>
-    <string name="profile_pin_remove" formatted="false">"Eliminar PIN de perfil"</string>
-    <string name="profile_pin_saved" formatted="false">"PIN de perfil guardado"</string>
-    <string name="profile_pin_removed" formatted="false">"PIN de perfil eliminado"</string>
-    <string name="setup_profile_pin_title" formatted="false">"Bloqueo con PIN de perfil"</string>
-    <string name="setup_profile_pin_set" formatted="false">"PIN de 4 dígitos configurado · Pulsa para cambiar o quitar"</string>
-    <string name="setup_profile_pin_optional" formatted="false">"Opcional · Protege el cambio de perfil con un PIN"</string>
 </resources>

@@ -335,14 +335,6 @@ public class MainActivity extends Activity {
             @Override public void onReceive(Context c, Intent i) {
                 AirPlayGuard.check(c, true);
                 LocalAdb.scheduleKeepAliveRepair(c, 1500L);
-                if (PinLock.needsBootUnlock(c)) return;
-                if (!Profiles.askOnWake(c) || Profiles.list(c).size() < 2) return;
-                if (resumed) {
-                    showProfilePicker(true);
-                } else {
-                    startActivity(new Intent(c, MainActivity.class).putExtra("pick_profile", true)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                }
             }
         };
         registerReceiver(wakeReceiver, new IntentFilter(Intent.ACTION_SCREEN_ON));
@@ -360,18 +352,6 @@ public class MainActivity extends Activity {
             I18n.setLang(this, lang);
             activeLang = I18n.getLang(this);
             recreate();
-            return;
-        }
-        if (PinLock.needsBootUnlock(this)) {
-            if (!PinLock.isShowing() && !bootLockActive) {
-                handler.post(this::enforceBootProfilePinIfNeeded);
-            }
-            return;
-        }
-        if (intent.getBooleanExtra("pick_profile", false)) {
-            closeMenu();
-            if (launchOverlay != null) finishLaunchReturn();
-            showProfilePicker(true);
             return;
         }
         // adb perf probe: --es perf weather|status|hero|dockglass|shadows hides one layer to measure its GPU cost.
@@ -563,7 +543,6 @@ public class MainActivity extends Activity {
             }
         }
         if (launchOverlay != null) finishLaunchReturn();
-        handler.post(this::enforceBootProfilePinIfNeeded);
         // Screensaver & Caffeine Mode: keep screen on when Caffeine Mode is enabled or screensaver is disallowed.
         PowerService.syncCaffeine(this);
         if (PowerService.isCaffeineEnabled(this) || !getSharedPreferences("screensaver", MODE_PRIVATE).getBoolean("allow", true)) {
@@ -976,7 +955,6 @@ public class MainActivity extends Activity {
                     .setDuration(180).setInterpolator(LIFT).start();
             if (has) onClassicNonAppFocused();
         });
-        avatar.setOnClickListener(v -> showProfilePicker(false));
 
         // Room around the buttons for their focus growth (1.12x / 1.18x) so nothing is clipped;
         // the margins shrink by the same amount, so the row sits exactly where it did.
@@ -4118,10 +4096,6 @@ public class MainActivity extends Activity {
         if (AllAppsOverlay.isShowing()) {
             return AllAppsOverlay.handleActivityKeyEvent(ev) || super.dispatchKeyEvent(ev);
         }
-        if (pickerLayer == null && menuLayer == null && PinLock.needsBootUnlock(this)) {
-            enforceBootProfilePinIfNeeded();
-            return true;
-        }
         if (pickerLayer == null && menuLayer == null && moveIndex < 0 && keyboardSearch(ev)) return true;
         if (pickerLayer == null && menuLayer == null && moveIndex < 0 && holdBackSearch(ev)) return true;
         if (ev.getKeyCode() == KeyEvent.KEYCODE_SEARCH && pickerLayer == null && menuLayer == null && moveIndex < 0) {
@@ -4137,7 +4111,7 @@ public class MainActivity extends Activity {
             int pk = ev.getKeyCode();
             boolean pd = ev.getAction() == KeyEvent.ACTION_DOWN;
             if (pk == KeyEvent.KEYCODE_BACK) {
-                if (!pd && !bootLockActive) closeProfilePicker();
+                if (!pd) closeOverlayLayer();
                 return true;
             }
             if (pk == KeyEvent.KEYCODE_MENU || pk == KeyEvent.KEYCODE_DEL || pk == KeyEvent.KEYCODE_FORWARD_DEL) {
@@ -4146,7 +4120,6 @@ public class MainActivity extends Activity {
                             && activeNotificationsPanel.handleMenuOrDeleteKey(getCurrentFocus(), pk)) {
                         return true;
                     }
-                    if (pk == KeyEvent.KEYCODE_MENU && !bootLockActive) profileMenu(getCurrentFocus());
                 }
                 return true;
             }
@@ -4828,7 +4801,7 @@ public class MainActivity extends Activity {
                 glassSource,
                 cells,
                 () -> {
-                    closeProfilePicker();
+                    closeOverlayLayer();
                     ControlPanelOverlay.openInputs(this, () -> showInputs(popoverReturn != null ? popoverReturn : ccButton));
                 },
                 () -> {
@@ -4856,7 +4829,7 @@ public class MainActivity extends Activity {
                     }
                 },
                 () -> {
-                    closeProfilePicker();
+                    closeOverlayLayer();
                     showSearch(null);
                 });
 
@@ -5096,7 +5069,7 @@ public class MainActivity extends Activity {
                     apps.size(), apps.size(), freed));
         };
         if (PowerService.instance != null) {
-            closeProfilePicker();
+            closeOverlayLayer();
             PowerService.forceStop(this, apps, () -> handler.postDelayed(done, 600));
         } else {
             handler.postDelayed(done, 800);
@@ -5209,7 +5182,7 @@ public class MainActivity extends Activity {
             int x = (i % 2) * (col + gap), y = top + (i / 2) * (cap + gap);
             cells.add(ccTile(panel, x, y, col, cap, Inputs.glyph(in), in.label,
                     in.disconnected ? () -> I18n.resourceString(this, R.string.text_not_connected_ebd8d2) : null, false, v -> {
-                        closeProfilePicker();
+                        closeOverlayLayer();
                         if (!Inputs.open(this, in)) toast(I18n.resourceString(this, R.string.message_cannot_switch_input, in.label));
                     }));
         }
@@ -5515,7 +5488,7 @@ public class MainActivity extends Activity {
      */
     void enterAmbientShowcase() {
         ControlPanelOverlay.dismiss();
-        closeProfilePicker();
+        closeOverlayLayer();
         closeMenu();
         if (sceneHome != null && sceneHome.isSheetOpen()) sceneHome.closeSheet();
         if (idle) exitIdle();
@@ -5861,138 +5834,6 @@ public class MainActivity extends Activity {
             layer.addView(v, match());
         }
     }
-
-    void enforceBootProfilePinIfNeeded() {
-        if (!resumed || isFinishing() || isDestroyed()) return;
-        if (!PinLock.needsBootUnlock(this)) {
-            bootLockActive = false;
-            return;
-        }
-        if (PinLock.isShowing() || bootLockActive) return;
-        final Profiles.Profile cur = Profiles.current(this);
-        if (cur == null || !PinLock.hasProfilePin(this, cur.id)) return;
-        final boolean multi = Profiles.list(this).size() > 1;
-        String name = I18n.profileName(this, cur.name);
-        String title = I18n.resourceString(this, R.string.profile_unlock_title, name);
-        String sub = I18n.resourceString(this, R.string.pin_enter_to_switch_profile);
-        PinLock.promptVerifyPin(
-                this,
-                title,
-                sub,
-                multi,
-                pin -> PinLock.verifyProfilePin(this, cur.id, pin),
-                () -> {
-                    bootLockActive = false;
-                    PinLock.markBootUnlocked(this);
-                },
-                multi ? () -> {
-                    bootLockActive = true;
-                    showProfilePicker(true);
-                } : null);
-    }
-
-    /**
-     * Full-screen profile switcher (Apple TV "Who's Watching?"): the Home Screen blurred and dimmed
-     * behind, a centred title and a centred row of large avatars with a green check on the current
-     * one, plus Add User.
-     */
-    void showProfilePicker(boolean onWake) {
-        dropPicker();
-        popoverReturn = onWake ? null : (Scenes.isScenesLook(this) && sceneHome != null ? sceneHome.whoBar : avatarView);
-        stopSway(null);
-        FrameLayout layer = new FrameLayout(this);
-        layer.setClickable(true);
-        layer.setFocusable(false);
-        layer.setClipChildren(false);
-        addBlurredBackdrop(layer, 0xB3000000);
-
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setGravity(Gravity.CENTER_HORIZONTAL);
-        col.setClipChildren(false);
-        col.setClipToPadding(false);
-        TextView title = text(30, Ui.font(this, "display"), 1f);
-        title.setText(onWake
-                ? I18n.resourceString(this, R.string.text_who_s_watching)
-                : I18n.resourceString(this, R.string.text_switch_profile));
-        title.setLetterSpacing(-0.02f);
-        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tlp.bottomMargin = dp(34);
-        col.addView(title, tlp);
-
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER);
-        row.setClipChildren(false);
-        row.setClipToPadding(false);
-        profileAvatarSize = dp(120);
-        List<Profiles.Profile> ps = Profiles.list(this);
-        String cur = Profiles.current(this).id;
-        List<View> cells = new ArrayList<>();
-        for (Profiles.Profile p : ps) {
-            boolean locked = PinLock.hasProfilePin(this, p.id);
-            String label = (locked ? "\uD83D\uDD12 " : "") + I18n.profileName(this, p.name);
-            View cell = profileCell(Profiles.avatar(this, p, profileAvatarSize), label, false, p.id.equals(cur));
-            cell.setTag(p.id);
-            final boolean requirePin = bootLockActive;
-            cell.setOnClickListener(v -> PinLock.guardProfileSwitch(this, p, requirePin, () -> {
-                bootLockActive = false;
-                PinLock.markBootUnlocked(this);
-                switchProfile(p.id);
-                popoverReturn = null;
-                closeProfilePicker();
-            }));
-            // Long-press OK (like the Menu key): Change Emoji, Rename, Change Colour, Delete.
-            cell.setOnLongClickListener(v -> {
-                if (!bootLockActive) profileMenu(v);
-                return true;
-            });
-            cells.add(cell);
-        }
-        if (Profiles.canAdd(this) && !bootLockActive) {
-            View add = profileCell(null, I18n.resourceString(this, R.string.text_add_user), true, false);
-            add.setOnClickListener(v -> askName(I18n.resourceString(this, R.string.text_new_profile), "", name -> {
-                if (Profiles.add(this, name) != null) {
-                    refreshAvatar();
-                    showProfilePicker(false);
-                }
-            }));
-            cells.add(add);
-        }
-        // Each cell is as wide as its circle grown on focus plus room for the name, so they never overlap.
-        for (View c : cells) {
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(profileAvatarSize + dp(44), ViewGroup.LayoutParams.WRAP_CONTENT);
-            clp.leftMargin = clp.rightMargin = dp(10);
-            row.addView(c, clp);
-        }
-        profileAvatarSize = 0;
-        col.addView(row);
-        pickerCells = cells;
-        layer.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
-
-        root.addView(layer, match());
-        pickerLayer = layer;
-        blockUnderPicker(layer);
-        View oldFocus = getCurrentFocus();
-        if (oldFocus != null && !isDescendantOf(oldFocus, layer)) oldFocus.clearFocus();
-        layer.setAlpha(0f);
-        col.setScaleX(0.96f);
-        col.setScaleY(0.96f);
-        layer.animate().alpha(1f).setDuration(onWake ? 380 : 260).withEndAction(() -> hideUnderOverlay(layer)).start();
-        col.animate().scaleX(1f).scaleY(1f).setDuration(onWake ? 420 : 300).setInterpolator(EASE).start();
-        View focus = cells.isEmpty() ? null : cells.get(0);
-        for (View c : cells) if (cur.equals(c.getTag())) focus = c;
-        if (focus != null) {
-            focus.requestFocus();
-            // Rebuilt from a dialog (Add User / Rename): take focus once the dialog has gone.
-            View f = focus;
-            handler.postDelayed(() -> {
-                if (pickerLayer == layer && !pickerCells.contains(getCurrentFocus())) f.requestFocus();
-            }, 350);
-        }
-    }
-
     // ---------------------------------------------------------------- Search
 
     /** Opens search over the blurred Home Screen; q (adb hook, voice) starts with that text. */
@@ -6184,46 +6025,26 @@ public class MainActivity extends Activity {
     }
 
     /** Removes whichever overlay is open (stopping search's work if it was search). */
-    void dropPicker() {
+    /** Closes the overlay layer (search, control center, notifications, weather) with a fade. */
+    void closeOverlayLayer() {
         detachNotificationsPanel();
-        controlCenterOpen = false;
         restoreUnderOverlay();
         pickerCells.clear();
         if (pickerLayer == null) return;
-        FrameLayout old = pickerLayer;
+        FrameLayout l = pickerLayer;
         pickerLayer = null;
-        if (search != null && old == search.layer) releaseSearch();
-        root.removeView(old);
-        releaseOverlayTreeResources(old);
+        l.animate().alpha(0f).setDuration(220).withEndAction(() -> {
+            root.removeView(l);
+            releaseOverlayTreeResources(l);
+        }).start();
+        weatherOpen = false;
+        controlCenterOpen = false;
+        weatherCard.animate().alpha(weatherAlpha()).setDuration(220).start();
+        if (popoverReturn != null && popoverReturn.isAttachedToWindow()) popoverReturn.requestFocus();
+        else goTop();
+        popoverReturn = null;
     }
 
-    @Override
-    protected void onActivityResult(int req, int res, Intent data) {
-        super.onActivityResult(req, res, data);
-        if (CustomMedia.onActivityResult(req, res, data)) return;
-        if (req == SearchPanel.REQ_VOICE && res == RESULT_OK && search != null) search.onVoice(data);
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int req, String[] perms, int[] results) {
-        super.onRequestPermissionsResult(req, perms, results);
-        if (req == SearchPanel.REQ_MIC && search != null) {
-            search.onMicPermission(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
-        } else if (req == 901) {
-            if (sceneHome != null && Scenes.isScenesLook(this)) {
-                sceneHome.refreshKeepWatching();
-            } else {
-                loadHero();
-            }
-        }
-    }
-
-    boolean statusFocused() {
-        View f = getCurrentFocus();
-        return f != null && (f == ccButton || f == avatarView || f == refreshButton || f == searchButton || f == classicWeatherButton);
-    }
-
-    /** Directional focus inside a popover: nearest cell whose centre lies in that direction. */
     boolean pickerMove(int keyCode) {
         View cur = getCurrentFocus();
         if (!pickerCells.contains(cur)) {
@@ -6268,70 +6089,43 @@ public class MainActivity extends Activity {
         return true;
     }
 
-    /** Avatar (or glass +) with the name below; the current profile gets a green check. */
-    View profileCell(Bitmap avatar, String name, boolean isAdd, boolean current) {
-        int big = profileAvatarSize;
-        LinearLayout cell = new LinearLayout(this);
-        cell.setOrientation(LinearLayout.VERTICAL);
-        cell.setGravity(Gravity.CENTER_HORIZONTAL);
-        cell.setFocusable(true);
-        cell.setFocusableInTouchMode(true);
-        cell.setClickable(true);
-        cell.setClipChildren(false);
-        int size = big > 0 ? big : dp(80);
-        FrameLayout picBox = new FrameLayout(this);
-        picBox.setClipChildren(false);
-        View pic;
-        if (isAdd) {
-            TextView plus = text(34, Ui.font(this, "regular"), 0.9f);
-            plus.setText("+");
-            plus.setGravity(Gravity.CENTER);
-            plus.setShadowLayer(0, 0, 0, 0);
-            LiquidGlass g = new LiquidGlass(size / 2f, 0x1AFFFFFF, glassSource, screenW, screenH, unit).adaptive();
-            g.lens = dp(7);
-            plus.setBackground(g);
-            pic = plus;
-        } else {
-            ImageView iv = new ImageView(this);
-            iv.setImageBitmap(avatar);
-            pic = iv;
-            pic.setOutlineProvider(new ViewOutlineProvider() {
-                @Override public void getOutline(View v, Outline o) {
-                    o.setOval(0, 0, v.getWidth(), v.getHeight());
-                }
-            });
-            pic.setElevation(dp(3));
+    void dropPicker() {
+        detachNotificationsPanel();
+        controlCenterOpen = false;
+        restoreUnderOverlay();
+        pickerCells.clear();
+        if (pickerLayer == null) return;
+        FrameLayout old = pickerLayer;
+        pickerLayer = null;
+        if (search != null && old == search.layer) releaseSearch();
+        root.removeView(old);
+        releaseOverlayTreeResources(old);
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (CustomMedia.onActivityResult(req, res, data)) return;
+        if (req == SearchPanel.REQ_VOICE && res == RESULT_OK && search != null) search.onVoice(data);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] results) {
+        super.onRequestPermissionsResult(req, perms, results);
+        if (req == SearchPanel.REQ_MIC && search != null) {
+            search.onMicPermission(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED);
+        } else if (req == 901) {
+            if (sceneHome != null && Scenes.isScenesLook(this)) {
+                sceneHome.refreshKeepWatching();
+            } else {
+                loadHero();
+            }
         }
-        picBox.addView(pic, new FrameLayout.LayoutParams(size, size));
-        if (current) {
-            int cs = dp(22);
-            ImageView check = new ImageView(this);
-            check.setImageBitmap(checkBadge(cs));
-            check.setElevation(dp(5));
-            FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(cs, cs, Gravity.TOP | Gravity.END);
-            clp.topMargin = -dp(2);
-            clp.rightMargin = -dp(2);
-            picBox.addView(check, clp);
-        }
-        cell.addView(picBox, new LinearLayout.LayoutParams(size, size));
-        TextView label = text(big > 0 ? 15 : 12.5f, Ui.font(this, big > 0 ? "medium" : "regular"), 0.7f);
-        label.setText(name);
-        label.setGravity(Gravity.CENTER);
-        label.setSingleLine(true);
-        label.setEllipsize(TextUtils.TruncateAt.END);
-        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(size + dp(16), ViewGroup.LayoutParams.WRAP_CONTENT);
-        llp.topMargin = dp(8);
-        cell.addView(label, llp);
-        cell.setOnFocusChangeListener((v, has) -> {
-            picBox.animate().scaleX(has ? 1.12f : 1f).scaleY(has ? 1.12f : 1f).translationZ(has ? dp(12) : 0)
-                    .setDuration(220).setInterpolator(LIFT).start();
-            label.animate().alpha(has ? 1f : 0.7f).translationY(has ? dp(5) : 0).setDuration(200).start();
-        });
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.leftMargin = dp(8);
-        lp.rightMargin = dp(8);
-        cell.setLayoutParams(lp);
-        return cell;
+    }
+
+    boolean statusFocused() {
+        View f = getCurrentFocus();
+        return f != null && (f == ccButton || f == avatarView || f == refreshButton || f == searchButton || f == classicWeatherButton);
     }
 
     /** Green circle with a white check (current profile). */
@@ -6355,140 +6149,6 @@ public class MainActivity extends Activity {
     }
 
     View popoverReturn;
-
-    void closeProfilePicker() {
-        detachNotificationsPanel();
-        restoreUnderOverlay();
-        pickerCells.clear();
-        if (pickerLayer == null) return;
-        FrameLayout l = pickerLayer;
-        pickerLayer = null;
-        l.animate().alpha(0f).setDuration(220).withEndAction(() -> {
-            root.removeView(l);
-            releaseOverlayTreeResources(l);
-        }).start();
-        weatherOpen = false;
-        controlCenterOpen = false;
-        weatherCard.animate().alpha(weatherAlpha()).setDuration(220).start();
-        if (popoverReturn != null && popoverReturn.isAttachedToWindow()) popoverReturn.requestFocus();
-        else goTop();
-        popoverReturn = null;
-    }
-
-    /** Menu on a profile: Rename, Change Colour, Delete. */
-    void profileMenu(View cell) {
-        if (cell == null || !(cell.getTag() instanceof String)) return;
-        String id = (String) cell.getTag();
-        Profiles.Profile p = null;
-        for (Profiles.Profile x : Profiles.list(this)) if (x.id.equals(id)) p = x;
-        if (p == null) return;
-        Profiles.Profile prof = p;
-        List<String> l = new ArrayList<>();
-        List<Runnable> act = new ArrayList<>();
-        l.add(I18n.resourceString(this, R.string.text_rename_f9a6a6));
-        act.add(() -> askName(I18n.resourceString(this, R.string.text_rename_profile), prof.name, name -> {
-            prof.name = name;
-            Profiles.update(this, prof);
-            refreshAvatar();
-            showProfilePicker(false);
-        }));
-        l.add(I18n.resourceString(this, R.string.text_change_emoji));
-        act.add(() -> {
-            List<String> free = Profiles.freeEmojis(this, prof.id);
-            String[] items = new String[free.size()];
-            int cur = -1;
-            for (int i = 0; i < free.size(); i++) {
-                items[i] = free.get(i) + "   " + Profiles.emojiName(this, free.get(i));
-                if (free.get(i).equals(prof.emoji)) cur = i;
-            }
-            new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle(I18n.resourceString(this, R.string.text_emoji))
-                    .setSingleChoiceItems(items, cur, (d, w) -> {
-                        prof.emoji = free.get(w);
-                        Profiles.update(this, prof);
-                        refreshAvatar();
-                        d.dismiss();
-                        showProfilePicker(false);
-                    }).show();
-        });
-        l.add(I18n.resourceString(this, R.string.text_change_colour));
-        act.add(() -> new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(I18n.resourceString(this, R.string.text_colour))
-                .setSingleChoiceItems(Profiles.colorNames(this), prof.color, (d, w) -> {
-                    prof.color = w;
-                    Profiles.update(this, prof);
-                    refreshAvatar();
-                    d.dismiss();
-                    showProfilePicker(false);
-                }).show());
-        if (!PinLock.hasProfilePin(this, prof.id)) {
-            l.add(I18n.resourceString(this, R.string.profile_pin_set));
-            act.add(() -> PinLock.promptSetPin(
-                    this,
-                    I18n.resourceString(this, R.string.profile_pin_set_title, I18n.profileName(this, prof.name)),
-                    pin -> {
-                        PinLock.setProfilePin(this, prof.id, pin);
-                        toast(I18n.resourceString(this, R.string.profile_pin_saved));
-                        showProfilePicker(false);
-                    }));
-        } else {
-            l.add(I18n.resourceString(this, R.string.profile_pin_change));
-            act.add(() -> PinLock.promptVerifyPin(
-                    this,
-                    I18n.profileName(this, prof.name),
-                    I18n.resourceString(this, R.string.pin_enter_current_sub),
-                    pin -> PinLock.verifyProfilePin(this, prof.id, pin),
-                    () -> PinLock.promptSetPin(
-                            this,
-                            I18n.resourceString(this, R.string.profile_pin_change),
-                            newPin -> {
-                                PinLock.setProfilePin(this, prof.id, newPin);
-                                toast(I18n.resourceString(this, R.string.profile_pin_saved));
-                                showProfilePicker(false);
-                            })));
-            l.add(I18n.resourceString(this, R.string.profile_pin_remove));
-            act.add(() -> PinLock.promptVerifyPin(
-                    this,
-                    I18n.profileName(this, prof.name),
-                    I18n.resourceString(this, R.string.pin_enter_current_sub),
-                    pin -> PinLock.verifyProfilePin(this, prof.id, pin),
-                    () -> {
-                        PinLock.clearProfilePin(this, prof.id);
-                        toast(I18n.resourceString(this, R.string.profile_pin_removed));
-                        showProfilePicker(false);
-                    }));
-        }
-        int del = -1;
-        if (Profiles.list(this).size() > 1) {
-            del = l.size();
-            l.add(I18n.resourceString(this, R.string.text_delete));
-            act.add(() -> {
-                Runnable showDeleteConfirm = () -> new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                        .setTitle(I18n.resourceString(this, R.string.message_delete_profile, prof.name))
-                        .setMessage(I18n.resourceString(this, R.string.text_its_layout_and_continue_watching_list_wi))
-                        .setPositiveButton(I18n.resourceString(this, R.string.text_delete), (d, w) -> {
-                            boolean wasCurrent = Profiles.current(this).id.equals(prof.id);
-                            Profiles.delete(this, prof.id);
-                            if (wasCurrent) switchProfile(Profiles.current(this).id);
-                            else refreshAvatar();
-                            showProfilePicker(false);
-                        })
-                        .setNegativeButton(I18n.resourceString(this, R.string.text_cancel), null).show();
-                if (PinLock.hasProfilePin(this, prof.id)) {
-                    PinLock.promptVerifyPin(
-                            this,
-                            I18n.profileName(this, prof.name),
-                            I18n.resourceString(this, R.string.pin_enter_current_sub),
-                            pin -> PinLock.verifyProfilePin(this, prof.id, pin),
-                            showDeleteConfirm);
-                } else {
-                    showDeleteConfirm.run();
-                }
-            });
-        }
-        showMenu(cell, I18n.profileName(this, prof.name), l, act, del);
-    }
-
     interface NameResult {
         void ok(String name);
     }
@@ -6522,54 +6182,6 @@ public class MainActivity extends Activity {
             avatarView.setVisibility(multi ? View.VISIBLE : View.GONE);
         }
         if (sceneHome != null) sceneHome.refreshWhoBar();
-    }
-
-    /** Switch to a profile: its layout, background, top-shelf tab and Continue Watching. */
-    void switchProfile(String id) {
-        if (id.equals(Profiles.current(this).id) && prefs != null) {
-            refreshAvatar();
-            return;
-        }
-        Profiles.setCurrent(this, id);
-        prefs = Profiles.homePrefs(this);
-        refreshAvatar();
-        folderMode = false;
-        moveIndex = -1;
-        String mode = prefs.getString("shelf_mode", "suggest");
-        shelfMode = mode;
-        styleTabs();
-        heroItems = new ArrayList<>();
-        heroIndex = 0;
-        heroVersion = -1;
-        heroFront.setImageDrawable(null);
-        heroBack.setImageDrawable(null);
-
-        boolean scenesMode = Scenes.isScenesLook(this) && sceneHome != null;
-        if (scenesMode) {
-            loadApps();
-            shelfEntry = null;
-            if (glassBg == null || glassBg.isRecycled()) {
-                Bitmap curSceneBg = sceneHome.sceneView.getCurrentBgBitmap();
-                if (curSceneBg != null && !curSceneBg.isRecycled()) {
-                    glassBg = Ui.glassBackdrop(curSceneBg, 192, 108);
-                }
-            }
-            sceneHome.refreshWhoBar();
-            sceneHome.refreshKeepWatching();
-            sceneHome.rebuildDock();
-            LiquidGlass.clearBakedCaches();
-            invalidateGlass();
-            sceneHome.focusDock(0);
-        } else {
-            wallStyle = prefs.getString("wallpaper", "aurora");
-            setWallpaper(wallStyle);
-            setHeroShown(false);
-            loadApps();
-            buildGrid();
-            shelfEntry = null;
-            focusIndex(0);
-            loadHero();
-        }
     }
 
     // ---------------------------------------------------------------- tvOS context menu
