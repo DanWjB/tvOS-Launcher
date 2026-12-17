@@ -9,6 +9,7 @@ simplified and reworked to look and behave more like Apple's tvOS home screen.
 - Presentation mode and its on-TV web admin server are removed.
 - The home-screen widget dashboard (news, prayer times, cinema, notes, Bible verse, etc.) is removed.
   `HomeDashboard.java` is a no-op stub kept only so the home screens compile.
+- The Updates settings page is hidden, and about 12,000 unused string entries (from removed features) are pruned from the language files.
 - Releases are signed with this fork's own key, so they do not update over upstream builds.
 
 - CleanYourTv (the on-TV debloater that downloads and runs a third-party archive, and can disable your stock launcher) is removed. The Home button is handled by the Accessibility Home-button fix instead.

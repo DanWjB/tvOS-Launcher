@@ -83,7 +83,6 @@ public class SettingsActivity extends Activity {
         {QUICK, "bolt"},
         {LANGUAGE, "globe"},
         {ADVANCED, "shield"},
-        {UPDATES, "update"},
         {ABOUT, "info"}
     };
 
@@ -2375,7 +2374,7 @@ public class SettingsActivity extends Activity {
     private void showUninstallLauncherFlow() {
         dialog(I18n.resourceString(SettingsActivity.this, R.string.text_uninstall_tvos_launcher))
                 .setMessage(I18n.resourceString(this, R.string.uninstall_restore_permissions_explanation))
-                .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_skip_restore_continue), (d, w) -> revokeAndRedirectToUninstall())
+                .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_continue), (d, w) -> revokeAndRedirectToUninstall())
                 .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
                 .show();
     }
