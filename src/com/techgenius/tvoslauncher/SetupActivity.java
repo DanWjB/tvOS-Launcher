@@ -121,7 +121,6 @@ public class SetupActivity extends Activity {
         steps.add(this::profile);
         steps.add(this::look);
         steps.add(this::weather);
-        steps.add(this::presentation);
         steps.add(this::homeAndPermissions);
         steps.add(this::defaultHomeSetup);
         steps.add(this::buttonMapperSetup);
@@ -151,7 +150,7 @@ public class SetupActivity extends Activity {
         int target = intent.getIntExtra("step", savedStep);
         if (target != index || (lang != null && !lang.isEmpty())) {
             show(target, 0);
-        } else if (index == 5 || index == 6 || index == 7) {
+        } else if (index == 4 || index == 5 || index == 6) {
             show(index, 0);
         }
     }
@@ -191,9 +190,9 @@ public class SetupActivity extends Activity {
             show(2, -1);
             return;
         }
-        if (index == 5 && permMode != 0) {
+        if (index == 4 && permMode != 0) {
             permMode = 0;
-            show(5, -1);
+            show(4, -1);
             return;
         }
         if (index > 0) show(index - 1, -1);
@@ -202,7 +201,7 @@ public class SetupActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int code, String[] p, int[] r) {
-        if (index == 5 || index == 6) show(index, 0);  // refresh the ticks
+        if (index == 4 || index == 5) show(index, 0);  // refresh the ticks
     }
 
     @Override
@@ -210,7 +209,7 @@ public class SetupActivity extends Activity {
         super.onResume();
         sIsForeground = true;
         AdbWifi.dismissPairingOverlayIfReturned();
-        if (index == 5 || index == 6 || index == 7) show(index, 0);
+        if (index == 4 || index == 5 || index == 6) show(index, 0);
     }
 
     @Override
@@ -848,52 +847,11 @@ public class SetupActivity extends Activity {
                 .show();
     }
 
-    /** Presentation is for the whole TV: switch it on and choose its options here, once. */
-    void presentation() {
-        ImageView icon = new ImageView(this);
-        icon.setImageBitmap(com.techgenius.tvoslauncher.present.PresentIcon.banner(u(90) * 2, u(54) * 2));
-        icon.setClipToOutline(true);
-        GradientDrawable shape = new GradientDrawable();
-        shape.setCornerRadius(u(9));
-        icon.setBackground(shape);
-        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(u(90), u(54));
-        ilp.bottomMargin = u(10);
-        page.addView(icon, ilp);
-        title(I18n.resourceString(SetupActivity.this, R.string.text_presentation));
-        subtitle(I18n.resourceString(SetupActivity.this, R.string.text_images_videos_and_webpages_sent_from_any));
-        boolean on = com.techgenius.tvoslauncher.present.Presenter.enabled(this);
-        LinearLayout l = list();
-        option(l, I18n.resourceString(SetupActivity.this, R.string.text_use_presentation),
-                on ? I18n.resourceString(SetupActivity.this, R.string.text_adds_a_presentation_card_to_home) : I18n.resourceString(SetupActivity.this, R.string.status_off), on, () -> {
-            com.techgenius.tvoslauncher.present.Presenter.set(this, com.techgenius.tvoslauncher.present.Presenter.KEY_ENABLED, !on);
-            show(index, 0);
-            focusRow(0);
-        });
-        if (on) {
-            boolean boot = com.techgenius.tvoslauncher.present.Presenter.startOnBoot(this),
-                    awake = com.techgenius.tvoslauncher.present.Presenter.keepAwake(this);
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_start_with_the_tv),
-                    I18n.resourceString(SetupActivity.this, R.string.text_play_as_soon_as_the_tv_turns_on_signage), boot, () -> {
-                com.techgenius.tvoslauncher.present.Presenter.set(this, com.techgenius.tvoslauncher.present.Presenter.KEY_BOOT, !boot);
-                show(index, 0);
-                focusRow(1);
-            });
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_keep_screen_awake),
-                    I18n.resourceString(SetupActivity.this, R.string.text_no_screensaver_or_sleep_while_presenting), awake, () -> {
-                com.techgenius.tvoslauncher.present.Presenter.set(this, com.techgenius.tvoslauncher.present.Presenter.KEY_AWAKE, !awake);
-                show(index, 0);
-                focusRow(2);
-            });
-        }
-        option(l, I18n.resourceString(SetupActivity.this, R.string.text_continue), null, false, this::next);
-        dots();
-    }
-
     boolean askedLocation;
     int permMode = 0; // 0 = Choose Usage Mode (3 modes), 1 = Easy ADB Directions, 2 = Manual Setup
 
     void openDefaultHomeSubMenu() {
-        show(6, 1);
+        show(5, 1);
     }
 
     void homeAndPermissions() {
@@ -922,7 +880,7 @@ public class SetupActivity extends Activity {
                         false,
                         () -> {
                             LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_WIFI);
-                            AdbWifi.showPairingDialog(this, () -> show(5, 0));
+                            AdbWifi.showPairingDialog(this, () -> show(4, 0));
                         });
             }
             option(l, I18n.resourceString(SetupActivity.this, R.string.text_mode_manual_setup_without_adb),
@@ -930,7 +888,7 @@ public class SetupActivity extends Activity {
                     false,
                     () -> {
                         permMode = 2;
-                        show(5, 1);
+                        show(4, 1);
                     });
             option(l, I18n.resourceString(SetupActivity.this, R.string.text_continue), null, false, this::next);
             dots();
@@ -970,7 +928,7 @@ public class SetupActivity extends Activity {
                     false,
                     () -> {
                         permMode = 0;
-                        show(5, -1);
+                        show(4, -1);
                     });
             dots();
             return;
@@ -1012,7 +970,7 @@ public class SetupActivity extends Activity {
                 });
         option(l, I18n.resourceString(SetupActivity.this, R.string.text_back_to_usage_mode_selection), null, false, () -> {
             permMode = 0;
-            show(5, -1);
+            show(4, -1);
         });
         option(l, I18n.resourceString(SetupActivity.this, R.string.text_continue), null, false, this::next);
         dots();
@@ -1150,7 +1108,7 @@ public class SetupActivity extends Activity {
     private void proceedToEasyAdbOrDirections() {
         if (!LocalAdb.isAdbSettingEnabled(this)) {
             permMode = 1;
-            show(5, 1);
+            show(4, 1);
         } else {
             runEasyAdbGrant();
         }
@@ -1189,14 +1147,14 @@ public class SetupActivity extends Activity {
                 }
             } else {
                 permMode = 1;
-                show(5, 0);
+                show(4, 0);
                 new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                         .setTitle(I18n.resourceString(SetupActivity.this, R.string.text_adb_debugging_needed))
                         .setMessage(I18n.resourceString(SetupActivity.this, R.string.text_could_not_connect_to_local_adb_on_port_5_1f7e75))
                         .setPositiveButton(I18n.resourceString(SetupActivity.this, R.string.text_ok), null)
                         .setNeutralButton(I18n.resourceString(SetupActivity.this, R.string.text_manual_setup), (d, w) -> {
                             permMode = 2;
-                            show(5, 1);
+                            show(4, 1);
                         })
                         .show();
             }

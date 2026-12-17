@@ -71,7 +71,11 @@ public final class AppUpdater {
         return c.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     }
 
+    /** Fork policy: never contact or install from upstream's releases. */
+    private static final boolean UPDATES_DISABLED = true;
+
     public static boolean isAutoUpdateEnabled(Context c) {
+        if (UPDATES_DISABLED) return false;
         return prefs(c).getBoolean(KEY_AUTO_UPDATE, true);
     }
 
@@ -152,6 +156,10 @@ public final class AppUpdater {
      */
     public static void checkForUpdates(Context c, CheckCallback cb) {
         if (c == null) return;
+        if (UPDATES_DISABLED) {
+            if (cb != null) cb.onResult(false, null, null, false, "Updates are disabled in this fork");
+            return;
+        }
         final Context appCtx = c.getApplicationContext();
         checking = true;
         new Thread(() -> {

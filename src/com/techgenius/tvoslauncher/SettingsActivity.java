@@ -1443,16 +1443,6 @@ public class SettingsActivity extends Activity {
                 it.icon = new BitmapDrawable(getResources(), Glyphs.get("input", u(22), Color.WHITE));
                 out.add(it);
             }
-            if (hidden.contains(MainActivity.PRESENT_KEY)) {
-                HiddenAppItem it = new HiddenAppItem();
-                it.key = MainActivity.PRESENT_KEY;
-                it.pkg = getPackageName();
-                it.label = MainActivity.getCustomAppName(this, it.key, null, I18n.resourceString(SettingsActivity.this, R.string.text_presentation));
-                it.icon = new BitmapDrawable(getResources(), Glyphs.get("present", u(22), Color.WHITE));
-                it.launch = new Intent(this, com.techgenius.tvoslauncher.present.PresentationActivity.class)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                out.add(it);
-            }
             Collections.sort(out, (a, b) -> a.label.compareToIgnoreCase(b.label));
         } catch (Throwable ignored) {
         }
@@ -1847,18 +1837,6 @@ public class SettingsActivity extends Activity {
                 () -> Clicks.enabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
                 () -> Clicks.setEnabled(this, !Clicks.enabled(this)));
 
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_presentation_system));
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_presentation_mode),
-                () -> com.techgenius.tvoslauncher.present.Presenter.enabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
-                () -> {
-                    boolean on = !com.techgenius.tvoslauncher.present.Presenter.enabled(this);
-                    com.techgenius.tvoslauncher.present.Presenter.set(this, com.techgenius.tvoslauncher.present.Presenter.KEY_ENABLED, on);
-                });
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_presentation_address_qr_code),
-                () -> com.techgenius.tvoslauncher.present.Presenter.enabled(this)
-                        ? com.techgenius.tvoslauncher.present.Presenter.address().replace("http://", "")
-                        : I18n.resourceString(SettingsActivity.this, R.string.text_turn_on_first),
-                this::showPresentInfo);
         row(I18n.resourceString(SettingsActivity.this, R.string.text_run_first_time_setup_again),
                 () -> chev(),
                 () -> {
@@ -6578,35 +6556,5 @@ public class SettingsActivity extends Activity {
             focusFirstRow();
             showStatusMsg(I18n.resourceString(this, R.string.message_location_set, picked.name));
         }).setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null).show();
-    }
-
-    void showPresentInfo() {
-        if (!com.techgenius.tvoslauncher.present.Presenter.enabled(this)) {
-            Toast.makeText(this, I18n.resourceString(SettingsActivity.this, R.string.text_turn_on_presentation_mode_first), Toast.LENGTH_SHORT).show();
-            return;
-        }
-        com.techgenius.tvoslauncher.present.Presenter.ensureRunning(this);
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.HORIZONTAL);
-        box.setGravity(Gravity.CENTER_VERTICAL);
-        int pad = u(16);
-        box.setPaddingRelative(pad, pad, pad, pad / 2);
-        ImageView qr = new ImageView(this);
-        qr.setImageBitmap(com.techgenius.tvoslauncher.present.Presenter.qr(u(110)));
-        qr.setBackgroundColor(Color.WHITE);
-        qr.setPaddingRelative(u(6), u(6), u(6), u(6));
-        box.addView(qr, new LinearLayout.LayoutParams(u(122), u(122)));
-        TextView info = new TextView(this);
-        String pin = com.techgenius.tvoslauncher.present.Presenter.pin(this);
-        info.setText(I18n.resourceString(SettingsActivity.this, R.string.text_open_on_a_phone_or_computer_on_the_same)
-                + com.techgenius.tvoslauncher.present.Presenter.address() + "\n\n"
-                + I18n.resourceString(SettingsActivity.this, R.string.text_pairing_code_146fc7)
-                + pin.substring(0, 3) + " " + pin.substring(3));
-        info.setTextColor(Color.WHITE);
-        info.setTypeface(Ui.font(this, "medium"));
-        Ui.textSize(info, 14);
-        info.setPaddingRelative(u(18), 0, 0, 0);
-        box.addView(info);
-        dialog(I18n.resourceString(SettingsActivity.this, R.string.text_send_to_this_tv_535246)).setView(box).setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_done), null).show();
     }
 }

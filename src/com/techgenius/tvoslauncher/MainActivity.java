@@ -331,11 +331,6 @@ public class MainActivity extends Activity {
         applyLookMode();
         scenesSyncedOnCreate = Scenes.isScenesLook(this);
         registerPackageReceiver();
-        // Presentation mode: run the admin server if enabled, and honour "Start on boot".
-        com.techgenius.tvoslauncher.present.Presenter.ensureRunning(this);
-        if (com.techgenius.tvoslauncher.present.Presenter.justBooted() && !PinLock.needsBootUnlock(this)) {
-            handler.postDelayed(() -> com.techgenius.tvoslauncher.present.Presenter.openOnBootOnce(this), 1500);
-        }
         wakeReceiver = new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent i) {
                 AirPlayGuard.check(c, true);
@@ -404,7 +399,6 @@ public class MainActivity extends Activity {
             else if (panel.equals("recents")) RecentAppsOverlay.showInActivity(this);
             else if (panel.equals("inputs")) ControlPanelOverlay.showInputsOverlay(this);
             else if (panel.equals("weather")) showWeather();
-            else if (panel.equals("present")) com.techgenius.tvoslauncher.present.Presenter.open(this);
             else if (panel.equals("all_apps")) openAllAppsFromShortcut();
             else if (panel.equals("search")) showSearch(intent.getStringExtra("q"));
             else if (panel.equals("ambient")) {
@@ -4252,7 +4246,6 @@ public class MainActivity extends Activity {
         addResolved(pm, Intent.CATEGORY_LEANBACK_LAUNCHER, pkgs, true, scenesLook);
         addResolved(pm, Intent.CATEGORY_LAUNCHER, pkgs, false, scenesLook);
         if (!pkgs.contains(TV_SETTINGS)) addSettingsEntry(pm);
-        if (com.techgenius.tvoslauncher.present.Presenter.enabled(this)) addPresentEntry();
         inputs = Inputs.list(this);
         if (Inputs.showCard(this) && (!inputs.isEmpty() || ControlPanelOverlay.hasCustomAction(this, ControlPanelOverlay.ACTION_INPUTS))) {
             addInputsEntry();
@@ -4359,23 +4352,6 @@ public class MainActivity extends Activity {
         c.drawRect(0, 0, w, h, p);
         Bitmap g = Glyphs.get("input", (int) (h * 0.5f), Color.WHITE);
         c.drawBitmap(g, (w - g.getWidth()) / 2f, (h - g.getHeight()) / 2f, null);
-        e.banner = new BitmapDrawable(getResources(), b);
-        e.icon = e.banner;
-        all.put(e.key, e);
-    }
-
-    /** Presentation tile (shown while Presentation mode is on): tvOS-style card. */
-    void addPresentEntry() {
-        AppEntry e = new AppEntry();
-        e.key = PRESENT_KEY;
-        e.pkg = getPackageName();
-        e.defaultLabel = I18n.resourceString(this, R.string.text_presentation);
-        e.label = getCustomAppName(this, e.key, null, e.defaultLabel);
-        e.system = true;
-        e.color = 0xFF4370FF;
-        e.launch = new Intent(this, com.techgenius.tvoslauncher.present.PresentationActivity.class)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        Bitmap b = com.techgenius.tvoslauncher.present.PresentIcon.banner(360, 216);
         e.banner = new BitmapDrawable(getResources(), b);
         e.icon = e.banner;
         all.put(e.key, e);

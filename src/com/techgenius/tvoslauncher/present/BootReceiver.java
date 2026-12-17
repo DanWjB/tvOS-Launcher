@@ -135,21 +135,9 @@ public class BootReceiver extends BroadcastReceiver {
         boolean forceHome = PowerService.onBootOrPackageReplaced(
                 context, Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(a));
         if (isBootEvent) {
-            try {
-                if (Presenter.enabled(context) && Presenter.startOnBoot(context)) {
-                    Presenter.open(context);
-                    Presenter.ensureRunning(context);
-                    return;
-                }
-            } catch (Throwable ignored) {
-            }
             if (forceHome || isLaunchOnBootEnabled(context)) {
                 triggerFastBootSequenceIfNeeded(context, forceHome);
             }
-        }
-        try {
-            Presenter.ensureRunning(context);
-        } catch (Throwable ignored) {
         }
     }
 }
