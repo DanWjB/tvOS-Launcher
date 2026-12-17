@@ -836,9 +836,7 @@ final class AdbWifi {
             return false;
         }
         final Context winCtx = useAccessibility ? PowerService.instance : appCtx;
-        final Class<?> returnActivity = (c instanceof SetupActivity)
-                ? SetupActivity.class
-                : SettingsActivity.class;
+        final Class<?> returnActivity = SettingsActivity.class;
         final OverlaySession session = new OverlaySession(
                 appCtx, winCtx, useAccessibility, returnActivity, onPairedAndGranted);
         if (!session.attach()) {
@@ -1364,7 +1362,7 @@ final class AdbWifi {
                         LocalAdb.grantAllPermissions(appCtx, false, (grantedOk, msg) -> MAIN.post(() -> {
                             if (tornDown) return;
                             int cp = getSavedConnectPort(appCtx);
-                            boolean toSetup = returnActivity == SetupActivity.class;
+                            boolean toSetup = false;
                             String statusStr = I18n.resourceString(appCtx,
                                     grantedOk ? R.string.adb_wifi_ready_all_granted : R.string.adb_wifi_paired_short);
                             String detailStr;
@@ -1402,15 +1400,11 @@ final class AdbWifi {
                                 // Belt-and-suspenders fallback on hyper-strict Android 14+ OEM ROMs:
                                 // if startActivity was suppressed, bring the screen back via our live ADB WiFi link.
                                 MAIN.postDelayed(() -> {
-                                    boolean inFg = (returnActivity == SetupActivity.class)
-                                            ? SetupActivity.sIsForeground
-                                            : SettingsActivity.sIsForeground;
+                                    boolean inFg = SettingsActivity.sIsForeground;
                                     if (inFg) return;
                                     final String pkg = appCtx.getPackageName();
-                                    final String cmd = (returnActivity == SetupActivity.class)
-                                            ? ("am start -f 0x30020000 -n " + pkg + "/.SetupActivity")
-                                            : ("am start -f 0x30020000 -n " + pkg
-                                                    + "/.SettingsActivity --es page advanced --ez keep_if_same true");
+                                    final String cmd = "am start -f 0x30020000 -n " + pkg
+                                                    + "/.SettingsActivity --es page advanced --ez keep_if_same true";
                                     new Thread(() -> {
                                         try { LocalAdb.execShellOutput(appCtx, cmd); } catch (Throwable ignored) { }
                                     }, "adb-wifi-return").start();

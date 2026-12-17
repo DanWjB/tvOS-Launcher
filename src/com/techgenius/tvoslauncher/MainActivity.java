@@ -347,7 +347,6 @@ public class MainActivity extends Activity {
         };
         registerReceiver(wakeReceiver, new IntentFilter(Intent.ACTION_SCREEN_ON));
         LocalAdb.ensureKeepAliveWatchdog(this);
-        AppUpdater.cleanupUpdatesFolderOnStartup(this);
     }
 
     @Override
@@ -564,11 +563,6 @@ public class MainActivity extends Activity {
             }
         }
         if (launchOverlay != null) finishLaunchReturn();
-        // Setup not finished (e.g. Home was pressed during it): pick it up again.
-        if (!SetupActivity.done(this)) {
-            startActivity(new Intent(this, SetupActivity.class));
-            return;
-        }
         handler.post(this::enforceBootProfilePinIfNeeded);
         // Screensaver & Caffeine Mode: keep screen on when Caffeine Mode is enabled or screensaver is disallowed.
         PowerService.syncCaffeine(this);
@@ -582,7 +576,7 @@ public class MainActivity extends Activity {
         applyTabs();
         resetIdle();
         // Opened from the app list while another launcher is the home screen: offer once to take over.
-        if (SetupActivity.done(this) && !PinLock.needsBootUnlock(this) && !Perms.isDefaultHome(this) && !prefs.getBoolean("asked_default_home", false)) {
+        if (!PinLock.needsBootUnlock(this) && !Perms.isDefaultHome(this) && !prefs.getBoolean("asked_default_home", false)) {
             prefs.edit().putBoolean("asked_default_home", true).apply();
             new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                     .setTitle(I18n.resourceString(this, R.string.text_make_tvos_launcher_your_home_screen))
@@ -594,7 +588,6 @@ public class MainActivity extends Activity {
         handler.post(weatherTick);
         LocalAdb.ensureKeepAliveWatchdog(this);
         LocalAdb.scheduleKeepAliveRepair(this, 1000L);
-        AppUpdater.checkAutoUpdateIfNeeded(this);
         if (ambientShowcase || (getIntent() != null && "ambient".equals(getIntent().getStringExtra("panel")))) {
             if (getIntent() != null) getIntent().removeExtra("panel");
             enterAmbientShowcase();
@@ -625,7 +618,7 @@ public class MainActivity extends Activity {
                 });
                 return;
             }
-            if (SetupActivity.done(this) && cwEnabled() && !prefs.getBoolean("asked_tv_listings_perm", false)) {
+            if (cwEnabled() && !prefs.getBoolean("asked_tv_listings_perm", false)) {
                 prefs.edit().putBoolean("asked_tv_listings_perm", true).apply();
                 requestPermissions(new String[]{"android.permission.READ_TV_LISTINGS"}, 901);
             }
@@ -2783,7 +2776,7 @@ public class MainActivity extends Activity {
         }
         if ("news".equals(it.type)) {
             // News: section and newsroom, how long ago. No button: stories are read on the shelf.
-            String age = News.age(this, it.published);
+            String age = "";
             heroMeta.setText(it.genres + (age.isEmpty() ? "" : "  \u00B7  " + age));
             heroOverview.setText(it.overview);
             // Stories are for reading: the summary stays visible, up to four lines.
@@ -5871,7 +5864,6 @@ public class MainActivity extends Activity {
 
     void enforceBootProfilePinIfNeeded() {
         if (!resumed || isFinishing() || isDestroyed()) return;
-        if (!SetupActivity.done(this)) return;
         if (!PinLock.needsBootUnlock(this)) {
             bootLockActive = false;
             return;

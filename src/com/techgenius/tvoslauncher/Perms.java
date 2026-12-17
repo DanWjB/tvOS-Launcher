@@ -281,13 +281,9 @@ final class Perms {
      */
     static void requestDefaultHome(Activity a) {
         if (a == null) return;
-        // If inside SettingsActivity or SetupActivity, open the native Default Home setup sub-menu
+        // If inside SettingsActivity, open the native Default Home setup sub-menu
         if (a instanceof SettingsActivity) {
             ((SettingsActivity) a).openDefaultHomeSubMenu();
-            return;
-        }
-        if (a instanceof SetupActivity) {
-            ((SetupActivity) a).openDefaultHomeSubMenu();
             return;
         }
 

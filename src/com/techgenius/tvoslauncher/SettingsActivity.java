@@ -842,9 +842,6 @@ public class SettingsActivity extends Activity {
                     case ADVANCED:
                         pageAdvanced();
                         break;
-                    case UPDATES:
-                        pageUpdates();
-                        break;
                     case ABOUT:
                     default:
                         pageAbout();
@@ -1807,12 +1804,6 @@ public class SettingsActivity extends Activity {
                 () -> Clicks.enabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
                 () -> Clicks.setEnabled(this, !Clicks.enabled(this)));
 
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_run_first_time_setup_again),
-                () -> chev(),
-                () -> {
-                    getSharedPreferences("setup", MODE_PRIVATE).edit().putInt("cur_step", 0).apply();
-                    startActivity(new Intent(this, SetupActivity.class).putExtra("step", 0));
-                });
         row(I18n.resourceString(SettingsActivity.this, R.string.text_open_android_tv_settings),
                 () -> chev(),
                 () -> Suggestions.start(this, new Intent(Settings.ACTION_SETTINGS)));
@@ -1930,58 +1921,6 @@ public class SettingsActivity extends Activity {
         }, "adv-summaries").start();
     }
 
-    private boolean checkingLatestRelease = false;
-
-    void pageUpdates() {
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_updates_22906d));
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_automatic_updates),
-                () -> AppUpdater.isAutoUpdateEnabled(this) ? I18n.resourceString(SettingsActivity.this, R.string.status_on) : I18n.resourceString(SettingsActivity.this, R.string.status_off),
-                () -> {
-                    boolean next = !AppUpdater.isAutoUpdateEnabled(this);
-                    AppUpdater.setAutoUpdateEnabled(this, next);
-                    refreshAll();
-                    showStatusMsg(next
-                            ? I18n.resourceString(SettingsActivity.this, R.string.text_automatic_updates_enabled)
-                            : I18n.resourceString(SettingsActivity.this, R.string.text_automatic_updates_disabled));
-                    if (next) {
-                        AppUpdater.checkAutoUpdateIfNeeded(this);
-                    }
-                });
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_check_for_updates),
-                () -> I18n.resourceString(SettingsActivity.this, R.string.text_check_now),
-                () -> AppUpdater.manualCheckAndPrompt(this, this::refreshAll));
-
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_version_info));
-        infoRow(I18n.resourceString(SettingsActivity.this, R.string.text_current_version), "v" + AppUpdater.getCurrentVersion(this), null);
-        infoRowDynamic(I18n.resourceString(SettingsActivity.this, R.string.text_github_release_latest_version),
-                () -> {
-                    String latest = AppUpdater.getCachedLatestVersion(this);
-                    if (latest != null && !latest.isEmpty()) {
-                        return "v" + latest;
-                    }
-                    return checkingLatestRelease
-                            ? I18n.resourceString(SettingsActivity.this, R.string.text_checking)
-                            : I18n.resourceString(SettingsActivity.this, R.string.text_tap_check_for_updates);
-                },
-                null);
-
-        infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_checks_github_releases_techgenius1_tvos));
-
-        if (!checkingLatestRelease) {
-            checkingLatestRelease = true;
-            refreshAll();
-            AppUpdater.checkForUpdates(this, (success, latestVersion, downloadUrl, updateAvailable, errorMsg) -> {
-                checkingLatestRelease = false;
-                if (!isFinishing()) {
-                    refreshAll();
-                    if (success && updateAvailable) {
-                        AppUpdater.showUpdateAvailableDialog(this, latestVersion, downloadUrl,
-                                AppUpdater.getCachedChangelog(this), this::refreshAll);
-                    }
-                }
-            });
-        }
-    }
 
     private void showVolumeFixModeSelectorDialog() {
         int curMode = ButtonMapper.getVolumeHoldFixMode(this);
@@ -2102,8 +2041,7 @@ public class SettingsActivity extends Activity {
         } catch (Throwable ignored) {
         }
         I18n.resetCache();
-        Intent setup = new Intent(this, SetupActivity.class)
-                .putExtra("step", 0)
+        Intent setup = new Intent(this, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(setup);
         finish();
@@ -3047,10 +2985,9 @@ public class SettingsActivity extends Activity {
         backSubMenuRow();
         section(I18n.resourceString(SettingsActivity.this, R.string.text_top_shelf_content));
         String cur = Suggestions.shelf(this);
+        if (Suggestions.SHELF_BOTH.equals(cur) || Suggestions.SHELF_NEWS.equals(cur)) cur = Suggestions.SHELF_RECS;
         String[][] opts = {
-            {Suggestions.SHELF_BOTH, I18n.resourceString(SettingsActivity.this, R.string.text_recommendations_news)},
             {Suggestions.SHELF_RECS, I18n.resourceString(SettingsActivity.this, R.string.text_recommendations)},
-            {Suggestions.SHELF_NEWS, I18n.resourceString(SettingsActivity.this, R.string.text_news)},
             {Suggestions.SHELF_NONE, I18n.resourceString(SettingsActivity.this, R.string.status_off)}
         };
         for (String[] pair : opts) {

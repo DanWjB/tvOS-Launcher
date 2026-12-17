@@ -167,9 +167,9 @@ final class Suggestions {
         return s.equals(SHELF_RECS) || s.equals(SHELF_BOTH);
     }
 
+    /** The news feed was removed in this fork. */
     static boolean showNews(Context c) {
-        String s = shelf(c);
-        return s.equals(SHELF_NEWS) || s.equals(SHELF_BOTH);
+        return false;
     }
 
     static boolean enabled(Context c) {
@@ -268,7 +268,7 @@ final class Suggestions {
     static List<Item> cached(Context c, boolean allowStale) {
         File f = cacheFile(c);
         if (!f.exists()) return null;
-        long maxAge = showNews(c) ? Math.min(News.refreshMinutes(c) * 60000L, MAX_AGE_MS) : MAX_AGE_MS;
+        long maxAge = MAX_AGE_MS;
         if (!allowStale && System.currentTimeMillis() - f.lastModified() > maxAge) return null;
         try {
             JSONArray a = new JSONArray(new String(readAll(new FileInputStream(f)), StandardCharsets.UTF_8));
@@ -291,7 +291,6 @@ final class Suggestions {
                 err = e;
             }
         }
-        if (showNews(c)) news = News.fetch(c, showRecs(c) ? 6 : MAX_ITEMS + 2);
         // Both: alternate a recommendation and a story.
         List<Item> out = new ArrayList<>();
         for (int i = 0; i < Math.max(recs.size(), news.size()); i++) {
